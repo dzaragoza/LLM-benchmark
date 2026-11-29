@@ -8,6 +8,7 @@ the sum of its pass times, 128s PER LEVEL)
 
 | score | candidate | total time (s) |
 |---|---|---|
+| 7 | gemma-2-2b-it F16 k=q8_0 v=f16 | 360.1 |
 | 6 | gemma-2-2b-it Q4_K_M k=f16 v=q5_1 | 141.6 |
 | 5 | gemma-2-2b-it Q4_0 k=iq4_nl v=q5_0 | 95.4 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
@@ -30,6 +31,7 @@ flat: every exam level gets the full 128s (no adaptive scaling)
 | 5 | 128.0 |
 | 6 | 128.0 |
 | 7 | 128.0 |
+| 8 | 128.0 |
 
 ## the per-model best (t=128s)
 
@@ -63,7 +65,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.1-2b-instruct | 6 | Q4_1 | k=iq4_nl v=f16 | 308.5 |
 | granite-3.2-2b-instruct | 5 | Q4_K_S | k=q5_1 v=q8_0 | 135.5 |
 | granite-3.3-2b-instruct | 4 | Q4_K_M | k=iq4_nl v=q4_1 | 35.4 |
-| gemma-2-2b-it | 6 | Q4_K_M | k=f16 v=q5_1 | 141.6 |
+| gemma-2-2b-it | 7 | F16 | k=q8_0 v=f16 | 360.1 |
 | granite-3.0-2b-instruct | - | (not measured) | - | - |
 | MiniCPM-2B-sft | - | (not measured) | - | - |
 | phi-2 | - | (not measured) | - | - |
