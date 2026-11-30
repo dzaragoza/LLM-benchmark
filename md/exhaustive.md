@@ -9,7 +9,7 @@ the sum of its pass times, 128s PER LEVEL)
 | score | candidate | total time (s) |
 |---|---|---|
 | 7 | gemma-2-2b-it F16 k=q8_0 v=f16 | 360.1 |
-| 6 | gemma-2-2b-it Q4_K_M k=f16 v=q5_1 | 141.6 |
+| 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
 | 5 | gemma-2-2b-it Q4_0 k=iq4_nl v=q5_0 | 95.4 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
 | 3 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=f16 | 2.6 |
@@ -66,7 +66,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.2-2b-instruct | 5 | Q4_K_S | k=q5_1 v=q8_0 | 135.5 |
 | granite-3.3-2b-instruct | 4 | Q4_K_M | k=iq4_nl v=q4_1 | 35.4 |
 | gemma-2-2b-it | 7 | F16 | k=q8_0 v=f16 | 360.1 |
-| granite-3.0-2b-instruct | 3 | Q2_K | k=q5_1 v=q4_0 | 51.8 |
+| granite-3.0-2b-instruct | 6 | Q3_K_S | k=f16 v=q5_0 | 138.7 |
 | MiniCPM-2B-sft | - | (not measured) | - | - |
 | phi-2 | - | (not measured) | - | - |
 | RWKV7-World-2.9B | - | (not measured) | - | - |
