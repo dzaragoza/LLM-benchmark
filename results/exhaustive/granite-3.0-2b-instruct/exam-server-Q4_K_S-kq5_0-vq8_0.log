@@ -1,221 +1,447 @@
-0.00.001.810 I load_backend: loaded RPC backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-rpc.so
-0.00.021.730 I load_backend: loaded Vulkan backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-vulkan.so
-0.00.026.906 I load_backend: loaded CPU backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-cpu-haswell.so
-0.00.027.263 I srv  llama_server: initializing ...
-0.00.027.278 I cmn  common_param: common_params_print_info: build 11669 (620d2225c) with GNU 11.4.0 for Linux x86_64
-0.00.027.278 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
-0.00.027.278 I cmn  common_param: device_info:
-0.00.028.176 I cmn  common_param:   - Vulkan0 : AMD Radeon Graphics (RADV RENOIR) (32346 MiB, 32208 MiB free)
-0.00.028.181 I cmn  common_param:   - CPU     : AMD Ryzen 7 PRO 5755GE with Radeon Graphics (63668 MiB, 63668 MiB free)
-0.00.028.216 I cmn  common_param: system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
-0.00.028.283 I srv  init_listene: running without SSL
-0.00.028.521 I srv          init: using 15 threads for HTTP server
-0.00.028.565 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.030.317 I srv    load_model: loading model 'models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf'
-0.00.030.319 I srv    load_model: local path 'models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf'
-0.00.030.335 I cmn  common_init_: fitting params to device memory ...
-0.00.030.335 I cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
-0.00.030.383 I common_params_fit_impl: getting device memory data for initial parameters:
-0.00.109.264 I common_memory_breakdown_print: | memory breakdown [MiB]               | total    free    self   model   context   compute    unaccounted |
-0.00.109.267 I common_memory_breakdown_print: |   - Vulkan0 (Graphics (RADV RENOIR)) | 32346 = 32208 + (1602 =  1394 +     140 +      68) +       -1465 |
-0.00.109.267 I common_memory_breakdown_print: |   - Host                             |                    74 =    54 +       0 +      20                |
-0.00.114.816 I common_params_fit_impl: projected to use 1602 MiB of device memory vs. 32208 MiB of free device memory
-0.00.114.820 I common_params_fit_impl: will leave 30605 >= 1024 MiB of free device memory, no changes needed
-0.00.114.820 I common_fit_params: successfully fit params to free device memory
-0.00.114.823 I common_fit_params: fitting params to free memory took 0.08 seconds
-0.00.121.087 I llama_model_loader: loaded meta data with 32 key-value pairs and 363 tensors from models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf (version GGUF V3 (latest))
-0.00.121.099 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
-0.00.121.102 I llama_model_loader: - kv   0:                       general.architecture str              = granite
-0.00.121.103 I llama_model_loader: - kv   1:                               general.type str              = model
-0.00.121.103 I llama_model_loader: - kv   2:                               general.name str              = Safetensors Source
-0.00.121.104 I llama_model_loader: - kv   3:                         general.size_label str              = 2.6B
-0.00.121.105 I llama_model_loader: - kv   4:                        granite.block_count u32              = 40
-0.00.121.105 I llama_model_loader: - kv   5:                     granite.context_length u32              = 4096
-0.00.121.106 I llama_model_loader: - kv   6:                   granite.embedding_length u32              = 2048
-0.00.121.106 I llama_model_loader: - kv   7:                granite.feed_forward_length u32              = 8192
-0.00.121.106 I llama_model_loader: - kv   8:               granite.attention.head_count u32              = 32
-0.00.121.106 I llama_model_loader: - kv   9:            granite.attention.head_count_kv u32              = 8
-0.00.121.109 I llama_model_loader: - kv  10:                     granite.rope.freq_base f32              = 10000.000000
-0.00.121.110 I llama_model_loader: - kv  11:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
-0.00.121.110 I llama_model_loader: - kv  12:                         granite.vocab_size u32              = 49155
-0.00.121.110 I llama_model_loader: - kv  13:               granite.rope.dimension_count u32              = 64
-0.00.121.111 I llama_model_loader: - kv  14:                    granite.attention.scale f32              = 0.015625
-0.00.121.112 I llama_model_loader: - kv  15:                    granite.embedding_scale f32              = 12.000000
-0.00.121.113 I llama_model_loader: - kv  16:                     granite.residual_scale f32              = 0.220000
-0.00.121.114 I llama_model_loader: - kv  17:                        granite.logit_scale f32              = 8.000000
-0.00.121.114 I llama_model_loader: - kv  18:            tokenizer.ggml.add_space_prefix bool             = false
-0.00.121.115 I llama_model_loader: - kv  19:                       tokenizer.ggml.model str              = gpt2
-0.00.121.115 I llama_model_loader: - kv  20:                         tokenizer.ggml.pre str              = refact
-0.00.125.118 I llama_model_loader: - kv  21:                      tokenizer.ggml.tokens arr[str,49155]   = ["<|end_of_text|>", "<fim_prefix>", "...
-0.00.126.151 I llama_model_loader: - kv  22:                  tokenizer.ggml.token_type arr[i32,49155]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
-0.00.130.064 I llama_model_loader: - kv  23:                      tokenizer.ggml.merges arr[str,48891]   = ["Ġ Ġ", "ĠĠ ĠĠ", "ĠĠĠĠ ĠĠ...
-0.00.130.066 I llama_model_loader: - kv  24:                tokenizer.ggml.bos_token_id u32              = 0
-0.00.130.066 I llama_model_loader: - kv  25:                tokenizer.ggml.eos_token_id u32              = 0
-0.00.130.067 I llama_model_loader: - kv  26:            tokenizer.ggml.unknown_token_id u32              = 0
-0.00.130.067 I llama_model_loader: - kv  27:            tokenizer.ggml.padding_token_id u32              = 0
-0.00.130.068 I llama_model_loader: - kv  28:               tokenizer.ggml.add_bos_token bool             = false
-0.00.130.069 I llama_model_loader: - kv  29:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|start_of_r...
-0.00.130.069 I llama_model_loader: - kv  30:               general.quantization_version u32              = 2
-0.00.130.069 I llama_model_loader: - kv  31:                          general.file_type u32              = 14
-0.00.130.070 I llama_model_loader: - type  f32:   81 tensors
-0.00.130.070 I llama_model_loader: - type q4_K:  272 tensors
-0.00.130.070 I llama_model_loader: - type q5_K:    9 tensors
-0.00.130.071 I llama_model_loader: - type q6_K:    1 tensors
-0.00.130.072 I print_info: file format = GGUF V3 (latest)
-0.00.130.072 I print_info: file type   = Q4_K - Small
-0.00.130.073 I print_info: file size   = 1.41 GiB (4.61 BPW) 
-0.00.130.288 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon Graphics (RADV RENOIR)) (0000:04:00.0) - 32208 MiB free
-0.00.151.119 I load: 0 unused tokens
-0.00.158.313 I load: printing all EOG tokens:
-0.00.158.315 I load:   - 0 ('<|end_of_text|>')
-0.00.158.315 I load:   - 4 ('<fim_pad>')
-0.00.158.315 I load:   - 18 ('<reponame>')
-0.00.158.347 I load: special tokens cache size = 22
-0.00.168.580 I load: token to piece cache size = 0.2826 MB
-0.00.168.590 I print_info: arch                  = granite
-0.00.168.590 I print_info: vocab_only            = 0
-0.00.168.590 I print_info: no_alloc              = 0
-0.00.168.591 I print_info: n_ctx_train           = 4096
-0.00.168.591 I print_info: n_embd_inp            = 2048
-0.00.168.592 I print_info: n_embd                = 2048
-0.00.168.592 I print_info: n_embd_out            = 2048
-0.00.168.592 I print_info: n_layer               = 40
-0.00.168.593 I print_info: n_layer_all           = 40
-0.00.168.598 I print_info: n_head                = 32
-0.00.168.599 I print_info: n_head_kv             = 8
-0.00.168.599 I print_info: n_rot                 = 64
-0.00.168.600 I print_info: n_swa                 = 0
-0.00.168.600 I print_info: is_swa_any            = 0
-0.00.168.601 I print_info: non_causal_type       = 0
-0.00.168.601 I print_info: n_embd_head_k         = 64
-0.00.168.601 I print_info: n_embd_head_v         = 64
-0.00.168.602 I print_info: n_gqa                 = 4
-0.00.168.603 I print_info: n_embd_k_gqa          = 512
-0.00.168.604 I print_info: n_embd_v_gqa          = 512
-0.00.168.604 I print_info: f_norm_eps            = 0.0e+00
-0.00.168.605 I print_info: f_norm_rms_eps        = 1.0e-05
-0.00.168.606 I print_info: f_clamp_kqv           = 0.0e+00
-0.00.168.606 I print_info: f_max_alibi_bias      = 0.0e+00
-0.00.168.606 I print_info: f_logit_scale         = 8.0e+00
-0.00.168.607 I print_info: f_attn_scale          = 1.6e-02
-0.00.168.608 I print_info: f_attn_value_scale    = 0.0000
-0.00.168.610 I print_info: n_ff                  = 8192
-0.00.168.610 I print_info: n_expert              = 0
-0.00.168.610 I print_info: n_expert_used         = 0
-0.00.168.611 I print_info: n_expert_groups       = 0
-0.00.168.611 I print_info: n_group_used          = 0
-0.00.168.611 I print_info: causal attn           = 1
-0.00.168.611 I print_info: pooling type          = -1
-0.00.168.611 I print_info: rope type             = 0
-0.00.168.612 I print_info: rope scaling          = linear
-0.00.168.612 I print_info: freq_base_train       = 10000.0
-0.00.168.613 I print_info: freq_scale_train      = 1
-0.00.168.613 I print_info: n_ctx_orig_yarn       = 4096
-0.00.168.613 I print_info: rope_yarn_log_mul     = 0.0000
-0.00.168.613 I print_info: rope_finetuned        = yes
-0.00.168.615 I print_info: model type            = 2B
-0.00.168.615 I print_info: model params          = 2.63 B
-0.00.168.615 I print_info: general.name          = Safetensors Source
-0.00.168.616 I print_info: f_embedding_scale     = 12.000000
-0.00.168.616 I print_info: f_residual_scale      = 0.220000
-0.00.168.617 I print_info: f_attention_scale     = 0.015625
-0.00.168.617 I print_info: n_ff_shexp            = 0
-0.00.168.618 I print_info: vocab type            = BPE
-0.00.168.618 I print_info: n_vocab               = 49155
-0.00.168.618 I print_info: n_merges              = 48891
-0.00.168.619 I print_info: BOS token             = 0 '<|end_of_text|>'
-0.00.168.619 I print_info: EOS token             = 0 '<|end_of_text|>'
-0.00.168.619 I print_info: EOT token             = 0 '<|end_of_text|>'
-0.00.168.619 I print_info: UNK token             = 0 '<|end_of_text|>'
-0.00.168.619 I print_info: PAD token             = 0 '<|end_of_text|>'
-0.00.168.620 I print_info: LF token              = 203 'Ċ'
-0.00.168.620 I print_info: FIM PRE token         = 1 '<fim_prefix>'
-0.00.168.620 I print_info: FIM SUF token         = 3 '<fim_suffix>'
-0.00.168.620 I print_info: FIM MID token         = 2 '<fim_middle>'
-0.00.168.620 I print_info: FIM PAD token         = 4 '<fim_pad>'
-0.00.168.621 I print_info: FIM REP token         = 18 '<reponame>'
-0.00.168.621 I print_info: EOG token             = 0 '<|end_of_text|>'
-0.00.168.621 I print_info: EOG token             = 4 '<fim_pad>'
-0.00.168.621 I print_info: EOG token             = 18 '<reponame>'
-0.00.168.621 I print_info: max token length      = 512
-0.00.168.843 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
-0.00.197.476 I load_tensors: offloading output layer to GPU
-0.00.197.479 I load_tensors: offloading 39 repeating layers to GPU
-0.00.197.480 I load_tensors: offloaded 41/41 layers to GPU
-0.00.197.484 I load_tensors:      Vulkan0 model buffer size =  1394.89 MiB
-0.00.197.484 I load_tensors:  Vulkan_Host model buffer size =    54.00 MiB
-0.00.341.422 I cmn  common_init_: added <|end_of_text|> logit bias = -inf
-0.00.341.432 I cmn  common_init_: added <fim_pad> logit bias = -inf
-0.00.341.433 I cmn  common_init_: added <reponame> logit bias = -inf
-0.00.341.767 I llama_init_from_model: enabling flash_attn since it is required for quantized V cache
-0.00.341.783 I llama_context: constructing llama_context
-0.00.341.786 I llama_context: n_seq_max             = 1
-0.00.341.787 I llama_context: n_ctx                 = 4096
-0.00.341.787 I llama_context: n_ctx_seq             = 4096
-0.00.341.787 I llama_context: n_batch               = 2048
-0.00.341.787 I llama_context: n_ubatch              = 512
-0.00.341.787 I llama_context: causal_attn           = 1
-0.00.341.788 I llama_context: flash_attn            = enabled
-0.00.341.788 I llama_context: kv_unified            = false
-0.00.341.790 I llama_context: freq_base             = 10000.0
-0.00.341.790 I llama_context: freq_scale            = 1
-0.00.341.791 I llama_context: n_rs_seq              = 0
-0.00.341.791 I llama_context: n_outputs_max         = 1
-0.00.341.791 I llama_context: n_outputs_max_per_seq = 1
-0.00.341.885 I llama_context: Vulkan_Host  output buffer size =     0.19 MiB
-0.00.345.344 I llama_kv_cache:    Vulkan0 KV buffer size =   140.00 MiB
-0.00.362.350 I llama_kv_cache: size =  140.00 MiB (  4096 cells,  40 layers,  1/1 seqs), K (q5_0):   55.00 MiB, V (q8_0):   85.00 MiB
-0.00.362.352 I llama_kv_cache: n_rot_k = 64, n_embd_head_k_all = 64
-0.00.362.353 I llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 64
-0.00.362.360 I sched_reserve: reserving ...
-0.00.362.646 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
-0.00.365.180 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
-0.00.367.549 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
-0.00.369.996 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
-0.00.380.657 I sched_reserve:    Vulkan0 compute buffer size =    68.04 MiB
-0.00.380.659 I sched_reserve: Vulkan_Host compute buffer size =    20.06 MiB
-0.00.380.661 I sched_reserve: graph: nodes = 1811, splits = 2, input objects = 4, input tensors = 11
-0.00.380.662 I sched_reserve: reserve took 18.30 ms, sched copies = 1
-0.00.380.680 I cmn          init: llama threadpool init, n_threads = 8
-0.00.380.701 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
-0.00.485.213 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
-0.00.485.234 I spec common_specu: no implementations specified for speculative decoding
-0.00.485.236 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
-0.00.485.263 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
-0.00.485.263 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
-0.00.485.264 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
-0.00.485.266 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
-0.00.485.285 I srv          init: idle slots will be saved to prompt cache upon starting a new task
-0.00.487.938 I srv          init: init: chat template, example_format: '<|start_of_role|>system<|end_of_role|>You are a helpful assistant<|end_of_text|>
+0.00.001.255 I load_backend: loaded RPC backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-rpc.so
+0.00.019.160 I load_backend: loaded Vulkan backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-vulkan.so
+0.00.023.949 I load_backend: loaded CPU backend from /home/daniela/LLM-benchmark/llama-b11669/libggml-cpu-haswell.so
+0.00.024.255 I srv  llama_server: initializing ...
+0.00.024.267 I cmn  common_param: common_params_print_info: build 11669 (620d2225c) with GNU 11.4.0 for Linux x86_64
+0.00.024.267 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.00.024.268 I cmn  common_param: device_info:
+0.00.025.526 I cmn  common_param:   - Vulkan0 : AMD Radeon Graphics (RADV RENOIR) (32345 MiB, 32180 MiB free)
+0.00.025.530 I cmn  common_param:   - CPU     : AMD Ryzen 7 PRO 5755GE with Radeon Graphics (63667 MiB, 63667 MiB free)
+0.00.025.556 I cmn  common_param: system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.025.597 I srv  init_listene: running without SSL
+0.00.025.839 I srv          init: using 15 threads for HTTP server
+0.00.025.876 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.027.620 I srv    load_model: loading model 'models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf'
+0.00.027.622 I srv    load_model: local path 'models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf'
+0.00.027.636 I cmn  common_init_: fitting params to device memory ...
+0.00.027.636 I cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.027.667 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.108.862 I common_memory_breakdown_print: | memory breakdown [MiB]               | total    free    self   model   context   compute    unaccounted |
+0.00.108.866 I common_memory_breakdown_print: |   - Vulkan0 (Graphics (RADV RENOIR)) | 32345 = 32180 + (1602 =  1394 +     140 +      68) +       -1437 |
+0.00.108.867 I common_memory_breakdown_print: |   - Host                             |                    74 =    54 +       0 +      20                |
+0.00.114.479 I common_params_fit_impl: projected to use 1602 MiB of device memory vs. 32180 MiB of free device memory
+0.00.114.483 I common_params_fit_impl: will leave 30577 >= 1024 MiB of free device memory, no changes needed
+0.00.114.483 I common_fit_params: successfully fit params to free device memory
+0.00.114.487 I common_fit_params: fitting params to free memory took 0.09 seconds
+0.00.120.740 I llama_model_loader: loaded meta data with 32 key-value pairs and 363 tensors from models/granite-3.0-2b-instruct/granite-3.0-2b-instruct-Q4_K_S.gguf (version GGUF V3 (latest))
+0.00.120.751 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.120.754 I llama_model_loader: - kv   0:                       general.architecture str              = granite
+0.00.120.754 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.120.754 I llama_model_loader: - kv   2:                               general.name str              = Safetensors Source
+0.00.120.755 I llama_model_loader: - kv   3:                         general.size_label str              = 2.6B
+0.00.120.756 I llama_model_loader: - kv   4:                        granite.block_count u32              = 40
+0.00.120.756 I llama_model_loader: - kv   5:                     granite.context_length u32              = 4096
+0.00.120.757 I llama_model_loader: - kv   6:                   granite.embedding_length u32              = 2048
+0.00.120.757 I llama_model_loader: - kv   7:                granite.feed_forward_length u32              = 8192
+0.00.120.757 I llama_model_loader: - kv   8:               granite.attention.head_count u32              = 32
+0.00.120.757 I llama_model_loader: - kv   9:            granite.attention.head_count_kv u32              = 8
+0.00.120.760 I llama_model_loader: - kv  10:                     granite.rope.freq_base f32              = 10000.000000
+0.00.120.761 I llama_model_loader: - kv  11:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
+0.00.120.761 I llama_model_loader: - kv  12:                         granite.vocab_size u32              = 49155
+0.00.120.762 I llama_model_loader: - kv  13:               granite.rope.dimension_count u32              = 64
+0.00.120.762 I llama_model_loader: - kv  14:                    granite.attention.scale f32              = 0.015625
+0.00.120.763 I llama_model_loader: - kv  15:                    granite.embedding_scale f32              = 12.000000
+0.00.120.763 I llama_model_loader: - kv  16:                     granite.residual_scale f32              = 0.220000
+0.00.120.764 I llama_model_loader: - kv  17:                        granite.logit_scale f32              = 8.000000
+0.00.120.764 I llama_model_loader: - kv  18:            tokenizer.ggml.add_space_prefix bool             = false
+0.00.120.764 I llama_model_loader: - kv  19:                       tokenizer.ggml.model str              = gpt2
+0.00.120.764 I llama_model_loader: - kv  20:                         tokenizer.ggml.pre str              = refact
+0.00.124.713 I llama_model_loader: - kv  21:                      tokenizer.ggml.tokens arr[str,49155]   = ["<|end_of_text|>", "<fim_prefix>", "...
+0.00.125.824 I llama_model_loader: - kv  22:                  tokenizer.ggml.token_type arr[i32,49155]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+0.00.129.881 I llama_model_loader: - kv  23:                      tokenizer.ggml.merges arr[str,48891]   = ["Ġ Ġ", "ĠĠ ĠĠ", "ĠĠĠĠ ĠĠ...
+0.00.129.883 I llama_model_loader: - kv  24:                tokenizer.ggml.bos_token_id u32              = 0
+0.00.129.883 I llama_model_loader: - kv  25:                tokenizer.ggml.eos_token_id u32              = 0
+0.00.129.883 I llama_model_loader: - kv  26:            tokenizer.ggml.unknown_token_id u32              = 0
+0.00.129.884 I llama_model_loader: - kv  27:            tokenizer.ggml.padding_token_id u32              = 0
+0.00.129.884 I llama_model_loader: - kv  28:               tokenizer.ggml.add_bos_token bool             = false
+0.00.129.885 I llama_model_loader: - kv  29:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|start_of_r...
+0.00.129.885 I llama_model_loader: - kv  30:               general.quantization_version u32              = 2
+0.00.129.886 I llama_model_loader: - kv  31:                          general.file_type u32              = 14
+0.00.129.886 I llama_model_loader: - type  f32:   81 tensors
+0.00.129.887 I llama_model_loader: - type q4_K:  272 tensors
+0.00.129.887 I llama_model_loader: - type q5_K:    9 tensors
+0.00.129.887 I llama_model_loader: - type q6_K:    1 tensors
+0.00.129.887 I print_info: file format = GGUF V3 (latest)
+0.00.129.888 I print_info: file type   = Q4_K - Small
+0.00.129.889 I print_info: file size   = 1.41 GiB (4.61 BPW) 
+0.00.130.010 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon Graphics (RADV RENOIR)) (0000:04:00.0) - 32180 MiB free
+0.00.148.284 I load: 0 unused tokens
+0.00.155.649 I load: printing all EOG tokens:
+0.00.155.650 I load:   - 0 ('<|end_of_text|>')
+0.00.155.651 I load:   - 4 ('<fim_pad>')
+0.00.155.652 I load:   - 18 ('<reponame>')
+0.00.155.686 I load: special tokens cache size = 22
+0.00.166.056 I load: token to piece cache size = 0.2826 MB
+0.00.166.065 I print_info: arch                  = granite
+0.00.166.065 I print_info: vocab_only            = 0
+0.00.166.065 I print_info: no_alloc              = 0
+0.00.166.066 I print_info: n_ctx_train           = 4096
+0.00.166.066 I print_info: n_embd_inp            = 2048
+0.00.166.066 I print_info: n_embd                = 2048
+0.00.166.067 I print_info: n_embd_out            = 2048
+0.00.166.067 I print_info: n_layer               = 40
+0.00.166.068 I print_info: n_layer_all           = 40
+0.00.166.074 I print_info: n_head                = 32
+0.00.166.075 I print_info: n_head_kv             = 8
+0.00.166.075 I print_info: n_rot                 = 64
+0.00.166.075 I print_info: n_swa                 = 0
+0.00.166.076 I print_info: is_swa_any            = 0
+0.00.166.077 I print_info: non_causal_type       = 0
+0.00.166.077 I print_info: n_embd_head_k         = 64
+0.00.166.077 I print_info: n_embd_head_v         = 64
+0.00.166.078 I print_info: n_gqa                 = 4
+0.00.166.079 I print_info: n_embd_k_gqa          = 512
+0.00.166.080 I print_info: n_embd_v_gqa          = 512
+0.00.166.080 I print_info: f_norm_eps            = 0.0e+00
+0.00.166.081 I print_info: f_norm_rms_eps        = 1.0e-05
+0.00.166.081 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.166.082 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.166.082 I print_info: f_logit_scale         = 8.0e+00
+0.00.166.082 I print_info: f_attn_scale          = 1.6e-02
+0.00.166.083 I print_info: f_attn_value_scale    = 0.0000
+0.00.166.083 I print_info: n_ff                  = 8192
+0.00.166.084 I print_info: n_expert              = 0
+0.00.166.084 I print_info: n_expert_used         = 0
+0.00.166.084 I print_info: n_expert_groups       = 0
+0.00.166.084 I print_info: n_group_used          = 0
+0.00.166.085 I print_info: causal attn           = 1
+0.00.166.085 I print_info: pooling type          = -1
+0.00.166.085 I print_info: rope type             = 0
+0.00.166.085 I print_info: rope scaling          = linear
+0.00.166.086 I print_info: freq_base_train       = 10000.0
+0.00.166.086 I print_info: freq_scale_train      = 1
+0.00.166.086 I print_info: n_ctx_orig_yarn       = 4096
+0.00.166.087 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.166.087 I print_info: rope_finetuned        = yes
+0.00.166.088 I print_info: model type            = 2B
+0.00.166.088 I print_info: model params          = 2.63 B
+0.00.166.089 I print_info: general.name          = Safetensors Source
+0.00.166.089 I print_info: f_embedding_scale     = 12.000000
+0.00.166.090 I print_info: f_residual_scale      = 0.220000
+0.00.166.090 I print_info: f_attention_scale     = 0.015625
+0.00.166.090 I print_info: n_ff_shexp            = 0
+0.00.166.091 I print_info: vocab type            = BPE
+0.00.166.091 I print_info: n_vocab               = 49155
+0.00.166.092 I print_info: n_merges              = 48891
+0.00.166.092 I print_info: BOS token             = 0 '<|end_of_text|>'
+0.00.166.092 I print_info: EOS token             = 0 '<|end_of_text|>'
+0.00.166.092 I print_info: EOT token             = 0 '<|end_of_text|>'
+0.00.166.093 I print_info: UNK token             = 0 '<|end_of_text|>'
+0.00.166.093 I print_info: PAD token             = 0 '<|end_of_text|>'
+0.00.166.093 I print_info: LF token              = 203 'Ċ'
+0.00.166.093 I print_info: FIM PRE token         = 1 '<fim_prefix>'
+0.00.166.093 I print_info: FIM SUF token         = 3 '<fim_suffix>'
+0.00.166.093 I print_info: FIM MID token         = 2 '<fim_middle>'
+0.00.166.094 I print_info: FIM PAD token         = 4 '<fim_pad>'
+0.00.166.094 I print_info: FIM REP token         = 18 '<reponame>'
+0.00.166.094 I print_info: EOG token             = 0 '<|end_of_text|>'
+0.00.166.094 I print_info: EOG token             = 4 '<fim_pad>'
+0.00.166.094 I print_info: EOG token             = 18 '<reponame>'
+0.00.166.094 I print_info: max token length      = 512
+0.00.166.325 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+0.00.194.846 I load_tensors: offloading output layer to GPU
+0.00.194.849 I load_tensors: offloading 39 repeating layers to GPU
+0.00.194.850 I load_tensors: offloaded 41/41 layers to GPU
+0.00.194.855 I load_tensors:      Vulkan0 model buffer size =  1394.89 MiB
+0.00.194.856 I load_tensors:  Vulkan_Host model buffer size =    54.00 MiB
+0.00.345.056 I cmn  common_init_: added <|end_of_text|> logit bias = -inf
+0.00.345.072 I cmn  common_init_: added <fim_pad> logit bias = -inf
+0.00.345.073 I cmn  common_init_: added <reponame> logit bias = -inf
+0.00.345.429 I llama_init_from_model: enabling flash_attn since it is required for quantized V cache
+0.00.345.447 I llama_context: constructing llama_context
+0.00.345.449 I llama_context: n_seq_max             = 1
+0.00.345.449 I llama_context: n_ctx                 = 4096
+0.00.345.449 I llama_context: n_ctx_seq             = 4096
+0.00.345.449 I llama_context: n_batch               = 2048
+0.00.345.449 I llama_context: n_ubatch              = 512
+0.00.345.450 I llama_context: causal_attn           = 1
+0.00.345.450 I llama_context: flash_attn            = enabled
+0.00.345.450 I llama_context: kv_unified            = false
+0.00.345.453 I llama_context: freq_base             = 10000.0
+0.00.345.454 I llama_context: freq_scale            = 1
+0.00.345.454 I llama_context: n_rs_seq              = 0
+0.00.345.454 I llama_context: n_outputs_max         = 1
+0.00.345.454 I llama_context: n_outputs_max_per_seq = 1
+0.00.345.598 I llama_context: Vulkan_Host  output buffer size =     0.19 MiB
+0.00.349.100 I llama_kv_cache:    Vulkan0 KV buffer size =   140.00 MiB
+0.00.366.162 I llama_kv_cache: size =  140.00 MiB (  4096 cells,  40 layers,  1/1 seqs), K (q5_0):   55.00 MiB, V (q8_0):   85.00 MiB
+0.00.366.164 I llama_kv_cache: n_rot_k = 64, n_embd_head_k_all = 64
+0.00.366.164 I llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 64
+0.00.366.171 I sched_reserve: reserving ...
+0.00.366.372 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.00.368.995 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.00.371.330 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.00.373.731 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.00.384.293 I sched_reserve:    Vulkan0 compute buffer size =    68.04 MiB
+0.00.384.296 I sched_reserve: Vulkan_Host compute buffer size =    20.06 MiB
+0.00.384.297 I sched_reserve: graph: nodes = 1811, splits = 2, input objects = 4, input tensors = 11
+0.00.384.298 I sched_reserve: reserve took 18.13 ms, sched copies = 1
+0.00.384.322 I cmn          init: llama threadpool init, n_threads = 8
+0.00.384.343 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.00.485.133 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.00.485.150 I spec common_specu: no implementations specified for speculative decoding
+0.00.485.153 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+0.00.485.184 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.00.485.185 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.00.485.185 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.00.485.185 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+0.00.485.201 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+0.00.487.872 I srv          init: init: chat template, example_format: '<|start_of_role|>system<|end_of_role|>You are a helpful assistant<|end_of_text|>
 <|start_of_role|>user<|end_of_role|>Hello<|end_of_text|>
 <|start_of_role|>assistant<|end_of_role|>Hi there<|end_of_text|>
 <|start_of_role|>user<|end_of_role|>How are you?<|end_of_text|>
 <|start_of_role|>assistant<|end_of_role|>'
-0.00.488.078 I srv          init: init: chat template, thinking = 0
-0.00.488.088 I srv          init: preserve_reasoning kwarg: not supported by template
-0.00.488.123 I srv  llama_server: model loaded
-0.00.488.128 I srv  llama_server: listening on http://127.0.0.1:8210
-0.00.488.204 I srv  update_slots: all slots are idle
-0.00.506.161 I srv  server_strea: conv_id= (empty=1)
-0.00.507.305 I slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
-0.00.507.312 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
-0.00.507.312 I srv  get_availabl: updating prompt cache
-0.00.507.317 I srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
-0.00.507.322 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 4096 tokens, 8589934592 est)
-0.00.507.324 I srv  get_availabl: prompt cache update took 0.01 ms
-0.00.507.408 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
-0.00.507.420 I slot launch_slot_: id  0 | task -1 | sampler params: 
+0.00.488.015 I srv          init: init: chat template, thinking = 0
+0.00.488.025 I srv          init: preserve_reasoning kwarg: not supported by template
+0.00.488.064 I srv  llama_server: model loaded
+0.00.488.070 I srv  llama_server: listening on http://127.0.0.1:8210
+0.00.488.154 I srv  update_slots: all slots are idle
+0.00.497.741 I srv  server_strea: conv_id= (empty=1)
+0.00.498.498 I slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+0.00.498.505 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.00.498.506 I srv  get_availabl: updating prompt cache
+0.00.498.511 I srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+0.00.498.516 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 4096 tokens, 8589934592 est)
+0.00.498.517 I srv  get_availabl: prompt cache update took 0.01 ms
+0.00.498.587 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.498.596 I slot launch_slot_: id  0 | task -1 | sampler params: 
 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
 	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
-0.00.507.421 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
-0.00.507.430 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 299
-0.00.507.441 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
-0.00.507.530 I slot init_sampler: id  0 | task 0 | init sampler, took 0.05 ms, tokens: text = 299, total = 299
-0.05.641.825 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  25.84 t/s, tg_3s =  26.10 t/s
-0.07.885.502 I srv    operator(): operator(): cleaning up before exit...
-0.07.885.624 W srv          stop: cancel task, id_task = 0
-0.07.886.346 I common_memory_breakdown_print: | memory breakdown [MiB]               | total    free    self   model   context   compute    unaccounted |
-0.07.886.349 I common_memory_breakdown_print: |   - Vulkan0 (Graphics (RADV RENOIR)) | 32346 = 30493 + (1602 =  1394 +     140 +      68) +         249 |
-0.07.886.349 I common_memory_breakdown_print: |   - Host                             |                    74 =    54 +       0 +      20                |
+0.00.498.597 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.00.498.608 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 299
+0.00.498.620 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.00.498.699 I slot init_sampler: id  0 | task 0 | init sampler, took 0.05 ms, tokens: text = 299, total = 299
+0.05.603.333 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  25.92 t/s, tg_3s =  26.18 t/s
+0.08.606.295 I slot print_timing: id  0 | task 0 | n_gen =    178, tg =  25.94 t/s, tg_3s =  25.97 t/s
+0.11.622.003 I slot print_timing: id  0 | task 0 | n_gen =    255, tg =  25.82 t/s, tg_3s =  25.53 t/s
+0.14.631.795 I slot print_timing: id  0 | task 0 | n_gen =    331, tg =  25.69 t/s, tg_3s =  25.25 t/s
+0.17.664.338 I slot print_timing: id  0 | task 0 | n_gen =    408, tg =  25.63 t/s, tg_3s =  25.39 t/s
+0.20.664.650 I slot print_timing: id  0 | task 0 | n_gen =    484, tg =  25.58 t/s, tg_3s =  25.33 t/s
+0.23.668.808 I slot print_timing: id  0 | task 0 | n_gen =    559, tg =  25.50 t/s, tg_3s =  24.97 t/s
+0.26.669.063 I slot print_timing: id  0 | task 0 | n_gen =    634, tg =  25.44 t/s, tg_3s =  25.00 t/s
+0.29.669.283 I slot print_timing: id  0 | task 0 | n_gen =    709, tg =  25.39 t/s, tg_3s =  25.00 t/s
+0.32.673.865 I slot print_timing: id  0 | task 0 | n_gen =    783, tg =  25.32 t/s, tg_3s =  24.63 t/s
+0.35.686.895 I slot print_timing: id  0 | task 0 | n_gen =    857, tg =  25.25 t/s, tg_3s =  24.56 t/s
+0.38.701.934 I slot print_timing: id  0 | task 0 | n_gen =    931, tg =  25.19 t/s, tg_3s =  24.54 t/s
+0.41.738.651 I slot print_timing: id  0 | task 0 | n_gen =   1005, tg =  25.13 t/s, tg_3s =  24.37 t/s
+0.44.771.429 I slot print_timing: id  0 | task 0 | n_gen =   1078, tg =  25.05 t/s, tg_3s =  24.07 t/s
+0.47.808.568 I slot print_timing: id  0 | task 0 | n_gen =   1151, tg =  24.99 t/s, tg_3s =  24.04 t/s
+0.50.847.631 I slot print_timing: id  0 | task 0 | n_gen =   1224, tg =  24.93 t/s, tg_3s =  24.02 t/s
+0.53.888.183 I slot print_timing: id  0 | task 0 | n_gen =   1296, tg =  24.85 t/s, tg_3s =  23.68 t/s
+0.56.889.326 I slot print_timing: id  0 | task 0 | n_gen =   1367, tg =  24.79 t/s, tg_3s =  23.66 t/s
+0.59.929.419 I slot print_timing: id  0 | task 0 | n_gen =   1439, tg =  24.73 t/s, tg_3s =  23.68 t/s
+1.02.941.933 I slot print_timing: id  0 | task 0 | n_gen =   1510, tg =  24.67 t/s, tg_3s =  23.57 t/s
+1.05.953.437 I slot print_timing: id  0 | task 0 | n_gen =   1580, tg =  24.61 t/s, tg_3s =  23.24 t/s
+1.08.965.466 I slot print_timing: id  0 | task 0 | n_gen =   1650, tg =  24.55 t/s, tg_3s =  23.24 t/s
+1.11.977.845 I slot print_timing: id  0 | task 0 | n_gen =   1720, tg =  24.49 t/s, tg_3s =  23.24 t/s
+1.15.016.829 I slot print_timing: id  0 | task 0 | n_gen =   1790, tg =  24.43 t/s, tg_3s =  23.03 t/s
+1.18.017.617 I slot print_timing: id  0 | task 0 | n_gen =   1859, tg =  24.37 t/s, tg_3s =  22.99 t/s
+1.21.053.481 I slot print_timing: id  0 | task 0 | n_gen =   1929, tg =  24.32 t/s, tg_3s =  23.06 t/s
+1.24.069.901 I slot print_timing: id  0 | task 0 | n_gen =   1998, tg =  24.27 t/s, tg_3s =  22.87 t/s
+1.27.083.642 I slot print_timing: id  0 | task 0 | n_gen =   2066, tg =  24.21 t/s, tg_3s =  22.56 t/s
+1.28.683.837 I slot print_timing: id  0 | task 0 | prompt eval time =    1285.22 ms /   299 tokens (    4.30 ms per token,   232.64 tokens per second)
+1.28.683.841 I slot print_timing: id  0 | task 0 |        eval time =   86899.99 ms /  2102 tokens (   41.36 ms per token,    24.18 tokens per second)
+1.28.683.842 I slot print_timing: id  0 | task 0 |       total time =   88185.21 ms /  2401 tokens
+1.28.683.847 I slot print_timing: id  0 | task 0 |    graphs reused =       2093
+1.28.683.847 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.28.683.895 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2400, truncated = 0
+1.28.683.908 I srv  update_slots: all slots are idle
+1.28.695.690 I srv  server_strea: conv_id= (empty=1)
+1.28.699.110 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.878 (2400/2735) > 0.100
+1.28.699.114 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.878 (> 0.100 thold), f_keep = 1.000
+1.28.699.186 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+1.28.699.200 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+1.28.699.201 I slot launch_slot_: id  0 | task 2103 | processing task, is_child = 0
+1.28.699.206 I slot   operator(): id  0 | task 2103 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2735
+1.28.699.212 I slot   operator(): id  0 | task 2103 | cached n_tokens = 2400, memory_seq_rm [2400, end)
+1.28.699.617 I slot init_sampler: id  0 | task 2103 | init sampler, took 0.39 ms, tokens: text = 2735, total = 2735
+1.35.793.726 I slot print_timing: id  0 | task 2103 | n_gen =    100, tg =  22.03 t/s, tg_3s =  22.25 t/s
+1.38.815.554 I slot print_timing: id  0 | task 2103 | n_gen =    166, tg =  21.96 t/s, tg_3s =  21.84 t/s
+1.41.840.726 I slot print_timing: id  0 | task 2103 | n_gen =    232, tg =  21.92 t/s, tg_3s =  21.82 t/s
+1.44.873.686 I slot print_timing: id  0 | task 2103 | n_gen =    298, tg =  21.88 t/s, tg_3s =  21.76 t/s
+1.47.879.168 I slot print_timing: id  0 | task 2103 | n_gen =    363, tg =  21.84 t/s, tg_3s =  21.63 t/s
+1.50.908.335 I slot print_timing: id  0 | task 2103 | n_gen =    428, tg =  21.78 t/s, tg_3s =  21.46 t/s
+1.53.925.520 I slot print_timing: id  0 | task 2103 | n_gen =    493, tg =  21.75 t/s, tg_3s =  21.54 t/s
+1.56.952.317 I slot print_timing: id  0 | task 2103 | n_gen =    558, tg =  21.71 t/s, tg_3s =  21.47 t/s
+1.59.963.802 I slot print_timing: id  0 | task 2103 | n_gen =    622, tg =  21.67 t/s, tg_3s =  21.25 t/s
+2.02.994.369 I slot print_timing: id  0 | task 2103 | n_gen =    686, tg =  21.61 t/s, tg_3s =  21.12 t/s
+2.06.018.159 I slot print_timing: id  0 | task 2103 | n_gen =    750, tg =  21.57 t/s, tg_3s =  21.17 t/s
+2.08.528.852 I srv  server_strea: conv_id= (empty=1)
+2.08.572.038 I slot get_availabl: id  0 | task 2103 |  - skipping, is_processing = 1
+2.08.572.333 W srv          stop: cancel task, id_task = 2103
+2.08.619.216 I slot      release: id  0 | task 2103 | stop processing: n_tokens = 3539, truncated = 0
+2.08.619.232 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.726 (223/307) > 0.100
+2.08.619.233 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.726 (> 0.100 thold), f_keep = 0.063
+2.08.619.234 I srv  get_availabl: updating prompt cache
+2.08.619.369 I srv   prompt_save:  - saving prompt with length 3539, total state size = 121.003 MiB (draft: 0.000 MiB)
+2.08.703.468 I srv          load:  - looking for better prompt, base f_keep = 0.063, f_sim = 0.726
+2.08.703.475 I srv          load:    - prompt with length    3539, lcp =     223, f_keep = 0.063, f_sim = 0.726
+2.08.703.479 I srv        update:  - cache state: 1 prompts, 121.003 MiB (limits: 8192.000 MiB, 4096 tokens, 239592 est)
+2.08.703.480 I srv        update:    - prompt 0x55c1e357acb0:    3539 tokens, checkpoints:  0,   121.003 MiB
+2.08.703.481 I srv  get_availabl: prompt cache update took 84.25 ms
+2.08.703.620 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2.08.703.627 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.08.703.629 I slot launch_slot_: id  0 | task 2908 | processing task, is_child = 0
+2.08.703.638 I slot   operator(): id  0 | task 2908 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 307
+2.08.703.645 I slot   operator(): id  0 | task 2908 | cached n_tokens = 223, memory_seq_rm [223, end)
+2.08.704.247 I slot init_sampler: id  0 | task 2908 | init sampler, took 0.03 ms, tokens: text = 307, total = 307
+2.13.034.447 I slot print_timing: id  0 | task 2908 | n_gen =    100, tg =  25.83 t/s, tg_3s =  26.09 t/s
+2.15.346.386 I slot print_timing: id  0 | task 2908 | prompt eval time =     497.88 ms /    84 tokens (    5.93 ms per token,   168.72 tokens per second)
+2.15.346.390 I slot print_timing: id  0 | task 2908 |        eval time =    6144.85 ms /   160 tokens (   38.65 ms per token,    25.88 tokens per second)
+2.15.346.390 I slot print_timing: id  0 | task 2908 |       total time =    6642.73 ms /   244 tokens
+2.15.346.391 I slot print_timing: id  0 | task 2908 |    graphs reused =       3051
+2.15.346.392 I slot print_timing: id  0 | task 2908 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.15.346.428 I slot      release: id  0 | task 2908 | stop processing: n_tokens = 466, truncated = 0
+2.15.346.434 I srv  update_slots: all slots are idle
+2.15.348.985 I srv  server_strea: conv_id= (empty=1)
+2.15.350.484 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.575 (466/811) > 0.100
+2.15.350.488 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.575 (> 0.100 thold), f_keep = 1.000
+2.15.350.553 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2.15.350.565 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.15.350.566 I slot launch_slot_: id  0 | task 3071 | processing task, is_child = 0
+2.15.350.571 I slot   operator(): id  0 | task 3071 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 811
+2.15.350.576 I slot   operator(): id  0 | task 3071 | cached n_tokens = 466, memory_seq_rm [466, end)
+2.15.350.703 I slot init_sampler: id  0 | task 3071 | init sampler, took 0.11 ms, tokens: text = 811, total = 811
+2.21.135.124 I slot print_timing: id  0 | task 3071 | n_gen =    100, tg =  25.00 t/s, tg_3s =  25.26 t/s
+2.23.057.571 I slot print_timing: id  0 | task 3071 | prompt eval time =    1824.99 ms /   345 tokens (    5.29 ms per token,   189.04 tokens per second)
+2.23.057.574 I slot print_timing: id  0 | task 3071 |        eval time =    5881.98 ms /   148 tokens (   40.01 ms per token,    24.99 tokens per second)
+2.23.057.575 I slot print_timing: id  0 | task 3071 |       total time =    7706.98 ms /   493 tokens
+2.23.057.576 I slot print_timing: id  0 | task 3071 |    graphs reused =       3197
+2.23.057.577 I slot print_timing: id  0 | task 3071 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.23.057.639 I slot      release: id  0 | task 3071 | stop processing: n_tokens = 958, truncated = 0
+2.23.057.647 I srv  update_slots: all slots are idle
+2.23.060.441 I srv  server_strea: conv_id= (empty=1)
+2.23.061.181 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.705 (222/315) > 0.100
+2.23.061.185 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.705 (> 0.100 thold), f_keep = 0.232
+2.23.061.185 I srv  get_availabl: updating prompt cache
+2.23.061.236 I srv   prompt_save:  - saving prompt with length 958, total state size = 32.756 MiB (draft: 0.000 MiB)
+2.23.088.347 I srv          load:  - looking for better prompt, base f_keep = 0.232, f_sim = 0.705
+2.23.088.354 I srv          load:    - prompt with length    3539, lcp =     222, f_keep = 0.063, f_sim = 0.705
+2.23.088.356 I srv          load:    - prompt with length     958, lcp =     222, f_keep = 0.232, f_sim = 0.705
+2.23.088.360 I srv        update:  - cache state: 2 prompts, 153.759 MiB (limits: 8192.000 MiB, 4096 tokens, 239591 est)
+2.23.088.361 I srv        update:    - prompt 0x55c1e357acb0:    3539 tokens, checkpoints:  0,   121.003 MiB
+2.23.088.362 I srv        update:    - prompt 0x55c1e46986b0:     958 tokens, checkpoints:  0,    32.756 MiB
+2.23.088.364 I srv  get_availabl: prompt cache update took 27.18 ms
+2.23.088.498 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2.23.088.505 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.23.088.507 I slot launch_slot_: id  0 | task 3220 | processing task, is_child = 0
+2.23.088.517 I slot   operator(): id  0 | task 3220 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 315
+2.23.088.525 I slot   operator(): id  0 | task 3220 | cached n_tokens = 222, memory_seq_rm [222, end)
+2.23.088.763 I slot init_sampler: id  0 | task 3220 | init sampler, took 0.05 ms, tokens: text = 315, total = 315
+2.27.423.164 I slot print_timing: id  0 | task 3220 | n_gen =    100, tg =  25.93 t/s, tg_3s =  26.20 t/s
+2.28.465.204 I slot print_timing: id  0 | task 3220 | prompt eval time =     517.15 ms /    93 tokens (    5.56 ms per token,   179.83 tokens per second)
+2.28.465.207 I slot print_timing: id  0 | task 3220 |        eval time =    4859.53 ms /   127 tokens (   38.57 ms per token,    25.93 tokens per second)
+2.28.465.208 I slot print_timing: id  0 | task 3220 |       total time =    5376.68 ms /   220 tokens
+2.28.465.209 I slot print_timing: id  0 | task 3220 |    graphs reused =       3322
+2.28.465.210 I slot print_timing: id  0 | task 3220 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.28.465.248 I slot      release: id  0 | task 3220 | stop processing: n_tokens = 441, truncated = 0
+2.28.465.255 I srv  update_slots: all slots are idle
+2.28.467.545 I srv  server_strea: conv_id= (empty=1)
+2.28.468.962 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.555 (441/794) > 0.100
+2.28.468.965 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.555 (> 0.100 thold), f_keep = 1.000
+2.28.469.037 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2.28.469.045 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.28.469.045 I slot launch_slot_: id  0 | task 3348 | processing task, is_child = 0
+2.28.469.049 I slot   operator(): id  0 | task 3348 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 794
+2.28.469.054 I slot   operator(): id  0 | task 3348 | cached n_tokens = 441, memory_seq_rm [441, end)
+2.28.469.181 I slot init_sampler: id  0 | task 3348 | init sampler, took 0.11 ms, tokens: text = 794, total = 794
+2.34.265.652 I slot print_timing: id  0 | task 3348 | n_gen =    100, tg =  24.98 t/s, tg_3s =  25.23 t/s
+2.35.462.234 I slot print_timing: id  0 | task 3348 | prompt eval time =    1833.22 ms /   353 tokens (    5.19 ms per token,   192.56 tokens per second)
+2.35.462.238 I slot print_timing: id  0 | task 3348 |        eval time =    5159.95 ms /   130 tokens (   40.00 ms per token,    25.00 tokens per second)
+2.35.462.239 I slot print_timing: id  0 | task 3348 |       total time =    6993.17 ms /   483 tokens
+2.35.462.240 I slot print_timing: id  0 | task 3348 |    graphs reused =       3450
+2.35.462.240 I slot print_timing: id  0 | task 3348 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.35.462.298 I slot      release: id  0 | task 3348 | stop processing: n_tokens = 923, truncated = 0
+2.35.462.312 I srv  update_slots: all slots are idle
+2.35.464.559 I srv  server_strea: conv_id= (empty=1)
+2.35.465.370 I slot get_availabl: id  0 | task -1 |  - checking sim = 0.687 (222/323) > 0.100
+2.35.465.378 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.687 (> 0.100 thold), f_keep = 0.241
+2.35.465.379 I srv  get_availabl: updating prompt cache
+2.35.465.425 I srv   prompt_save:  - saving prompt with length 923, total state size = 31.559 MiB (draft: 0.000 MiB)
+2.35.490.619 I srv          load:  - looking for better prompt, base f_keep = 0.241, f_sim = 0.687
+2.35.490.626 I srv          load:    - prompt with length    3539, lcp =     222, f_keep = 0.063, f_sim = 0.687
+2.35.490.627 I srv          load:    - prompt with length     958, lcp =     222, f_keep = 0.232, f_sim = 0.687
+2.35.490.629 I srv          load:    - prompt with length     923, lcp =     222, f_keep = 0.241, f_sim = 0.687
+2.35.490.633 I srv        update:  - cache state: 3 prompts, 185.319 MiB (limits: 8192.000 MiB, 4096 tokens, 239590 est)
+2.35.490.635 I srv        update:    - prompt 0x55c1e357acb0:    3539 tokens, checkpoints:  0,   121.003 MiB
+2.35.490.636 I srv        update:    - prompt 0x55c1e46986b0:     958 tokens, checkpoints:  0,    32.756 MiB
+2.35.490.637 I srv        update:    - prompt 0x55c1e44ff8b0:     923 tokens, checkpoints:  0,    31.559 MiB
+2.35.490.638 I srv  get_availabl: prompt cache update took 25.26 ms
+2.35.490.757 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2.35.490.766 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.35.490.768 I slot launch_slot_: id  0 | task 3479 | processing task, is_child = 0
+2.35.490.777 I slot   operator(): id  0 | task 3479 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 323
+2.35.490.784 I slot   operator(): id  0 | task 3479 | cached n_tokens = 222, memory_seq_rm [222, end)
+2.35.491.006 I slot init_sampler: id  0 | task 3479 | init sampler, took 0.05 ms, tokens: text = 323, total = 323
+2.39.829.809 I slot print_timing: id  0 | task 3479 | n_gen =    100, tg =  25.96 t/s, tg_3s =  26.22 t/s
+2.42.832.924 I slot print_timing: id  0 | task 3479 | n_gen =    178, tg =  25.97 t/s, tg_3s =  25.97 t/s
+2.45.860.851 I slot print_timing: id  0 | task 3479 | n_gen =    255, tg =  25.80 t/s, tg_3s =  25.43 t/s
+2.48.894.997 I slot print_timing: id  0 | task 3479 | n_gen =    332, tg =  25.70 t/s, tg_3s =  25.38 t/s
+2.51.925.829 I slot print_timing: id  0 | task 3479 | n_gen =    409, tg =  25.64 t/s, tg_3s =  25.41 t/s
+2.54.944.615 I slot print_timing: id  0 | task 3479 | n_gen =    485, tg =  25.57 t/s, tg_3s =  25.18 t/s
+2.57.954.278 I slot print_timing: id  0 | task 3479 | n_gen =    560, tg =  25.48 t/s, tg_3s =  24.92 t/s
+3.00.954.393 I slot print_timing: id  0 | task 3479 | n_gen =    635, tg =  25.42 t/s, tg_3s =  25.00 t/s
+3.03.971.422 I slot print_timing: id  0 | task 3479 | n_gen =    710, tg =  25.36 t/s, tg_3s =  24.86 t/s
+3.06.986.957 I slot print_timing: id  0 | task 3479 | n_gen =    784, tg =  25.28 t/s, tg_3s =  24.54 t/s
+3.10.011.867 I slot print_timing: id  0 | task 3479 | n_gen =    858, tg =  25.21 t/s, tg_3s =  24.46 t/s
+3.13.022.584 I slot print_timing: id  0 | task 3479 | n_gen =    932, tg =  25.16 t/s, tg_3s =  24.58 t/s
+3.16.031.033 I slot print_timing: id  0 | task 3479 | n_gen =   1005, tg =  25.09 t/s, tg_3s =  24.27 t/s
+3.19.063.352 I slot print_timing: id  0 | task 3479 | n_gen =   1078, tg =  25.02 t/s, tg_3s =  24.07 t/s
+3.22.099.300 I slot print_timing: id  0 | task 3479 | n_gen =   1151, tg =  24.95 t/s, tg_3s =  24.05 t/s
+3.25.102.018 I slot print_timing: id  0 | task 3479 | n_gen =   1223, tg =  24.90 t/s, tg_3s =  23.98 t/s
+3.28.142.924 I slot print_timing: id  0 | task 3479 | n_gen =   1295, tg =  24.82 t/s, tg_3s =  23.68 t/s
+3.31.143.209 I slot print_timing: id  0 | task 3479 | n_gen =   1366, tg =  24.76 t/s, tg_3s =  23.66 t/s
+3.34.183.773 I slot print_timing: id  0 | task 3479 | n_gen =   1438, tg =  24.70 t/s, tg_3s =  23.68 t/s
+3.37.216.884 I slot print_timing: id  0 | task 3479 | n_gen =   1509, tg =  24.64 t/s, tg_3s =  23.41 t/s
+3.40.230.033 I slot print_timing: id  0 | task 3479 | n_gen =   1579, tg =  24.57 t/s, tg_3s =  23.23 t/s
+3.43.243.520 I slot print_timing: id  0 | task 3479 | n_gen =   1649, tg =  24.51 t/s, tg_3s =  23.23 t/s
+3.46.254.374 I slot print_timing: id  0 | task 3479 | n_gen =   1719, tg =  24.46 t/s, tg_3s =  23.25 t/s
+3.49.264.519 I slot print_timing: id  0 | task 3479 | n_gen =   1788, tg =  24.40 t/s, tg_3s =  22.92 t/s
+3.52.277.726 I slot print_timing: id  0 | task 3479 | n_gen =   1857, tg =  24.34 t/s, tg_3s =  22.90 t/s
+3.55.292.729 I slot print_timing: id  0 | task 3479 | n_gen =   1926, tg =  24.28 t/s, tg_3s =  22.89 t/s
+3.58.324.874 I slot print_timing: id  0 | task 3479 | n_gen =   1995, tg =  24.23 t/s, tg_3s =  22.76 t/s
+4.01.343.687 I slot print_timing: id  0 | task 3479 | n_gen =   2063, tg =  24.17 t/s, tg_3s =  22.53 t/s
+4.04.366.973 I slot print_timing: id  0 | task 3479 | n_gen =   2131, tg =  24.11 t/s, tg_3s =  22.49 t/s
+4.07.384.926 I slot print_timing: id  0 | task 3479 | n_gen =   2199, tg =  24.06 t/s, tg_3s =  22.53 t/s
+4.10.424.887 I slot print_timing: id  0 | task 3479 | n_gen =   2267, tg =  24.00 t/s, tg_3s =  22.37 t/s
+4.13.439.671 I slot print_timing: id  0 | task 3479 | n_gen =   2334, tg =  23.95 t/s, tg_3s =  22.22 t/s
+4.16.466.637 I slot print_timing: id  0 | task 3479 | n_gen =   2401, tg =  23.89 t/s, tg_3s =  22.13 t/s
+4.19.489.668 I slot print_timing: id  0 | task 3479 | n_gen =   2468, tg =  23.84 t/s, tg_3s =  22.16 t/s
+4.22.509.088 I slot print_timing: id  0 | task 3479 | n_gen =   2534, tg =  23.79 t/s, tg_3s =  21.86 t/s
+4.25.523.372 I slot print_timing: id  0 | task 3479 | n_gen =   2600, tg =  23.73 t/s, tg_3s =  21.90 t/s
+4.28.554.463 I slot print_timing: id  0 | task 3479 | n_gen =   2666, tg =  23.68 t/s, tg_3s =  21.77 t/s
+4.31.584.354 I slot print_timing: id  0 | task 3479 | n_gen =   2732, tg =  23.63 t/s, tg_3s =  21.78 t/s
+4.34.604.615 I slot print_timing: id  0 | task 3479 | n_gen =   2797, tg =  23.58 t/s, tg_3s =  21.52 t/s
+4.37.634.153 I slot print_timing: id  0 | task 3479 | n_gen =   2862, tg =  23.52 t/s, tg_3s =  21.46 t/s
+4.40.654.293 I slot print_timing: id  0 | task 3479 | n_gen =   2927, tg =  23.48 t/s, tg_3s =  21.52 t/s
+4.43.545.183 I srv    operator(): operator(): cleaning up before exit...
+4.43.545.330 W srv          stop: cancel task, id_task = 3479
+4.43.545.897 I common_memory_breakdown_print: | memory breakdown [MiB]               | total    free    self   model   context   compute    unaccounted |
+4.43.545.899 I common_memory_breakdown_print: |   - Vulkan0 (Graphics (RADV RENOIR)) | 32345 = 30454 + (1602 =  1394 +     140 +      68) +         288 |
+4.43.545.900 I common_memory_breakdown_print: |   - Host                             |                    74 =    54 +       0 +      20                |
