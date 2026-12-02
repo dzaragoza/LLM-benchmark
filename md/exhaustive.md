@@ -70,7 +70,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM-2B-sft | 3 | Q4_0 | k=q5_0 v=q4_1 | 29.1 |
 | phi-2 | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | RWKV7-World-2.9B | 2 | Q4_0 | k=q4_0 v=q5_1 | 40.5 |
-| AI21-Jamba2-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| AI21-Jamba2-3B | 0 | Q4_1 | k=q5_0 v=q5_1 | 49.2 |
 | SmolLM3-3B | - | (not measured) | - | - |
 | Qwen2.5-3B-Instruct | - | (not measured) | - | - |
 | granite-4.0-h-micro | - | (not measured) | - | - |
