@@ -72,7 +72,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | RWKV7-World-2.9B | 2 | Q4_0 | k=q4_0 v=q5_1 | 40.5 |
 | AI21-Jamba2-3B | 0 | Q4_1 | k=q5_0 v=q5_1 | 49.2 |
 | SmolLM3-3B | 4 | Q5_1 | k=q8_0 v=q4_0 | 182.1 |
-| Qwen2.5-3B-Instruct | 3 | Q4_1 | k=q5_0 v=q8_0 | 95.8 |
+| Qwen2.5-3B-Instruct | 4 | Q5_0 | k=q5_1 v=q8_0 | 228.8 |
 | granite-4.0-h-micro | - | (not measured) | - | - |
 | AI21-Jamba-Reasoning-3B | - | (not measured) | - | - |
 | Llama-3.2-3B-Instruct | - | (not measured) | - | - |
