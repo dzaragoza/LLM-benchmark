@@ -75,7 +75,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2.5-3B-Instruct | 4 | Q5_K_M | k=q5_0 v=q4_1 | 221.7 |
 | granite-4.0-h-micro | 4 | Q3_K_L | k=q5_0 v=f16 | 160.6 |
 | AI21-Jamba-Reasoning-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| Llama-3.2-3B-Instruct | 1 | Q2_K | k=q4_0 v=f16 | 141.9 |
+| Llama-3.2-3B-Instruct | 1 | Q3_K_M | k=q5_0 v=q5_1 | 74.0 |
 | granite-4.0-micro | - | (not measured) | - | - |
 | granite-4.1-3b | - | (not measured) | - | - |
 | granite-4.2-3b | - | (not measured) | - | - |
