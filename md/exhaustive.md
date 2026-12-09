@@ -8,6 +8,8 @@ the sum of its pass times, 128s PER LEVEL)
 
 | score | candidate | total time (s) |
 |---|---|---|
+| 9 | granite-4.0-micro Q4_1 k=f16 v=q8_0 | 470.1 |
+| 8 | granite-4.0-micro Q4_1 k=q5_0 v=f16 | 398.2 |
 | 7 | gemma-2-2b-it F16 k=q8_0 v=f16 | 360.1 |
 | 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
 | 5 | gemma-2-2b-it Q4_0 k=iq4_nl v=q5_0 | 95.4 |
@@ -32,6 +34,8 @@ flat: every exam level gets the full 128s (no adaptive scaling)
 | 6 | 128.0 |
 | 7 | 128.0 |
 | 8 | 128.0 |
+| 9 | 128.0 |
+| 10 | 128.0 |
 
 ## the per-model best (t=128s)
 
@@ -76,7 +80,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-h-micro | 4 | Q3_K_L | k=q5_0 v=f16 | 160.6 |
 | AI21-Jamba-Reasoning-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Llama-3.2-3B-Instruct | 2 | Q4_1 | k=q4_0 v=q4_0 | 72.6 |
-| granite-4.0-micro | 5 | Q4_0 | k=q8_0 v=q5_1 | 142.7 |
+| granite-4.0-micro | 9 | Q4_1 | k=f16 v=q8_0 | 470.1 |
 | granite-4.1-3b | - | (not measured) | - | - |
 | granite-4.2-3b | - | (not measured) | - | - |
 | Phi-3-mini-128k-instruct | - | (not measured) | - | - |
