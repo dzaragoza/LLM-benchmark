@@ -10,7 +10,7 @@ the sum of its pass times, 128s PER LEVEL)
 |---|---|---|
 | 9 | granite-4.0-micro Q4_1 k=f16 v=q8_0 | 470.1 |
 | 8 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
-| 7 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
+| 7 | granite-4.1-3b Q5_0 k=q5_1 v=q4_0 | 290.0 |
 | 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
 | 5 | gemma-2-2b-it Q4_0 k=iq4_nl v=q5_0 | 95.4 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
