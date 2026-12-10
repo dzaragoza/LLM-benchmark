@@ -81,7 +81,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | AI21-Jamba-Reasoning-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Llama-3.2-3B-Instruct | 2 | Q4_1 | k=q4_0 v=q4_0 | 72.6 |
 | granite-4.0-micro | 9 | Q4_1 | k=f16 v=q8_0 | 470.1 |
-| granite-4.1-3b | 0 | Q2_K | k=iq4_nl v=f16 | 5.4 |
+| granite-4.1-3b | 3 | Q3_K_S | k=q4_0 v=q4_1 | 104.3 |
 | granite-4.2-3b | - | (not measured) | - | - |
 | Phi-3-mini-128k-instruct | - | (not measured) | - | - |
 | Phi-3-mini-4k-instruct | - | (not measured) | - | - |
