@@ -140,6 +140,23 @@ def ensure_imatrix(fam: str, famdir: str, f16: str) -> str | None:
     return out
 
 
+def _chat_template(st_dir: str) -> str | None:
+    """The chat template from the source repo's tokenizer_config.json
+    (downloaded with the safetensors snapshot via the '*.json' pattern).
+    The converter only embeds a template when given one explicitly -
+    without this the f16 GGUF (and every rung quantized from it) ships
+    with no template and llama-server cannot apply one."""
+    import json
+
+    cfg = os.path.join(st_dir, "tokenizer_config.json")
+    try:
+        with open(cfg, encoding="utf-8") as f:
+            tpl = json.load(f).get("chat_template")
+    except (OSError, ValueError):
+        return None
+    return tpl if isinstance(tpl, str) and tpl.strip() else None
+
+
 GUIDE = {
     2: [
         "converter deps: pip install -r requirements.txt "
@@ -277,8 +294,13 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
             "  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)"
         )
         log = os.path.join(famdir, "convert-f16.log")
+        cmd = [sys.executable, CONVERTER, st_dir, "--outfile", out_f16, "--outtype", "f16"]
+        tpl = _chat_template(st_dir)
+        if tpl:
+            cmd += ["--chat-template", tpl]
+            print("  [2] embedding the repo's chat template into the f16 gguf")
         rc = run_quiet(
-            [sys.executable, CONVERTER, st_dir, "--outfile", out_f16, "--outtype", "f16"],
+            cmd,
             log,
             2,
             rung,

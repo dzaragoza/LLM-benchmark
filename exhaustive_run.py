@@ -587,6 +587,7 @@ def _run_combo(
             "999",
             "--parallel",
             "1",
+            "--jinja",
             "--reasoning",
             "off",
             "--reasoning-budget",
