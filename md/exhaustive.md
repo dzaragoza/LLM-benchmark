@@ -8,7 +8,7 @@ the sum of its pass times, 128s PER LEVEL)
 
 | score | candidate | total time (s) |
 |---|---|---|
-| 9 | granite-4.0-micro Q4_1 k=f16 v=q8_0 | 470.1 |
+| 9 | Ministral-3-3B-Instruct-2512 Q4_0 k=q8_0 v=q8_0 | 457.6 |
 | 8 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
 | 7 | granite-4.1-3b Q5_0 k=q5_1 v=q4_0 | 290.0 |
 | 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
@@ -87,7 +87,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-3-mini-4k-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Phi-3.5-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | phi-4-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| Ministral-3-3B-Instruct-2512 | 1 | Q2_K | k=iq4_nl v=q5_1 | 256.0 |
+| Ministral-3-3B-Instruct-2512 | 9 | Q4_0 | k=q8_0 v=q8_0 | 457.6 |
 | Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
 | MiniCPM3-4B | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
