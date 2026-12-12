@@ -83,11 +83,11 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-micro | 9 | Q4_1 | k=f16 v=q8_0 | 470.1 |
 | granite-4.1-3b | 8 | Q5_K_S | k=q5_1 v=iq4_nl | 358.3 |
 | granite-4.2-3b | 1 | Q4_1 | k=q4_1 v=f16 | 10.3 |
-| Phi-3-mini-128k-instruct | - | (not measured) | - | - |
-| Phi-3-mini-4k-instruct | - | (not measured) | - | - |
-| Phi-3.5-mini-instruct | - | (not measured) | - | - |
-| phi-4-mini-instruct | - | (not measured) | - | - |
-| Ministral-3-3B-Instruct-2512 | - | (not measured) | - | - |
+| Phi-3-mini-128k-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Phi-3-mini-4k-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Phi-3.5-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| phi-4-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Ministral-3-3B-Instruct-2512 | 1 | Q2_K | k=iq4_nl v=q5_1 | 256.0 |
 | Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
 | MiniCPM3-4B | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
