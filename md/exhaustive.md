@@ -9,7 +9,7 @@ the sum of its pass times, 128s PER LEVEL)
 | score | candidate | total time (s) |
 |---|---|---|
 | 12 | Ministral-3-3B-Instruct-2512 Q4_K_S k=q5_0 v=q4_1 | 879.9 |
-| 11 | Ministral-3-3B-Instruct-2512 Q4_K_S k=q5_0 v=q4_1 | 879.9 |
+| 11 | Ministral-3-3B-Instruct-2512 Q5_K_S k=q5_0 v=f16 | 691.6 |
 | 10 | Ministral-3-3B-Instruct-2512 Q4_K_M k=q4_1 v=q4_0 | 509.7 |
 | 9 | Ministral-3-3B-Instruct-2512 Q4_0 k=q8_0 v=q8_0 | 457.6 |
 | 8 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
