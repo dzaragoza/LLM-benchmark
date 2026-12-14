@@ -94,11 +94,11 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-3.5-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | phi-4-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Ministral-3-3B-Instruct-2512 | 12 | Q4_K_S | k=q5_0 v=q4_1 | 879.9 |
-| Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
-| MiniCPM3-4B | - | (not measured) | - | - |
-| gemma-3-4b-it | - | (not measured) | - | - |
-| Qwen3.5-4B | - | (not measured) | - | - |
-| gemma-4-e2b-it | - | (not measured) | - | - |
+| Qwen3-4B-Instruct-2507 | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| MiniCPM3-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| gemma-3-4b-it | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Qwen3.5-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| gemma-4-e2b-it | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Yi-1.5-6B-Chat | - | (not measured) | - | - |
 | mistral-7b-instruct-v0.3 | - | (not measured) | - | - |
 | OLMo-2-1124-7B-Instruct | - | (not measured) | - | - |
