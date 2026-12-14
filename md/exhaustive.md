@@ -12,10 +12,10 @@ the sum of its pass times, 128s PER LEVEL)
 | 11 | Ministral-3-3B-Instruct-2512 Q5_K_S k=q5_0 v=f16 | 691.6 |
 | 10 | Ministral-3-3B-Instruct-2512 Q4_K_M k=q4_1 v=q4_0 | 509.7 |
 | 9 | gemma-4-e2b-it Q4_1 k=f16 v=q4_1 | 380.3 |
-| 8 | gemma-4-e2b-it Q4_1 k=q8_0 v=q4_1 | 343.2 |
-| 7 | gemma-4-e2b-it Q4_K_S k=f16 v=q4_0 | 62.8 |
-| 6 | gemma-4-e2b-it Q4_K_S k=f16 v=q4_0 | 62.8 |
-| 5 | gemma-4-e2b-it Q4_K_S k=q4_0 v=q4_0 | 57.1 |
+| 8 | gemma-4-e2b-it Q5_0 k=q4_1 v=q5_0 | 53.0 |
+| 7 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
+| 6 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
+| 5 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
 | 3 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=f16 | 2.6 |
 | 2 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=q4_1 | 1.9 |
