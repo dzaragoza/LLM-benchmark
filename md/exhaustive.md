@@ -98,7 +98,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM3-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | gemma-3-4b-it | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Qwen3.5-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| gemma-4-e2b-it | 4 | Q3_K_S | k=q8_0 v=q5_0 | 147.6 |
+| gemma-4-e2b-it | 5 | Q4_0 | k=q5_1 v=q5_1 | 177.0 |
 | Yi-1.5-6B-Chat | - | (not measured) | - | - |
 | mistral-7b-instruct-v0.3 | - | (not measured) | - | - |
 | OLMo-2-1124-7B-Instruct | - | (not measured) | - | - |
