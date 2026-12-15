@@ -104,7 +104,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | OLMo-2-1124-7B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Falcon3-7B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Qwen2.5-7B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| gemma-4-e4b-it | 6 | Q4_0 | k=q4_0 v=q8_0 | 380.3 |
+| gemma-4-e4b-it | 8 | Q4_K_M | k=iq4_nl v=f16 | 930.4 |
 | Llama-3.1-8B-Instruct | - | (not measured) | - | - |
 | granite-3.3-8b-instruct | - | (not measured) | - | - |
 | Qwen3-8B | - | (not measured) | - | - |
