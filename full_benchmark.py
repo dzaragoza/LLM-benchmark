@@ -229,7 +229,7 @@ def preflight_selfcheck() -> None:
     assert roster and roster == roster_from_models_md(), (
         "the roster must be every model in md/models.md, in table order"
     )
-    assert roster[0][0] == "granite-4.0-h-350m", "the roster's param-ascending order broken"
+    assert roster[0][0] == "granite-4.0-350m", "the roster's param-ascending order broken"
 
     # --- the pool: the full v2 candidate census (the dry-run check,
     # folded in): every family x every rung x every kv pair, the
