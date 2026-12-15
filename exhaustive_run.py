@@ -796,21 +796,6 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         fastest = min(reach, key=lambda r: (r["t128"], -r["s128"]))
         lines.append(f"| {s} | {cand_str(fastest)} | {fastest['t128']:.1f} |")
 
-    # the per-level timer: flat - every exam level gets the full 128s
-    # (the adaptive per-GiB anchor scaling was removed)
-    seen_lv = sorted({lv for h in cands.values() if isinstance(h, dict) for lv in h if isinstance(lv, int)})
-    lines += [
-        "",
-        "## the per-level timers",
-        "",
-        "flat: every exam level gets the full 128s (no adaptive scaling)",
-        "",
-        "| level | timer (s) |",
-        "|---|---|",
-    ]
-    for lv in range(0, (max(seen_lv) + 1) if seen_lv else 1):
-        lines.append(f"| {lv} | {LEVEL_TIMEOUT_S:.1f} |")
-
     lines += [
         "",
         "## the per-model best (t=128s)",

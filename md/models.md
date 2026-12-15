@@ -6,7 +6,6 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 
 | model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | thinking? |
 |---|---|---|---|---|---|---|---|
-| granite-4.0-h-350m | 0.3403 | 0.6 | 32,768 | ibm-granite/granite-4.0-h-350m | no | https://arxiv.org/abs/2510.17848 | unknown |
 | granite-4.0-350m | 0.3524 | 0.7 | 32,768 | ibm-granite/granite-4.0-350m | no | https://arxiv.org/abs/2510.17848 | unknown |
 | SmolLM2-360M-Instruct | 0.3618 | 0.7 | 8,192 | HuggingFaceTB/SmolLM2-360M-Instruct | no | https://arxiv.org/abs/2502.02737 | unknown |
 | MiniCPM4-0.5B | 0.4339 | 0.8 | 32,768 | openbmb/MiniCPM4-0.5B | no | https://arxiv.org/abs/2506.07900 | unknown |
@@ -18,7 +17,6 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | unknown |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | unknown |
 | phi-1 | 1.418 | 2.6 | 2,048 | microsoft/phi-1 | no | https://arxiv.org/abs/2305.08945 | unknown |
-| granite-4.0-h-1b | 1.462 | 2.7 | 131,072 | ibm-granite/granite-4.0-h-1b | no | https://arxiv.org/abs/2510.17848 | unknown |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | unknown |
 | granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | unknown |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | unknown |
@@ -37,13 +35,11 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | AI21-Jamba2-3B | 3.029 | 5.6 | 262,144 | ai21labs/AI21-Jamba2-3B | no | https://arxiv.org/abs/2408.12570 | unknown |
 | SmolLM3-3B | 3.075 | 5.7 | 65,536 | HuggingFaceTB/SmolLM3-3B | no | https://arxiv.org/abs/2506.09313 | thinking |
 | Qwen2.5-3B-Instruct | 3.086 | 5.7 | 32,768 | Qwen/Qwen2.5-3B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | unknown |
-| granite-4.0-h-micro | 3.191 | 5.9 | 131,072 | ibm-granite/granite-4.0-h-micro | no | https://arxiv.org/abs/2510.17848 | unknown |
 | AI21-Jamba-Reasoning-3B | 3.197 | 6 | 262,144 | ai21labs/AI21-Jamba-Reasoning-3B | no | https://arxiv.org/abs/2507.02782 | unknown |
 | Llama-3.2-3B-Instruct | 3.213 | 6 | 131,072 | meta-llama/Llama-3.2-3B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | unknown |
 | granite-4.0-micro | 3.403 | 6.3 | 131,072 | ibm-granite/granite-4.0-micro | no | https://arxiv.org/abs/2510.17848 | unknown |
 | granite-4.1-3b | 3.403 | 6.3 | 131,072 | ibm-granite/granite-4.1-3b | no | https://arxiv.org/abs/2510.17848 | unknown |
 | granite-4.2-3b | 3.66 | 6.8 | 131,072 | ibm-granite/granite-4.2-3b | no | https://arxiv.org/abs/2510.17848 | thinking |
-| Phi-3-mini-128k-instruct | 3.821 | 7.1 | 131,072 | microsoft/Phi-3-mini-128k-instruct | no | https://arxiv.org/abs/2404.14219 | unknown |
 | Phi-3-mini-4k-instruct | 3.821 | 7.1 | 4,096 | microsoft/Phi-3-mini-4k-instruct | no | https://arxiv.org/abs/2404.14219 | unknown |
 | Phi-3.5-mini-instruct | 3.821 | 7.1 | 131,072 | microsoft/Phi-3.5-mini-instruct | no | https://arxiv.org/abs/2404.14219 | unknown |
 | phi-4-mini-instruct | 3.836 | 7.1 | 131,072 | microsoft/phi-4-mini-instruct | no | https://huggingface.co/papers/2503.01743 | unknown |
@@ -56,6 +52,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | non-thinking |
 | mistral-7b-instruct-v0.3 | 7.248 | 13.5 | 32,768 | mistralai/Mistral-7B-Instruct-v0.3 | no | https://arxiv.org/abs/2310.06825 | unknown |
 | OLMo-2-1124-7B-Instruct | 7.299 | 13.6 | 4,096 | allenai/OLMo-2-1124-7B-Instruct | no | https://arxiv.org/abs/2501.00656 | unknown |
+| Falcon-H1-7B-Instruct | 7.4 | 13.8 | 262,144 | tiiuae/Falcon-H1-7B-Instruct | no | https://arxiv.org/abs/2507.22448 | unknown |
 | Falcon3-7B-Instruct | 7.456 | 13.9 | 32,768 | tiiuae/Falcon3-7B-Instruct | no | https://arxiv.org/abs/2412.09524 | non-thinking |
 | Qwen2.5-7B-Instruct | 7.616 | 14.2 | 32,768 | Qwen/Qwen2.5-7B-Instruct | no | https://arxiv.org/abs/2309.00071 | unknown |
 | gemma-4-e4b-it | 7.996 | 14.9 | 131,072 | google/gemma-4-e4b-it | no | https://arxiv.org/abs/2607.02770 | thinking |
@@ -69,4 +66,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Falcon3-10B-Instruct | 10.306 | 19.2 | 32,768 | tiiuae/Falcon3-10B-Instruct | no | https://arxiv.org/abs/2412.09524 | non-thinking |
 | gemma-3-12b-it | 12.187 | 22.7 | 131,072 | google/gemma-3-12b-it | yes | https://blog.google/technology/developers/gemma-3/ | unknown |
 | Mistral-Nemo-Instruct-2407 | 12.248 | 22.8 | 131,072 | mistralai/Mistral-Nemo-Instruct-2407 | no | https://arxiv.org/abs/2407.03152 | unknown |
+| Ministral-3-14B-Instruct-2512 | 14.7 | 27.4 | 262,144 | mistralai/Ministral-3-14B-Instruct-2512 | no | https://arxiv.org/abs/2601.08584 | non-thinking |
+| Qwen3-14B | 14.8 | 27.9 | 40,960 | Qwen/Qwen3-14B | no | https://arxiv.org/abs/2505.09388 | thinking |
+| Mistral-Small-3.2-24B-Instruct-2506 | 24.6 | 46.2 | 131,072 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | no | https://arxiv.org/abs/2601.08584 | non-thinking |
 | gemma-3-27b-it | 27.432 | 51.1 | 131,072 | google/gemma-3-27b-it | yes | https://blog.google/technology/developers/gemma-3/ | unknown |
