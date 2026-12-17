@@ -41,7 +41,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM5-1B | 3 | Q4_1 | k=q8_0 v=q5_1 | 12.4 |
 | Llama-3.2-1B-Instruct | 2 | Q4_1 | k=f16 v=q5_1 | 4.2 |
 | MiniCPM-1B-sft | 3 | Q5_1 | k=q4_0 v=q5_1 | 10.8 |
-| phi-1 | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| phi-1 | 0 | Q8_0 | k=q8_0 v=f16 | 32.7 |
 | Qwen2.5-1.5B-Instruct | 3 | Q5_0 | k=f16 v=q4_0 | 43.8 |
 | granite-4.0-1b | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct | 2 | Q4_K_S | k=q5_1 v=q4_0 | 29.0 |
