@@ -21,7 +21,6 @@ the sum of its pass times, 128s PER LEVEL)
 | 2 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=q4_1 | 1.9 |
 | 1 | SmolLM2-360M-Instruct Q4_1 k=q5_0 v=f16 | 1.1 |
 | 0 | granite-4.0-350m Q4_K_S k=q4_0 v=q4_0 | 0.6 |
-| -1 | granite-4.0-350m Q2_K k=f16 v=f16 | 0.0 |
 
 ## the per-model best (t=128s)
 
