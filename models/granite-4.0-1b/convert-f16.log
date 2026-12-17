@@ -392,7 +392,125 @@ INFO:gguf.vocab:Setting special token type eos to 100257
 INFO:gguf.vocab:Setting special token type unk to 100269
 INFO:gguf.vocab:Setting special token type pad to 100256
 INFO:gguf.vocab:Setting add_bos_token to False
+INFO:gguf.vocab:Setting chat_template to {%- set tools_system_message_prefix = 'You are a helpful assistant with access to the following tools. You may call one or more tools to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>'  %}
+{%- set tools_system_message_suffix = '\n</tools>\n\nFor each tool call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>. If a tool does not exist in the provided list of tools, notify the user that you do not have the ability to fulfill the request.' %}
+{%- set documents_system_message_prefix = 'You are a helpful assistant with access to the following documents. You may use one or more documents to assist with the user query.\n\nYou are given a list of documents within <documents></documents> XML tags:\n<documents>' %}
+{%- set documents_system_message_suffix = '\n</documents>\n\nWrite the response to the user\'s input by strictly aligning with the facts in the provided documents. If the information needed to answer the question is not available in the documents, inform the user that the question cannot be answered based on the available data.' %}
+{%- set g4_default_system_message = 'You are a helpful assistant. Please ensure responses are professional, accurate, and safe.' %}
+{%- if available_tools is defined and available_tools %}
+    {%- set tools = available_tools %}
+{%- endif %}
+{%- set ns = namespace(tools_system_message=tools_system_message_prefix,
+                       documents_system_message=documents_system_message_prefix,
+                       default_system_message=g4_default_system_message,
+                       system_message=''
+                       ) %}
+{%- if tools %}
+    {%- for tool in tools %}
+        {%- set ns.tools_system_message = ns.tools_system_message + '\n' + (tool | tojson) %}
+    {%- endfor %}
+    {%- set ns.tools_system_message = ns.tools_system_message + tools_system_message_suffix %}
+{%- else %}
+    {%- set ns.tools_system_message = '' %}
+{%- endif %}
+{%- if documents %}
+    {%- for document in documents %}
+        {%- set ns.documents_system_message = ns.documents_system_message + '\n' + (document | tojson) %}
+    {%- endfor %}
+    {%- set ns.documents_system_message = ns.documents_system_message + documents_system_message_suffix %}
+{%- else %}
+    {%- set ns.documents_system_message = '' %}
+{%- endif %}
+{%- if messages[0].role == 'system' %}
+    {%- if messages[0].content is string %}
+        {%- set ns.system_message = messages[0].content %}
+    {%- elif messages[0].content is iterable %}
+        {%- for entry in messages[0].content %}
+            {%- if entry.type== 'text' %}
+                {%- if ns.system_message != '' %}
+                    {%- set ns.system_message = ns.system_message + '\n' %}
+                {%- endif %}
+                {%- set ns.system_message = ns.system_message + entry.text %}
+            {%- endif %}
+        {%- endfor %}
+    {%- endif %}
+    {%- if tools and documents %}
+        {%- set ns.system_message = ns.system_message + '\n\n' +  ns.tools_system_message + '\n\n' + ns.documents_system_message %}
+    {%- elif tools %}
+        {%- set ns.system_message = ns.system_message + '\n\n' + ns.tools_system_message %}
+    {%- elif documents %}
+        {%- set ns.system_message = ns.system_message + '\n\n' + ns.documents_system_message %}
+    {%- endif %}
+{%- else %}
+    {%- if tools and documents %}
+        {%- set ns.system_message = ns.tools_system_message + '\n\n' + ns.documents_system_message  %}
+    {%- elif tools %}
+        {%- set ns.system_message = ns.tools_system_message %}
+    {%- elif documents %}
+        {%- set ns.system_message = ns.documents_system_message %}
+    {%- endif %}
+{%- endif %}
+{%- if ns.system_message %}
+    {{- '<|start_of_role|>system<|end_of_role|>' + ns.system_message + '<|end_of_text|>\n' }}
+{%- else %}
+    {{- '<|start_of_role|>system<|end_of_role|>' + ns.default_system_message + '<|end_of_text|>\n' }}
+{%- endif %}
+{%- for message in messages %}
+    {%- set content = namespace(val='') %}
+    {%- if message.content is string %}
+        {%- set content.val = message.content %}
+    {%- else %}
+        {%- if message.content is iterable %}
+            {%- for entry in message.content %}
+                {%- if entry.type== 'text' %}
+                    {%- if content.val != '' %}
+                        {%- set content.val = content.val + '\n' %}
+                    {%- endif %}
+                    {%- set content.val = content.val + entry.text %}
+                {%- endif %}
+            {%- endfor %}
+        {%- endif %}
+    {%- endif %}
+    {%- if (message.role == 'user') or (message.role == 'system' and not loop.first) %}
+        {{- '<|start_of_role|>' + message.role + '<|end_of_role|>' + content.val + '<|end_of_text|>\n' }}
+    {%- elif message.role == 'assistant' %}
+        {{- '<|start_of_role|>' + message.role + '<|end_of_role|>' + content.val }}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content.val) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|end_of_text|>\n' }}
+    {%- elif message.role == 'tool' %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != 'tool') %}
+            {{- '<|start_of_role|>user<|end_of_role|>' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content.val }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != 'tool') %}
+            {{- '<|end_of_text|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|start_of_role|>assistant<|end_of_role|>' }}
+{%- endif %}
 INFO:gguf.gguf_writer:Writing the following files:
 INFO:gguf.gguf_writer:models/granite-4.0-1b/granite-4.0-1b-f16.gguf: n_tensors = 362, total_size = 3.3G
-Writing:   0%|          | 0.00/3.26G [00:00<?, ?byte/s]Writing:  13%|█▎        | 411M/3.26G [00:00<00:04, 672Mbyte/s]Writing:  15%|█▍        | 482M/3.26G [00:00<00:04, 658Mbyte/s]Writing:  17%|█▋        | 554M/3.26G [00:00<00:04, 654Mbyte/s]Writing:  19%|█▉        | 625M/3.26G [00:00<00:04, 650Mbyte/s]Writing:  21%|██▏       | 696M/3.26G [00:01<00:03, 648Mbyte/s]Writing:  24%|██▎       | 768M/3.26G [00:01<00:03, 646Mbyte/s]Writing:  26%|██▌       | 839M/3.26G [00:01<00:03, 645Mbyte/s]Writing:  28%|██▊       | 910M/3.26G [00:01<00:03, 644Mbyte/s]Writing:  30%|███       | 982M/3.26G [00:01<00:03, 643Mbyte/s]Writing:  32%|███▏      | 1.05G/3.26G [00:01<00:03, 642Mbyte/s]Writing:  34%|███▍      | 1.12G/3.26G [00:01<00:03, 641Mbyte/s]Writing:  37%|███▋      | 1.20G/3.26G [00:01<00:03, 641Mbyte/s]Writing:  39%|███▉      | 1.27G/3.26G [00:01<00:03, 640Mbyte/s]Writing:  41%|████      | 1.34G/3.26G [00:02<00:03, 640Mbyte/s]Writing:  43%|████▎     | 1.41G/3.26G [00:02<00:02, 640Mbyte/s]Writing:  45%|████▌     | 1.48G/3.26G [00:02<00:02, 640Mbyte/s]Writing:  48%|████▊     | 1.55G/3.26G [00:02<00:02, 639Mbyte/s]Writing:  50%|████▉     | 1.62G/3.26G [00:02<00:02, 638Mbyte/s]Writing:  52%|█████▏    | 1.69G/3.26G [00:02<00:02, 638Mbyte/s]Writing:  54%|█████▍    | 1.77G/3.26G [00:02<00:02, 639Mbyte/s]Writing:  56%|█████▋    | 1.84G/3.26G [00:02<00:02, 639Mbyte/s]Writing:  58%|█████▊    | 1.91G/3.26G [00:02<00:02, 639Mbyte/s]Writing:  61%|██████    | 1.98G/3.26G [00:03<00:02, 639Mbyte/s]Writing:  63%|██████▎   | 2.05G/3.26G [00:03<00:01, 639Mbyte/s]Writing:  65%|██████▌   | 2.12G/3.26G [00:03<00:01, 632Mbyte/s]Writing:  67%|██████▋   | 2.19G/3.26G [00:03<00:01, 619Mbyte/s]Writing:  69%|██████▉   | 2.27G/3.26G [00:03<00:01, 625Mbyte/s]Writing:  72%|███████▏  | 2.34G/3.26G [00:03<00:01, 627Mbyte/s]Writing:  74%|███████▍  | 2.41G/3.26G [00:03<00:01, 630Mbyte/s]Writing:  76%|███████▌  | 2.48G/3.26G [00:03<00:01, 632Mbyte/s]Writing:  78%|███████▊  | 2.55G/3.26G [00:03<00:01, 633Mbyte/s]Writing:  80%|████████  | 2.62G/3.26G [00:04<00:01, 634Mbyte/s]Writing:  83%|████████▎ | 2.69G/3.26G [00:04<00:00, 635Mbyte/s]Writing:  85%|████████▍ | 2.76G/3.26G [00:04<00:00, 636Mbyte/s]Writing:  87%|████████▋ | 2.84G/3.26G [00:04<00:00, 636Mbyte/s]Writing:  89%|████████▉ | 2.91G/3.26G [00:04<00:00, 635Mbyte/s]Writing:  91%|█████████▏| 2.98G/3.26G [00:04<00:00, 619Mbyte/s]Writing:  93%|█████████▎| 3.05G/3.26G [00:04<00:00, 618Mbyte/s]Writing:  96%|█████████▌| 3.12G/3.26G [00:04<00:00, 618Mbyte/s]Writing:  98%|█████████▊| 3.19G/3.26G [00:05<00:00, 622Mbyte/s]Writing: 100%|█████████▉| 3.26G/3.26G [00:05<00:00, 626Mbyte/s]Writing: 100%|██████████| 3.26G/3.26G [00:05<00:00, 637Mbyte/s]
+Writing:   0%|          | 0.00/3.26G [00:00<?, ?byte/s]Writing:  13%|█▎        | 411M/3.26G [00:00<00:04, 674Mbyte/s]Writing:  15%|█▍        | 482M/3.26G [00:00<00:04, 658Mbyte/s]Writing:  17%|█▋        | 554M/3.26G [00:00<00:04, 649Mbyte/s]Writing:  19%|█▉        | 625M/3.26G [00:00<00:04, 646Mbyte/s]Writing:  21%|██▏       | 696M/3.26G [00:01<00:03, 642Mbyte/s]Writing:  24%|██▎       | 768M/3.26G [00:01<00:03, 644Mbyte/s]Writing:  26%|██▌       | 839M/3.26G [00:01<00:03, 647Mbyte/s]Writing:  28%|██▊       | 910M/3.26G [00:01<00:03, 650Mbyte/s]Writing:  30%|███       | 982M/3.26G [00:01<00:03, 651Mbyte/s]Writing:  32%|███▏      | 1.05G/3.26G [00:01<00:03, 651Mbyte/s]Writing:  34%|███▍      | 1.12G/3.26G [00:01<00:03, 652Mbyte/s]Writing:  37%|███▋      | 1.20G/3.26G [00:01<00:03, 654Mbyte/s]Writing:  39%|███▉      | 1.27G/3.26G [00:01<00:03, 652Mbyte/s]Writing:  41%|████      | 1.34G/3.26G [00:02<00:02, 652Mbyte/s]Writing:  43%|████▎     | 1.41G/3.26G [00:02<00:02, 653Mbyte/s]Writing:  45%|████▌     | 1.48G/3.26G [00:02<00:02, 648Mbyte/s]Writing:  48%|████▊     | 1.55G/3.26G [00:02<00:02, 650Mbyte/s]Writing:  50%|████▉     | 1.62G/3.26G [00:02<00:02, 650Mbyte/s]Writing:  52%|█████▏    | 1.69G/3.26G [00:02<00:02, 651Mbyte/s]Writing:  54%|█████▍    | 1.77G/3.26G [00:02<00:02, 652Mbyte/s]Writing:  56%|█████▋    | 1.84G/3.26G [00:02<00:02, 649Mbyte/s]Writing:  58%|█████▊    | 1.91G/3.26G [00:02<00:02, 630Mbyte/s]Writing:  61%|██████    | 1.98G/3.26G [00:03<00:02, 634Mbyte/s]Writing:  63%|██████▎   | 2.05G/3.26G [00:03<00:01, 621Mbyte/s]Writing:  65%|██████▌   | 2.12G/3.26G [00:03<00:01, 618Mbyte/s]Writing:  67%|██████▋   | 2.19G/3.26G [00:03<00:01, 617Mbyte/s]Writing:  69%|██████▉   | 2.27G/3.26G [00:03<00:01, 613Mbyte/s]Writing:  72%|███████▏  | 2.34G/3.26G [00:03<00:01, 608Mbyte/s]Writing:  74%|███████▍  | 2.41G/3.26G [00:03<00:01, 604Mbyte/s]Writing:  76%|███████▌  | 2.48G/3.26G [00:03<00:01, 602Mbyte/s]Writing:  78%|███████▊  | 2.55G/3.26G [00:04<00:01, 595Mbyte/s]Writing:  80%|████████  | 2.62G/3.26G [00:04<00:01, 596Mbyte/s]Writing:  83%|████████▎ | 2.69G/3.26G [00:04<00:00, 596Mbyte/s]Writing:  85%|████████▍ | 2.76G/3.26G [00:04<00:00, 597Mbyte/s]Writing:  87%|████████▋ | 2.84G/3.26G [00:04<00:00, 596Mbyte/s]Writing:  89%|████████▉ | 2.91G/3.26G [00:04<00:00, 596Mbyte/s]Writing:  91%|█████████▏| 2.98G/3.26G [00:04<00:00, 601Mbyte/s]Writing:  93%|█████████▎| 3.05G/3.26G [00:04<00:00, 603Mbyte/s]Writing:  96%|█████████▌| 3.12G/3.26G [00:04<00:00, 599Mbyte/s]Writing:  98%|█████████▊| 3.19G/3.26G [00:05<00:00, 597Mbyte/s]Writing: 100%|█████████▉| 3.26G/3.26G [00:05<00:00, 594Mbyte/s]Writing: 100%|██████████| 3.26G/3.26G [00:05<00:00, 627Mbyte/s]
 INFO:hf-to-gguf:Model successfully exported to models/granite-4.0-1b/granite-4.0-1b-f16.gguf
