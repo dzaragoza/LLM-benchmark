@@ -20,7 +20,7 @@ the sum of its pass times, 128s PER LEVEL)
 | 3 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=f16 | 2.6 |
 | 2 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=q4_1 | 1.9 |
 | 1 | SmolLM2-360M-Instruct Q4_1 k=q5_0 v=f16 | 1.1 |
-| 0 | granite-4.0-h-350m Q5_K_S k=f16 v=q4_0 | 0.6 |
+| 0 | SmolLM2-135M-Instruct Q3_K_S k=q4_1 v=q8_0 | 0.3 |
 
 ## the per-model best (t=128s)
 
@@ -31,7 +31,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
-| SmolLM2-135M-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| SmolLM2-135M-Instruct | 0 | Q3_K_S | k=q4_1 v=q8_0 | 0.3 |
 | gemma-3-270m-it | - | (not measured) | - | - |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
 | LFM2-350M | - | (not measured) | - | - |
