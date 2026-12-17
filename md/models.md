@@ -27,7 +27,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | conversational |
 | Falcon3-1B-Instruct | 1.669 | 3.1 | 8,192 | tiiuae/Falcon3-1B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
-| Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://arxiv.org/abs/2512.24092 | conversational |
+| Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
 | Qwen3-1.7B | 2.032 | 3.8 | 40,960 | Qwen/Qwen3-1.7B | no | https://arxiv.org/abs/2505.09388 | conversational |
 | Qwen3.5-2B | 2.274 | 4.2 | 262,144 | Qwen/Qwen3.5-2B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | Qwen3-2B | 2.274 | 4.2 | 262,144 | Qwen/Qwen3-2B | no | https://arxiv.org/abs/2505.09388 | conversational |
