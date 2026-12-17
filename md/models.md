@@ -14,9 +14,9 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Qwen3.5-0.8B | 0.8734 | 1.6 | 262,144 | Qwen/Qwen3.5-0.8B | no | https://qwen.ai/blog?id=qwen3.5 | thinking |
 | gemma-3-1b-it | 1.000 | 1.9 | 32,768 | google/gemma-3-1b-it | yes | https://blog.google/technology/developers/gemma-3/ | unknown |
 | MiniCPM5-1B | 1.081 | 2 | 131,072 | openbmb/MiniCPM5-1B | no | https://arxiv.org/abs/2506.07900 | thinking |
+| LFM2-1.2B | 1.170 | 2.2 | 32,768 | LiquidAI/LFM2-1.2B | no | https://arxiv.org/abs/2511.23404 | non-thinking |
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | unknown |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | unknown |
-| phi-1 | 1.418 | 2.6 | 2,048 | microsoft/phi-1 | no | https://arxiv.org/abs/2305.08945 | unknown |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | unknown |
 | granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | unknown |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | unknown |
@@ -27,10 +27,10 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | granite-3.1-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.1-2b-instruct | no | https://arxiv.org/abs/2502.07437 | unknown |
 | granite-3.2-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.2-2b-instruct | no | https://arxiv.org/abs/2504.07986 | unknown |
 | granite-3.3-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.3-2b-instruct | no | https://arxiv.org/abs/2505.13411 | thinking |
+| LFM2-2.6B | 2.569 | 4.8 | 32,768 | LiquidAI/LFM2-2.6B | no | https://arxiv.org/abs/2511.23404 | non-thinking |
 | gemma-2-2b-it | 2.614 | 4.9 | 8,192 | google/gemma-2-2b-it | yes | https://arxiv.org/abs/2408.00118 | unknown |
 | granite-3.0-2b-instruct | 2.634 | 4.9 | 4,096 | ibm-granite/granite-3.0-2b-instruct | no | https://arxiv.org/abs/2412.11777 | unknown |
 | MiniCPM-2B-sft | 2.725 | 5.1 | 4,096 | openbmb/MiniCPM-2B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | unknown |
-| phi-2 | 2.78 | 5.2 | 2,048 | microsoft/phi-2 | no | https://arxiv.org/abs/2306.12244 | unknown |
 | RWKV7-World-2.9B | 2.948 | 5.5 | 2,048 | RWKV/RWKV7-Goose-World3-2.9B-HF | no | https://arxiv.org/abs/2503.14456 | unknown |
 | AI21-Jamba2-3B | 3.029 | 5.6 | 262,144 | ai21labs/AI21-Jamba2-3B | no | https://arxiv.org/abs/2408.12570 | unknown |
 | SmolLM3-3B | 3.075 | 5.7 | 65,536 | HuggingFaceTB/SmolLM3-3B | no | https://arxiv.org/abs/2506.09313 | thinking |
