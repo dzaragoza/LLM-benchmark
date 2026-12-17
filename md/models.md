@@ -12,6 +12,8 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | SmolLM2-360M-Instruct | 0.3618 | 0.7 | 8,192 | HuggingFaceTB/SmolLM2-360M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
 | MiniCPM4-0.5B | 0.4339 | 0.8 | 32,768 | openbmb/MiniCPM4-0.5B | no | https://arxiv.org/abs/2506.07900 | conversational |
 | Qwen2.5-0.5B-Instruct | 0.494 | 0.9 | 32,768 | Qwen/Qwen2.5-0.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
+| Falcon-H1-0.5B-Instruct | 0.521 | 1.0 | 16,384 | tiiuae/Falcon-H1-0.5B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
+| LFM2-700M | 0.742 | 1.4 | 128,000 | LiquidAI/LFM2-700M | no | https://arxiv.org/abs/2511.23404 | conversational |
 | Qwen3-0.6B | 0.7516 | 1.4 | 40,960 | Qwen/Qwen3-0.6B | no | https://arxiv.org/abs/2505.09388 | conversational |
 | Qwen3.5-0.8B | 0.8734 | 1.6 | 262,144 | Qwen/Qwen3.5-0.8B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | gemma-3-1b-it | 1.000 | 1.9 | 32,768 | google/gemma-3-1b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
@@ -20,8 +22,12 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
+| xLAM-2-1b-fc-r | 1.544 | 2.9 | 32,768 | Salesforce/xLAM-2-1b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
+| Falcon-H1-1.5B-Instruct | 1.555 | 2.9 | 131,072 | tiiuae/Falcon-H1-1.5B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
 | granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | conversational |
+| Falcon3-1B-Instruct | 1.669 | 3.1 | 8,192 | tiiuae/Falcon3-1B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
+| Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://arxiv.org/abs/2512.24092 | conversational |
 | Qwen3-1.7B | 2.032 | 3.8 | 40,960 | Qwen/Qwen3-1.7B | no | https://arxiv.org/abs/2505.09388 | conversational |
 | Qwen3.5-2B | 2.274 | 4.2 | 262,144 | Qwen/Qwen3.5-2B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | Qwen3-2B | 2.274 | 4.2 | 262,144 | Qwen/Qwen3-2B | no | https://arxiv.org/abs/2505.09388 | conversational |
@@ -37,8 +43,11 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | AI21-Jamba2-3B | 3.029 | 5.6 | 262,144 | ai21labs/AI21-Jamba2-3B | no | https://arxiv.org/abs/2408.12570 | conversational |
 | SmolLM3-3B | 3.075 | 5.7 | 65,536 | HuggingFaceTB/SmolLM3-3B | no | https://arxiv.org/abs/2506.09313 | conversational |
 | Qwen2.5-3B-Instruct | 3.086 | 5.7 | 32,768 | Qwen/Qwen2.5-3B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
+| xLAM-2-3b-fc-r | 3.086 | 5.7 | 32,768 | Salesforce/xLAM-2-3b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
+| Falcon-H1-3B-Instruct | 3.149 | 5.9 | 131,072 | tiiuae/Falcon-H1-3B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
 | AI21-Jamba-Reasoning-3B | 3.197 | 6 | 262,144 | ai21labs/AI21-Jamba-Reasoning-3B | no | https://arxiv.org/abs/2507.02782 | conversational |
 | Llama-3.2-3B-Instruct | 3.213 | 6 | 131,072 | meta-llama/Llama-3.2-3B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
+| Falcon3-3B-Instruct | 3.228 | 6.0 | 32,768 | tiiuae/Falcon3-3B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | granite-4.0-micro | 3.403 | 6.3 | 131,072 | ibm-granite/granite-4.0-micro | no | https://arxiv.org/abs/2510.17848 | conversational |
 | granite-4.1-3b | 3.403 | 6.3 | 131,072 | ibm-granite/granite-4.1-3b | no | https://arxiv.org/abs/2510.17848 | conversational |
 | granite-4.2-3b | 3.66 | 6.8 | 131,072 | ibm-granite/granite-4.2-3b | no | https://arxiv.org/abs/2510.17848 | conversational |
@@ -51,6 +60,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | gemma-3-4b-it | 4.300 | 8 | 131,072 | google/gemma-3-4b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
 | Qwen3.5-4B | 4.66 | 8.7 | 262,144 | Qwen/Qwen3.5-4B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | conversational |
+| gemma-3n-E2B-it | 5.439 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
 | Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
 | mistral-7b-instruct-v0.3 | 7.248 | 13.5 | 32,768 | mistralai/Mistral-7B-Instruct-v0.3 | no | https://arxiv.org/abs/2310.06825 | conversational |
 | OLMo-3-7B-Instruct | 7.298 | 13.6 | 65,536 | allenai/OLMo-3-7B-Instruct | no | https://arxiv.org/abs/2512.13961 | conversational |
@@ -60,13 +70,3 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Qwen2.5-7B-Instruct | 7.616 | 14.2 | 32,768 | Qwen/Qwen2.5-7B-Instruct | no | https://arxiv.org/abs/2309.00071 | conversational |
 | gemma-3n-E4B-it | 7.850 | 14.6 | 32,768 | google/gemma-3n-E4B-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
 | gemma-4-e4b-it | 7.996 | 14.9 | 131,072 | google/gemma-4-e4b-it | no | https://arxiv.org/abs/2607.02770 | conversational |
-| Llama-3.1-8B-Instruct | 8.030 | 15 | 131,072 | meta-llama/Llama-3.1-8B-Instruct | yes | https://ai.meta.com/blog/meta-llama-3-1/ | conversational |
-| granite-3.3-8b-instruct | 8.171 | 15.2 | 131,072 | ibm-granite/granite-3.3-8b-instruct | no | https://arxiv.org/abs/2505.13411 | conversational |
-| Qwen3-8B | 8.191 | 15.3 | 40,960 | Qwen/Qwen3-8B | no | https://arxiv.org/abs/2309.00071 | conversational |
-| Yi-1.5-9B-Chat | 8.829 | 16.4 | 4,096 | 01-ai/Yi-1.5-9B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
-| Ministral-3-8B-Instruct-2512 | 8.918 | 16.6 | 262,144 | mistralai/Ministral-3-8B-Instruct-2512 | no | https://arxiv.org/abs/2601.08584 | conversational |
-| gemma-2-9b-it | 9.242 | 17.2 | 8,192 | google/gemma-2-9b-it | yes | https://arxiv.org/abs/2408.00118 | conversational |
-| Qwen3.5-9B | 9.653 | 18 | 262,144 | Qwen/Qwen3.5-9B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
-| Falcon3-10B-Instruct | 10.306 | 19.2 | 32,768 | tiiuae/Falcon3-10B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
-| gemma-3-12b-it | 12.187 | 22.7 | 131,072 | google/gemma-3-12b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
-| Mistral-Nemo-Instruct-2407 | 12.248 | 22.8 | 131,072 | mistralai/Mistral-Nemo-Instruct-2407 | no | https://arxiv.org/abs/2407.03152 | conversational |
