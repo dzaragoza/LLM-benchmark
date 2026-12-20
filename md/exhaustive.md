@@ -50,7 +50,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM-1B-sft | 3 | Q5_1 | k=q4_0 v=q5_1 | 10.8 |
 | MiniCPM-S-1B-sft | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M | k=iq4_nl v=q5_0 | 2.8 |
-| RWKV7-World-1.5B | - | (not measured) | - | - |
+| RWKV7-World-1.5B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Qwen2.5-1.5B-Instruct | 3 | Q5_0 | k=f16 v=q4_0 | 43.8 |
 | xLAM-2-1b-fc-r | - | (not measured) | - | - |
 | Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
