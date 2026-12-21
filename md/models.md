@@ -23,7 +23,6 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | LFM2-1.2B | 1.170 | 2.2 | 128,000 | LiquidAI/LFM2-1.2B | no | https://arxiv.org/abs/2511.23404 | conversational |
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
-| MiniCPM-S-1B-sft | 1.360 | 2.5 | 4,096 | openbmb/MiniCPM-S-1B-sft | no | https://arxiv.org/abs/2402.13516 | conversational |
 | OLMo-2-0425-1B-Instruct | 1.485 | 2.8 | 4,096 | allenai/OLMo-2-0425-1B-Instruct | no | https://arxiv.org/abs/2501.00656 | conversational |
 | RWKV7-World-1.5B | 1.527 | 2.8 | 2,048 | RWKV/RWKV7-Goose-World3-1.5B-HF | no | https://arxiv.org/abs/2503.14456 | conversational |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
@@ -66,6 +65,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Hunyuan-4B-Instruct | 4.222 | 7.9 | 262,144 | tencent/Hunyuan-4B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
 | gemma-3-4b-it | 4.300 | 8 | 131,072 | google/gemma-3-4b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
 | Qwen3.5-4B | 4.66 | 8.7 | 262,144 | Qwen/Qwen3.5-4B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
+| Apriel-5B-Instruct | 4.832 | 9.0 | 16,384 | ServiceNow-AI/Apriel-5B-Instruct | no | https://arxiv.org/abs/2511.02651 | conversational |
 | gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | conversational |
 | gemma-3n-E2B-it | 5.439 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
 | Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
