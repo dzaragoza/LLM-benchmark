@@ -48,7 +48,6 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2-1.2B | 2 | F16 | k=q4_1 v=q5_0 | 103.4 |
 | Llama-3.2-1B-Instruct | 2 | Q4_1 | k=f16 v=q5_1 | 4.2 |
 | MiniCPM-1B-sft | 3 | Q5_1 | k=q4_0 v=q5_1 | 10.8 |
-| Apriel-5B-Instruct | - | (not measured) | - | - |
 | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M | k=iq4_nl v=q5_0 | 2.8 |
 | RWKV7-World-1.5B | 0 | Q5_0 | k=f16 v=q4_1 | 25.7 |
 | Qwen2.5-1.5B-Instruct | 3 | Q5_0 | k=f16 v=q4_0 | 43.8 |
@@ -91,6 +90,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
 | gemma-3-4b-it | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Qwen3.5-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Apriel-5B-Instruct | - | (not measured) | - | - |
 | gemma-4-e2b-it | 9 | Q4_1 | k=f16 v=q4_1 | 380.3 |
 | gemma-3n-E2B-it | - | (not measured) | - | - |
 | Yi-1.5-6B-Chat | -1 | Q2_K | k=f16 v=f16 | 0.0 |
