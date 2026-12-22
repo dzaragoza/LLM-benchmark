@@ -4,7 +4,7 @@
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 
-**You need ONE of the two options — never both.** An integrated GPU (iGPU) uses your system RAM; a dedicated GPU uses its own VRAM. If your machine has only an iGPU (most laptops), read the RAM lines. If it has a dedicated graphics card, read the VRAM line and ignore the bandwidth requirement.
+**All results were measured on the test system: a Lenovo ThinkCentre Mini with an AMD Ryzen 7 PRO 5755GE and integrated Radeon Graphics (RADV RENOIR, 32 GiB shared VRAM) and 64 GB LPDDR5-7467 dual-channel system RAM, running llama.cpp build 11669 via Vulkan.** The tiers below use that machine's reported memory; on a dedicated GPU read the VRAM line, on an iGPU the system RAM.
 
 ## The winner
 
