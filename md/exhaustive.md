@@ -32,7 +32,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0 | Q3_K_S | k=q4_1 v=q8_0 | 0.3 |
-| LFM2.5-230M | 1 | Q4_1 | k=q4_0 v=iq4_nl | 1.0 |
+| LFM2.5-230M | 2 | Q5_0 | k=q5_0 v=q8_0 | 2.2 |
 | gemma-3-270m-it | 0 | Q8_0 | k=f16 v=q8_0 | 0.3 |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
 | LFM2.5-350M | - | (not measured) | - | - |
