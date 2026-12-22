@@ -7,9 +7,10 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag (instruct) |
 |---|---|---|---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0.135 | 0.3 | 8,192 | HuggingFaceTB/SmolLM2-135M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
+| LFM2.5-230M | 0.230 | 0.4 | 128,000 | LiquidAI/LFM2.5-230M | no | https://arxiv.org/abs/2511.23404 | conversational |
 | gemma-3-270m-it | 0.268 | 0.5 | 32,768 | google/gemma-3-270m-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
 | granite-4.0-350m | 0.3524 | 0.7 | 32,768 | ibm-granite/granite-4.0-350m | no | https://arxiv.org/abs/2510.17848 | conversational |
-| LFM2-350M | 0.354 | 0.7 | 128,000 | LiquidAI/LFM2-350M | no | https://arxiv.org/abs/2511.23404 | conversational |
+| LFM2.5-350M | 0.354 | 0.7 | 128,000 | LiquidAI/LFM2.5-350M | no | https://arxiv.org/abs/2511.23404 | conversational |
 | SmolLM2-360M-Instruct | 0.3618 | 0.7 | 8,192 | HuggingFaceTB/SmolLM2-360M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
 | MiniCPM4-0.5B | 0.4339 | 0.8 | 32,768 | openbmb/MiniCPM4-0.5B | no | https://arxiv.org/abs/2506.07900 | conversational |
 | Qwen2.5-0.5B-Instruct | 0.494 | 0.9 | 32,768 | Qwen/Qwen2.5-0.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
@@ -20,7 +21,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Qwen3.5-0.8B | 0.8734 | 1.6 | 262,144 | Qwen/Qwen3.5-0.8B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | gemma-3-1b-it | 1.000 | 1.9 | 32,768 | google/gemma-3-1b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
 | MiniCPM5-1B | 1.081 | 2 | 131,072 | openbmb/MiniCPM5-1B | no | https://arxiv.org/abs/2506.07900 | conversational |
-| LFM2-1.2B | 1.170 | 2.2 | 128,000 | LiquidAI/LFM2-1.2B | no | https://arxiv.org/abs/2511.23404 | conversational |
+| LFM2.5-1.2B-Instruct | 1.170 | 2.2 | 128,000 | LiquidAI/LFM2.5-1.2B-Instruct | no | https://arxiv.org/abs/2511.23404 | conversational |
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | OLMo-2-0425-1B-Instruct | 1.485 | 2.8 | 4,096 | allenai/OLMo-2-0425-1B-Instruct | no | https://arxiv.org/abs/2501.00656 | conversational |
@@ -31,6 +32,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | conversational |
 | Falcon3-1B-Instruct | 1.669 | 3.1 | 8,192 | tiiuae/Falcon3-1B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
+| LFM3-1.7B | 1.729 | 3.2 | 262,144 | LiquidAI/LFM3-1.7B | no | https://arxiv.org/abs/2612.00514 | conversational |
 | Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
 | internlm2.5-1.8B-Chat | 1.889 | 3.5 | 32,768 | internlm/internlm2_5-1_8b-chat | no | https://arxiv.org/abs/2403.17297 | conversational |
 | Qwen3-1.7B | 2.032 | 3.8 | 40,960 | Qwen/Qwen3-1.7B | no | https://arxiv.org/abs/2505.09388 | conversational |
@@ -40,9 +42,9 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | granite-3.1-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.1-2b-instruct | no | https://arxiv.org/abs/2502.07437 | conversational |
 | granite-3.2-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.2-2b-instruct | no | https://arxiv.org/abs/2504.07986 | conversational |
 | granite-3.3-2b-instruct | 2.534 | 4.7 | 131,072 | ibm-granite/granite-3.3-2b-instruct | no | https://arxiv.org/abs/2505.13411 | conversational |
-| LFM2-2.6B | 2.569 | 4.8 | 128,000 | LiquidAI/LFM2-2.6B | no | https://arxiv.org/abs/2511.23404 | conversational |
 | gemma-2-2b-it | 2.614 | 4.9 | 8,192 | google/gemma-2-2b-it | yes | https://arxiv.org/abs/2408.00118 | conversational |
 | granite-3.0-2b-instruct | 2.634 | 4.9 | 4,096 | ibm-granite/granite-3.0-2b-instruct | no | https://arxiv.org/abs/2412.11777 | conversational |
+| LFM2.5-2.6B | 2.697 | 5.0 | 131,072 | LiquidAI/LFM2.5-2.6B | no | https://arxiv.org/abs/2511.23404 | conversational |
 | MiniCPM-2B-sft | 2.725 | 5.1 | 4,096 | openbmb/MiniCPM-2B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | RWKV7-World-2.9B | 2.948 | 5.5 | 2,048 | RWKV/RWKV7-Goose-World3-2.9B-HF | no | https://arxiv.org/abs/2503.14456 | conversational |
 | AI21-Jamba2-3B | 3.029 | 5.6 | 262,144 | ai21labs/AI21-Jamba2-3B | no | https://arxiv.org/abs/2408.12570 | conversational |
@@ -68,5 +70,3 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Apriel-5B-Instruct | 4.832 | 9.0 | 16,384 | ServiceNow-AI/Apriel-5B-Instruct | no | https://arxiv.org/abs/2511.02651 | conversational |
 | gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | conversational |
 | gemma-3n-E2B-it | 5.439 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
-| Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
-| mistral-7b-instruct-v0.3 | 7.248 | 13.5 | 32,768 | mistralai/Mistral-7B-Instruct-v0.3 | no | https://arxiv.org/abs/2310.06825 | conversational |

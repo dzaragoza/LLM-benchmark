@@ -32,20 +32,21 @@ LEVEL, so a multi-level pass can total well over 128s)
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0 | Q3_K_S | k=q4_1 v=q8_0 | 0.3 |
+| LFM2.5-230M | - | (not measured) | - | - |
 | gemma-3-270m-it | 0 | Q8_0 | k=f16 v=q8_0 | 0.3 |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
-| LFM2-350M | 0 | Q5_0 | k=q4_0 v=iq4_nl | 0.4 |
+| LFM2.5-350M | - | (not measured) | - | - |
 | SmolLM2-360M-Instruct | 1 | Q4_1 | k=q5_0 v=f16 | 1.1 |
 | MiniCPM4-0.5B | 0 | Q6_K | k=q4_0 v=q5_0 | 128.0 |
 | Qwen2.5-0.5B-Instruct | 4 | Q3_K_S | k=q8_0 v=q5_1 | 4.6 |
 | Falcon-H1-0.5B-Instruct | 2 | Q4_1 | k=q5_1 v=q4_0 | 27.5 |
 | Hunyuan-0.5B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| LFM2-700M | 0 | Q4_K_S | k=q5_0 v=q5_1 | 7.8 |
+| LFM2-700M | - | (not measured) | - | - |
 | Qwen3-0.6B | 2 | Q5_K_S | k=q8_0 v=iq4_nl | 3.2 |
 | Qwen3.5-0.8B | 4 | Q4_1 | k=f16 v=q8_0 | 6.4 |
 | gemma-3-1b-it | 2 | Q5_0 | k=q4_1 v=f16 | 4.7 |
 | MiniCPM5-1B | 3 | Q4_1 | k=q8_0 v=q5_1 | 12.4 |
-| LFM2-1.2B | 2 | F16 | k=q4_1 v=q5_0 | 103.4 |
+| LFM2.5-1.2B-Instruct | - | (not measured) | - | - |
 | Llama-3.2-1B-Instruct | 2 | Q4_1 | k=f16 v=q5_1 | 4.2 |
 | MiniCPM-1B-sft | 3 | Q5_1 | k=q4_0 v=q5_1 | 10.8 |
 | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M | k=iq4_nl v=q5_0 | 2.8 |
@@ -56,6 +57,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-1b | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Falcon3-1B-Instruct | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct | 2 | Q4_K_S | k=q5_1 v=q4_0 | 29.0 |
+| LFM3-1.7B | - | (not measured) | - | - |
 | Hunyuan-1.8B-Instruct | - | (not measured) | - | - |
 | internlm2.5-1.8B-Chat | - | (not measured) | - | - |
 | Qwen3-1.7B | 5 | Q5_0 | k=f16 v=f16 | 120.4 |
@@ -65,9 +67,9 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.1-2b-instruct | 6 | Q4_1 | k=iq4_nl v=f16 | 308.5 |
 | granite-3.2-2b-instruct | 5 | Q4_K_S | k=q5_1 v=q8_0 | 135.5 |
 | granite-3.3-2b-instruct | 4 | Q4_K_M | k=iq4_nl v=q4_1 | 35.4 |
-| LFM2-2.6B | - | (not measured) | - | - |
 | gemma-2-2b-it | 7 | F16 | k=q8_0 v=f16 | 360.1 |
 | granite-3.0-2b-instruct | 6 | Q3_K_S | k=f16 v=q5_0 | 138.7 |
+| LFM2.5-2.6B | - | (not measured) | - | - |
 | MiniCPM-2B-sft | 3 | Q4_0 | k=q5_0 v=q4_1 | 29.1 |
 | RWKV7-World-2.9B | 2 | Q4_0 | k=q4_0 v=q5_1 | 40.5 |
 | AI21-Jamba2-3B | - | (not measured) | - | - |
@@ -93,5 +95,3 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Apriel-5B-Instruct | - | (not measured) | - | - |
 | gemma-4-e2b-it | 9 | Q4_1 | k=f16 v=q4_1 | 380.3 |
 | gemma-3n-E2B-it | - | (not measured) | - | - |
-| Yi-1.5-6B-Chat | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| mistral-7b-instruct-v0.3 | -1 | Q2_K | k=f16 v=f16 | 0.0 |
