@@ -21,11 +21,10 @@ llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf -c 262144 --cache-type-
 
 ## Memory tiers (dyadic, from llama-server's reported memory)
 
-Tiers are powers of two. The winner of each tier is the **highest-scoring cell whose own reported memory fits the tier** — memory read from llama-server's `-lv 5` census of that exact quant/KV/context cell, not the f16 size — ties broken by the lower total pass time, as in `md/exhaustive.md`. Run the tier winner with:
+Tiers are powers of two, starting at 1 GiB (no measured cell fits 512 MiB). The winner of each tier is the **highest-scoring cell whose own reported memory fits the tier** — memory read from llama-server's `-lv 5` census of that exact quant/KV/context cell, not the f16 size — ties broken by the lower total pass time, as in `md/exhaustive.md`. Run the tier winner with:
 
 | tier | winner | level | cell | reported memory | total time | command |
 |---|---|---|---|---|---|---|
-| 512 MiB | none measured yet | — | — | — | — | smallest measured cells start at ~1 GiB |
 | **1 GiB** | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M, k=iq4_nl v=q5_0, 4k ctx | 0.98 GiB | 2.8 s | `llama-server -m OLMo-2-0425-1B-Instruct-Q4_K_M.gguf -c 4096 --cache-type-k iq4_nl --cache-type-v q5_0 -fa on --parallel 1` |
 | **2 GiB** | granite-3.0-2b-instruct | 6 | Q3_K_S, k=f16 v=q5_0, 4k ctx | 1.33 GiB | 138.7 s | `llama-server -m granite-3.0-2b-instruct-Q3_K_S.gguf -c 4096 --cache-type-k f16 --cache-type-v q5_0 -fa on --parallel 1` |
 | **4 GiB** | gemma-4-e2b-it | 9 | Q4_1, k=f16 v=q4_1, 128k ctx | 2.17 GiB | 380.3 s | `llama-server -m gemma-4-e2b-it-Q4_1.gguf -c 131072 --cache-type-k f16 --cache-type-v q4_1 -fa on --parallel 1` |
