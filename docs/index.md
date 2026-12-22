@@ -16,7 +16,7 @@ Pick the **largest context size that fits your machine**. Bigger context means t
 Run it yourself:
 
 ```
-llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf -c 262144 --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1
+llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1
 ```
 
 ## Memory tiers (dyadic, from llama-server's reported memory)
@@ -25,11 +25,11 @@ Tiers are powers of two, starting at 1 GiB (no measured cell fits 512 MiB). The 
 
 | tier | winner | level | cell | reported memory | total time | command |
 |---|---|---|---|---|---|---|
-| **1 GiB** | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M, k=iq4_nl v=q5_0, 4k ctx | 0.98 GiB | 2.8 s | `llama-server -m OLMo-2-0425-1B-Instruct-Q4_K_M.gguf -c 4096 --cache-type-k iq4_nl --cache-type-v q5_0 -fa on --parallel 1` |
-| **2 GiB** | granite-3.0-2b-instruct | 6 | Q3_K_S, k=f16 v=q5_0, 4k ctx | 1.33 GiB | 138.7 s | `llama-server -m granite-3.0-2b-instruct-Q3_K_S.gguf -c 4096 --cache-type-k f16 --cache-type-v q5_0 -fa on --parallel 1` |
-| **4 GiB** | gemma-4-e2b-it | 9 | Q4_1, k=f16 v=q4_1, 128k ctx | 2.17 GiB | 380.3 s | `llama-server -m gemma-4-e2b-it-Q4_1.gguf -c 131072 --cache-type-k f16 --cache-type-v q4_1 -fa on --parallel 1` |
+| **1 GiB** | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M, k=iq4_nl v=q5_0, 4k ctx | 0.98 GiB | 2.8 s | `llama-server -m OLMo-2-0425-1B-Instruct-Q4_K_M.gguf --cache-type-k iq4_nl --cache-type-v q5_0 -fa on --parallel 1` |
+| **2 GiB** | granite-3.0-2b-instruct | 6 | Q3_K_S, k=f16 v=q5_0, 4k ctx | 1.33 GiB | 138.7 s | `llama-server -m granite-3.0-2b-instruct-Q3_K_S.gguf --cache-type-k f16 --cache-type-v q5_0 -fa on --parallel 1` |
+| **4 GiB** | gemma-4-e2b-it | 9 | Q4_1, k=f16 v=q4_1, 128k ctx | 2.17 GiB | 380.3 s | `llama-server -m gemma-4-e2b-it-Q4_1.gguf --cache-type-k f16 --cache-type-v q4_1 -fa on --parallel 1` |
 | **8 GiB** | gemma-4-e2b-it | 9 | same cell (2.17 GiB) — nothing between 2.2 and 8 GiB beats level 9 | 2.17 GiB | 380.3 s | same as the 4 GiB row |
-| **16 GiB** | **Ministral-3-3B-Instruct-2512** | **12** | Q4_K_S, k=q5_0 v=q4_1, 256k ctx | 10.75 GiB | 879.9 s | `llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf -c 262144 --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1` |
+| **16 GiB** | **Ministral-3-3B-Instruct-2512** | **12** | Q4_K_S, k=q5_0 v=q4_1, 256k ctx | 10.75 GiB | 879.9 s | `llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1` |
 
 ## How we ranked the field
 
