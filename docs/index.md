@@ -1,10 +1,10 @@
 # Pick your model
 
-*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md` — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
+*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 5.44B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 
-**All results were measured on the test system: a Lenovo ThinkCentre Mini with an AMD Ryzen 7 PRO 5755GE and integrated Radeon Graphics (RADV RENOIR, 32 GiB shared VRAM) and 64 GB LPDDR5-7467 dual-channel system RAM, running llama.cpp build 11669 via Vulkan.** The tiers below use that machine's reported memory; on a dedicated GPU read the VRAM line, on an iGPU the system RAM.
+**All results were measured on commodity hardware — no accelerator, no tensor cores.** The test system is a **Lenovo ThinkCentre M75q Gen 2 Tiny (model 11JNCTO1WWNL3)**, per Lenovo PSREF: AMD Ryzen™ 7 PRO 5755GE (8C/16T, 3.2–4.6 GHz, 16 MB L3), **64 GB DDR4-3200 SODIMM** (2×32 GB, dual channel), and **integrated AMD Radeon™ Graphics (RADV RENOIR) with 32 GiB shared VRAM — an iGPU with no dedicated tensor/tensor-core support**, running llama.cpp build 11669 via Vulkan. Every number on this page was produced by that off-the-shelf mini PC; the tiers below use its reported memory. On a dedicated GPU read the VRAM line, on an iGPU the system RAM.
 
 ## The winner
 
