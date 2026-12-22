@@ -4,6 +4,15 @@
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 
+## How much memory the iGPU can use (per OS)
+
+On machines with integrated graphics, the GPU has no memory of its own — it **shares system RAM**, and the OS caps how much it may take:
+
+- **Windows and Linux: shared GPU memory is capped at half of system RAM** (on our 64 GB test box, the RENOIR iGPU reports 32 GiB).
+- **macOS: the cap is two thirds of system RAM.**
+
+So the same model line gets a different VRAM ceiling per OS; the tiers below are sized on the Linux/Windows half-RAM cap. A dedicated GPU ignores this — it uses its own VRAM.
+
 **All results were measured on commodity hardware — no accelerator, no tensor cores.** The test system is a **Lenovo ThinkCentre M75q Gen 2 Tiny (model 11JNCTO1WWNL3)**, per Lenovo PSREF: AMD Ryzen™ 7 PRO 5755GE (8C/16T, 3.2–4.6 GHz, 16 MB L3), **64 GB DDR4-3200 SODIMM** (2×32 GB, dual channel), and **integrated AMD Radeon™ Graphics (RADV RENOIR) with 32 GiB shared VRAM — an iGPU with no dedicated tensor/tensor-core support**, running llama.cpp build 11669 via Vulkan. Every number on this page was produced by that off-the-shelf mini PC; the tiers below use its reported memory. On a dedicated GPU read the VRAM line, on an iGPU the system RAM.
 
 ## The winner
