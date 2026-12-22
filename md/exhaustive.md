@@ -53,7 +53,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | RWKV7-World-1.5B | 0 | Q5_0 | k=f16 v=q4_1 | 25.7 |
 | Qwen2.5-1.5B-Instruct | 3 | Q5_0 | k=f16 v=q4_0 | 43.8 |
 | xLAM-2-1b-fc-r | 2 | Q5_1 | k=f16 v=f16 | 9.8 |
-| Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
+| Falcon-H1-1.5B-Instruct | 1 | Q2_K | k=f16 v=f16 | 50.5 |
 | granite-4.0-1b | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Falcon3-1B-Instruct | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct | 2 | Q4_K_S | k=q5_1 v=q4_0 | 29.0 |
