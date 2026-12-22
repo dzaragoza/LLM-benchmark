@@ -32,7 +32,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0 | Q3_K_S | k=q4_1 v=q8_0 | 0.3 |
-| LFM2.5-230M | - | (not measured) | - | - |
+| LFM2.5-230M | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | gemma-3-270m-it | 0 | Q8_0 | k=f16 v=q8_0 | 0.3 |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
 | LFM2.5-350M | - | (not measured) | - | - |
@@ -41,7 +41,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2.5-0.5B-Instruct | 4 | Q3_K_S | k=q8_0 v=q5_1 | 4.6 |
 | Falcon-H1-0.5B-Instruct | 2 | Q4_1 | k=q5_1 v=q4_0 | 27.5 |
 | Hunyuan-0.5B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
-| LFM2-700M | - | (not measured) | - | - |
+| LFM2-700M | 0 | Q4_K_S | k=q5_0 v=q5_1 | 7.8 |
 | Qwen3-0.6B | 2 | Q5_K_S | k=q8_0 v=iq4_nl | 3.2 |
 | Qwen3.5-0.8B | 4 | Q4_1 | k=f16 v=q8_0 | 6.4 |
 | gemma-3-1b-it | 2 | Q5_0 | k=q4_1 v=f16 | 4.7 |
