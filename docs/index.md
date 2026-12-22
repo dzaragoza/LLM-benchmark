@@ -21,16 +21,16 @@ llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf -c 262144 --cache-type-
 
 ## Memory tiers (dyadic, from llama-server's reported memory)
 
-Tiers are powers of two of the footprint llama-server reports in its memory census. A model files into the smallest tier that holds its **f16** size (the F16 rung, from `md/models.md`); a quantized cut always fits a lower tier — spend memory on the highest weights quant that fits first, KV second.
+Tiers are powers of two. The winner of each tier is the **highest-scoring cell whose own reported memory fits the tier** — memory read from llama-server's `-lv 5` census of that exact quant/KV/context cell, not the f16 size — ties broken by the lower total pass time, as in `md/exhaustive.md`. Run the tier winner with:
 
-| tier | holds f16 up to | models (params, best level) |
-|---|---|---|
-| **512 MiB** | 0.5 GB | SmolLM2-135M-Instruct (0.135B, 0), gemma-3-270m-it (0.268B, 0), LFM2.5-230M (0.230B, —) |
-| **1 GiB** | 1.0 GB | granite-4.0-350m (0.35B, 2), LFM2.5-350M (0.35B, —), SmolLM2-360M-Instruct (0.36B, 1), MiniCPM4-0.5B (0.43B, 0), Qwen2.5-0.5B-Instruct (0.49B, 4), Falcon-H1-0.5B-Instruct (0.52B, 2), Hunyuan-0.5B-Instruct (0.54B, −1) |
-| **2 GiB** | 2.0 GB | Qwen3-0.6B (0.75B, 2), LFM2-700M (0.74B, —), Qwen3.5-0.8B (0.87B, 4), gemma-3-1b-it (1.0B, 2), MiniCPM5-1B (1.08B, 3), LFM2.5-1.2B-Instruct (1.17B, —), Llama-3.2-1B-Instruct (1.24B, 2), MiniCPM-1B-sft (1.36B, 3), xLAM-2-1b-fc-r (1.54B, 2), Qwen2.5-1.5B-Instruct (1.54B, 3), Falcon-H1-1.5B-Instruct (1.56B, —), Falcon3-1B-Instruct (1.67B, —), LFM3-1.7B (1.73B, —), SmolLM2-1.7B-Instruct (1.71B, 2), Hunyuan-1.8B-Instruct (1.79B, —), internlm2.5-1.8B-Chat (1.89B, —) |
-| **4 GiB** | 4.0 GB | Qwen3-1.7B (2.03B, 5), Qwen3.5-2B (2.27B, 4), Qwen3-2B (2.27B, 3), MiniCPM5-2B (2.52B, 1), granite-3.1-2b-instruct (2.53B, 6), granite-3.2-2b-instruct (2.53B, 5), granite-3.3-2b-instruct (2.53B, 4), gemma-2-2b-it (2.61B, 7), granite-3.0-2b-instruct (2.63B, 6), MiniCPM-2B-sft (2.73B, 3), RWKV7-World-2.9B (2.95B, 2), AI21-Jamba2-3B (3.03B, —), SmolLM3-3B (3.08B, 4), Qwen2.5-3B-Instruct (3.09B, 4), xLAM-2-3b-fc-r (3.09B, —), Falcon-H1-3B-Instruct (3.15B, —), Falcon3-3B-Instruct (3.23B, —), AI21-Jamba-Reasoning-3B (3.20B, −1), Llama-3.2-3B-Instruct (3.21B, 2) |
-| **8 GiB** | 8.0 GB | granite-4.0-micro (3.40B, 9), granite-4.1-3b (3.40B, 8), granite-4.2-3b (3.66B, 1), Phi-3-mini-4k-instruct (3.82B, −1), Phi-3.5-mini-instruct (3.82B, −1), phi-4-mini-instruct (3.84B, −1), **Ministral-3-3B-Instruct-2512 (3.85B, 12)**, Qwen3-4B-Instruct-2507 (4.02B, −1), MiniCPM3-4B (4.07B, −1), Hunyuan-4B-Instruct (4.22B, —), gemma-3-4b-it (4.30B, −1), Qwen3.5-4B (4.66B, −1), Apriel-5B-Instruct (4.83B, —) |
-| **16 GiB** | 16 GB | gemma-4-e2b-it (5.12B, 9), gemma-3n-E2B-it (5.44B, —) |
+| tier | winner | level | cell | reported memory | total time | command |
+|---|---|---|---|---|---|---|
+| 512 MiB | none measured yet | — | — | — | — | smallest measured cells start at ~1 GiB |
+| **1 GiB** | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M, k=iq4_nl v=q5_0, 4k ctx | 0.98 GiB | 2.8 s | `llama-server -m OLMo-2-0425-1B-Instruct-Q4_K_M.gguf -c 4096 --cache-type-k iq4_nl --cache-type-v q5_0 -fa on --parallel 1` |
+| **2 GiB** | granite-3.0-2b-instruct | 6 | Q3_K_S, k=f16 v=q5_0, 4k ctx | 1.33 GiB | 138.7 s | `llama-server -m granite-3.0-2b-instruct-Q3_K_S.gguf -c 4096 --cache-type-k f16 --cache-type-v q5_0 -fa on --parallel 1` |
+| **4 GiB** | gemma-4-e2b-it | 9 | Q4_1, k=f16 v=q4_1, 128k ctx | 2.17 GiB | 380.3 s | `llama-server -m gemma-4-e2b-it-Q4_1.gguf -c 131072 --cache-type-k f16 --cache-type-v q4_1 -fa on --parallel 1` |
+| **8 GiB** | gemma-4-e2b-it | 9 | same cell (2.17 GiB) — nothing between 2.2 and 8 GiB beats level 9 | 2.17 GiB | 380.3 s | same as the 4 GiB row |
+| **16 GiB** | **Ministral-3-3B-Instruct-2512** | **12** | Q4_K_S, k=q5_0 v=q4_1, 256k ctx | 10.75 GiB | 879.9 s | `llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf -c 262144 --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1` |
 
 ## How we ranked the field
 
