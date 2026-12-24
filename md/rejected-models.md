@@ -21,8 +21,8 @@ selection rule or a measured run. Current roster lives in models.md.
 | Mistral-Small-3.2-24B-Instruct-2506 | 24.6 | ceiling lowered |
 | Qwen3-14B | 14.8 | ceiling lowered |
 | Ministral-3-14B-Instruct-2512 | 14.7 | ceiling lowered |
-| Llama-3.1-8B-Instruct, granite-3.3-8b-instruct, Qwen3-8B, Qwen3.5-9B, Yi-1.5-9B-Chat, Ministral-3-8B-Instruct-2512, gemma-2-9b-it, Falcon3-10B-Instruct, gemma-3-12b-it, Mistral-Nemo-Instruct-2407 | 8.03-12.25 | 4.074B ceiling |
-| gemma-4-e4b-it, gemma-3n-E4B-it, Qwen2.5-7B-Instruct, Falcon3-7B-Instruct, Falcon-H1-7B-Instruct, OLMo-2-1124-7B-Instruct, OLMo-3-7B-Instruct | 7.298-7.996 | 4.074B ceiling |
+| Llama-3.1-8B-Instruct, granite-3.3-8b-instruct, Qwen3-8B, Qwen3.5-9B, Yi-1.5-9B-Chat, Ministral-3-8B-Instruct-2512, gemma-2-9b-it, Falcon3-10B-Instruct, gemma-3-12b-it, Mistral-Nemo-Instruct-2407 | 8.03-12.25 | 3.849B ceiling |
+| gemma-4-e4b-it, gemma-3n-E4B-it, Qwen2.5-7B-Instruct, Falcon3-7B-Instruct, Falcon-H1-7B-Instruct, OLMo-2-1124-7B-Instruct, OLMo-3-7B-Instruct | 7.298-7.996 | 3.849B ceiling |
 | mistral-7b-instruct-v0.3, Yi-1.5-6B-Chat | 7.248, 6.061 | 5.4B ceiling pass (backfilled with LFM2.5-230M and LFM3-1.7B) |
 | MiniCPM-S-1B-sft | 1.360 | measured: fails level 0 on every quant (time_limit rambling); replaced by Apriel-5B-Instruct |
 
