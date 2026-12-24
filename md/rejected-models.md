@@ -30,6 +30,6 @@ selection rule or a measured run. Current roster lives in models.md.
 
 AI21-Jamba-Reasoning-3B, MiniCPM3-4B, Phi-3-mini-4k-instruct,
 Phi-3.5-mini-instruct, Qwen3-4B-Instruct-2507, Qwen3.5-4B,
-Yi-1.5-6B-Chat, gemma-3-4b-it, granite-4.0-1b, mistral-7b-instruct-v0.3,
+Yi-1.5-6B-Chat, gemma-3-4b-it, granite-4.0-1b, mistral-7b-instruct-v0.3, RWKV7-Goose-World3-1.5B-HF (base world model, no instruction tuning - replaced by RWKV7-G1n-1.5B-20261212),
 phi-4-mini-instruct — all time out / fail level 0 within the 128s budget.
 Hunyuan-0.5B-Instruct likewise (time_limit at level 0).

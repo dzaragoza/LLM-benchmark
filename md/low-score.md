@@ -24,7 +24,7 @@ Evidence: `results/exhaustive/<model>/*.jsonl` (per-cell level records).
 - **MiniCPM4-0.5B** — 167 cells `time_limit`, 578 `stop` but wrong; level 0
   passes only sporadically (10/745). 0.5B is below the chain-following
   threshold on this exam.
-- **RWKV7-World-1.5B** — prompt length is a red herring: level 0 is a single
+- **RWKV7-World-1.5B (replaced by RWKV7-G1n-1.5B-20261212, same 1.527B slot)** — prompt length is a red herring: level 0 is a single
   pair on a short prompt, yet 579/744 cells still end in `length`. The real
   cause is the checkpoint: `RWKV/RWKV7-Goose-World3-1.5B-HF` is built on
   `BlinkDL/rwkv-7-world`, a **base (world) pretraining model**, not an instruct
