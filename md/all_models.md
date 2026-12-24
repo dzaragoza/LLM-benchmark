@@ -95,6 +95,11 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 7.2B floor pass |
 | 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 131k | NO - ceiling | 7.2B floor pass |
 | 8.0 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 131k | NO - ceiling | sub-8B cap pass |
+| 7.0 | Llama-1-7B (base) | meta-llama/Llama-1-7B | 2048 | NO - no instruct variant + ceiling | Llama-1 shipped base-only; no conversational checkpoint exists |
+| 13.0 | Llama-1-13B (base) | meta-llama/Llama-1-13B | 2048 | NO - no instruct variant + ceiling | same |
+| 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4096 | NO - ceiling + gated | smallest Llama-2 chat is 7B > 5.439B ceiling; meta license is gated |
+| 13.0 | Llama-2-13B-Chat | meta-llama/Llama-2-13B-Chat | 4096 | NO - ceiling + gated | same |
+| 70.0 | Llama-2-70B-Chat | meta-llama/Llama-2-70B-Chat | 4096 | NO - ceiling + gated | same |
 | 8.03 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | NO - ceiling | sub-8B cap pass |
 | 12.25 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | NO - ceiling | sub-8B cap pass |
 | 14.7 | Ministral-3-14B-Instruct-2512 | mistralai/Ministral-3-14B-Instruct-2512 | 256k | NO - ceiling | ceiling lowered |
