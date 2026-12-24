@@ -41,3 +41,24 @@ None of these are hardware or timeout artifacts: every model was given the full
 cap is the model, not the machine — sub-0.5B dense models (and the RWKV
 recurrence at this prompt length) cannot hold the alias-chain rule, while
 models from ~0.75B up (Qwen3-0.6B, Qwen2.5-0.5B at 4) clear it.
+
+## Update: LFM2.5 models
+
+Not all LFM models cap at 0 — **LFM2.5-230M reached level 2** (frontier row
+in `md/exhaustive.md`). The ones at max 0:
+
+| model | cells | level-0 ok | level-1 attempts | level-1 outcome |
+|---|---|---|---|---|
+| LFM2.5-350M | 795 | 60 | 30 | 29 wrong (`stop`), 1 pass |
+| LFM2-700M | 764 | 46 | 6 | 4 wrong, 2 `time_limit` |
+| LFM2.5-1.2B-Instruct | 939 | 208 | 15 | 14 wrong, 1 pass |
+
+(LFM3-1.7B and LFM2.5-2.6B are not measured yet.)
+
+**Why:** not loops, not hardware — the level-1 failures are clean `stop`s
+with *wrong* chains: the models reason about the task ("the unique path is
+uniquely determined...") but pick the wrong path. LFM2-700M additionally has
+244 `time_limit` cells on the heavier quants (bigger model, slower decode on
+the iGPU). So the 350M-1.2B LFM2.5 checkpoints sit just below the level-1
+chain-following threshold on this exam, while the smaller 230M (better
+post-training ratio) clears level 2.
