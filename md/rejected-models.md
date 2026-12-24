@@ -30,6 +30,6 @@ selection rule or a measured run. Current roster lives in models.md.
 
 AI21-Jamba-Reasoning-3B, MiniCPM3-4B, Phi-3-mini-4k-instruct,
 Phi-3.5-mini-instruct, Qwen3-4B-Instruct-2507, Qwen3.5-4B,
-Yi-1.5-6B-Chat, gemma-3-4b-it, granite-4.0-1b, mistral-7b-instruct-v0.3, RWKV G1j/G1k/G1l/G1m/G1n 1.5B (architectures Rwkv7ForCausalLM / RwkvForCausalLM - the pinned llama.cpp b11669 hf-to-gguf only accepts RWKV7ForCausalLM, so conversion fails; llama.cpp stays pinned for cross-model comparability. Only the World3-HF checkpoints convert),
+Yi-1.5-6B-Chat, gemma-3-4b-it, granite-4.0-1b, mistral-7b-instruct-v0.3, RWKV G1j/G1k/G1l/G1m/G1n 1.5B (architectures Rwkv7ForCausalLM / RwkvForCausalLM - the pinned llama.cpp b11669 hf-to-gguf only accepts RWKV7ForCausalLM, so conversion fails; llama.cpp stays pinned for cross-model comparability. Only the World3-HF checkpoints convert), RWKV7-World3-1.5B-HF/2.9B-HF (RWKV7 family dropped: pinned llama.cpp b11669 + base-only checkpoints; family not supported under the fixed-runtime rule),
 phi-4-mini-instruct — all time out / fail level 0 within the 128s budget.
 Hunyuan-0.5B-Instruct likewise (time_limit at level 0).

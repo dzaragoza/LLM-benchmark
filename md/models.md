@@ -25,7 +25,6 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | OLMo-2-0425-1B-Instruct | 1.485 | 2.8 | 4,096 | allenai/OLMo-2-0425-1B-Instruct | no | https://arxiv.org/abs/2501.00656 | conversational |
-| RWKV7-World-1.5B | 1.527 | 2.8 | 2,048 | RWKV/RWKV7-Goose-World3-1.5B-HF | no | https://arxiv.org/abs/2503.14456 | conversational |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
 | xLAM-2-1b-fc-r | 1.544 | 2.9 | 32,768 | Salesforce/xLAM-2-1b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
 | Falcon-H1-1.5B-Instruct | 1.555 | 2.9 | 131,072 | tiiuae/Falcon-H1-1.5B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
@@ -34,6 +33,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
 | LFM3-1.7B | 1.729 | 3.2 | 262,144 | LiquidAI/LFM3-1.7B | no | https://arxiv.org/abs/2612.00514 | conversational |
 | Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
+| Qwen1.5-1.8B-Chat | 1.837 | 3.4 | 32,768 | Qwen/Qwen1.5-1.8B-Chat | no | https://arxiv.org/abs/2309.16609 | conversational |
 | internlm2.5-1.8B-Chat | 1.889 | 3.5 | 32,768 | internlm/internlm2_5-1_8b-chat | no | https://arxiv.org/abs/2403.17297 | conversational |
 | Qwen3-1.7B | 2.032 | 3.8 | 40,960 | Qwen/Qwen3-1.7B | no | https://arxiv.org/abs/2505.09388 | conversational |
 | Qwen3.5-2B | 2.274 | 4.2 | 262,144 | Qwen/Qwen3.5-2B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
