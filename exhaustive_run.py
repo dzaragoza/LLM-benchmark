@@ -316,7 +316,7 @@ _GC_POOL: list[tuple[str, str]] = []
 _last_acquire_error: dict[str, str] = {}
 
 
-def _acquire(fam: str, rung: str, models_dir: str) -> str | None:
+def _acquire(fam: str, rung: str, models_dir: str, repo: str | None = None) -> str | None:
     """The classified acquisition: every failure mode gets a
     DISTINCT name (the author's ruling - unbuildable is too
     generic), printed at the site and carried in the record:
@@ -346,7 +346,8 @@ def _acquire(fam: str, rung: str, models_dir: str) -> str | None:
             f"magic - an interrupted quantization) - deleting and requantizing"
         )
         os.remove(existing)
-    repo = dict(_rost.roster_from_models_md()).get(fam)
+    if repo is None:
+        repo = dict(_rost.roster_from_models_md()).get(fam)
     if not repo:
         _last_acquire_error.update(result="no_repo", detail=fam)
         print(f"  {fam} {rung}: no_repo - not in the roster")
