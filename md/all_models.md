@@ -229,16 +229,17 @@ main table above with reasons).
 
 | family | version | parameter variants | status |
 |---|---|---|---|
-| Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
-| Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B | 1.8B-Chat rostered; rest base/ceiling — NO rows |
-| Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B | 0.5/1.5/3B rostered; 7B+ ceiling — NO rows |
-| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered; 8B+ ceiling — NO rows |
-| Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — NO rows |
+| Apriel | 5B | Instruct, Base | Instruct rostered; Base NO row |
+| Apriel | 15B thinkers / 26B agent / guard / voice | 15B, 26B, 27B | ceiling/specialised — NO rows |
+| Falcon | 1 | rw-1B, rw-7B, 7B, 40B, 180B (+instruct/chat) | rw-1b base-only NO row; 7B+ ceiling — NO rows |
+| Falcon | H1 | 0.5B, 1.5B, 3B, 7B | 0.5/1.5/3B rostered; 7B ceiling — NO row |
+| Falcon | 2 | 11B | NO row — no first-party HF repo (mirrors only); >ceiling |
+| Falcon | 3 | 1B, 3B, 7B, 10B | 1B/3B rostered; 7B/10B ceiling — NO rows |
+| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
 | Gemma | 2 | 2B, 9B, 27B | 2B rostered; 9B/27B ceiling — NO rows |
 | Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
 | Gemma | 3n | E2B, E4B | E2B rostered; E4B ceiling — NO row |
 | Gemma | 4 | E2B, E4B | E2B rostered; E4B ceiling — NO row |
-| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
 | Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | 3b-code-instruct-2k rostered; 8B+ ceiling — NO row |
 | Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rostered; 8B+ ceiling — NO row |
 | Granite | 3.0 | 2B | rostered (measured) |
@@ -248,41 +249,40 @@ main table above with reasons).
 | Granite | 4.0 | 350M, H-350M, micro, H-micro, 1B, H-1B | 350M/micro/H-350M rostered; 1B/H-1B measured-fail — NO rows |
 | Granite | 4.1 | 3B | rostered |
 | Granite | 4.2 | 3B | rostered |
+| Hunyuan | dense v1 | 0.5B, 1.8B, 4B, 7B | 0.5/1.8/4B rostered (0.5B measured-fail NO); 7B ceiling — NO row |
+| internlm | 2.5 | 1.8B-Chat | rostered |
+| Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
+| Jamba | 2 | 3B (fc), 3B (reasoning) | both rostered/measured-fail rows |
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
 | LFM | 2 | 350M, 700M, 1.2B, 2.6B | 700M rostered; others superseded by 2.5 — rows |
 | LFM | 2.5 | 230M, 350M, 1.2B, 2.6B (+JP/audio/VL) | 230M/350M/1.2B/2.6B rostered; specialised NO rows |
 | LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B rostered; specialised NO rows |
-| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | all three rostered (2k window) |
-| SmolLM | 2 | 135M, 360M, 1.7B | all rostered |
-| SmolLM | 3 | 3B | rostered |
-| Falcon | 1 | rw-1B, rw-7B, 7B, 40B, 180B (+instruct/chat) | rw-1b base-only NO row; 7B+ ceiling — NO rows |
-| Falcon | 2 | 11B | NO row — no first-party HF repo (mirrors only); >ceiling |
-| Falcon | 3 | 1B, 3B, 7B, 10B | 1B/3B rostered; 7B/10B ceiling — NO rows |
-| Falcon | H1 | 0.5B, 1.5B, 3B, 7B | 0.5/1.5/3B rostered; 7B ceiling — NO row |
-| Hunyuan | dense v1 | 0.5B, 1.8B, 4B, 7B | 0.5/1.8/4B rostered (0.5B measured-fail NO); 7B ceiling — NO row |
-| Phi | 1 / 1.5 / 2 | 1.3B, 1.3B, 2.7B | base-only — NO rows |
-| Phi | 3-mini | 3.8B (4k + 128k windows) | 4k measured-fail NO; 128k ceiling — NO rows |
-| Phi | 3.5-mini | 3.8B | measured-fail NO row |
-| Phi | 4-mini | 3.8B | measured-fail NO row |
-| MiniCPM | 1/2 (sft) | 1B, 2B | rostered |
-| MiniCPM | 3 | 4B | measured-fail NO row |
-| MiniCPM | 4 | 0.5B | rostered |
-| MiniCPM | 5 | 1B, 2B | rostered |
-| MiniCPM | S | 1B | measured-fail NO row |
 | Llama | 1 | 7B, 13B | base-only — NO rows |
 | Llama | 2 | 7B, 13B, 70B (Chat) | ceiling — NO rows |
 | Llama | 3.1 | 8B, 70B | ceiling — NO row (8B) |
 | Llama | 3.2 | 1B, 3B | both rostered |
+| MiniCPM | S | 1B | measured-fail NO row |
+| MiniCPM | 1/2 (sft) | 1B, 2B | rostered |
+| MiniCPM | 3 | 4B | measured-fail NO row |
+| MiniCPM | 4 | 0.5B | rostered |
+| MiniCPM | 5 | 1B, 2B | rostered |
+|ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B ceiling — NO rows |
+| Mistral | mistral-7b / Nemo / Small | 7B, 12B, 24B | ceiling — NO rows |
 | OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO row; 7B + OLMoE ceiling — NO rows |
 | OLMo | 2 | 1B, 7B | 1B rostered; 7B ceiling — NO row |
 | OLMo | 3 | 7B | ceiling — NO row |
+| Phi | 1 / 1.5 / 2 | 1.3B, 1.3B, 2.7B | base-only — NO rows |
+| Phi | 3-mini | 3.8B (4k + 128k windows) | 4k measured-fail NO; 128k ceiling — NO rows |
+| Phi | 3.5-mini | 3.8B | measured-fail NO row |
+| Phi | 4-mini | 3.8B | measured-fail NO row |
+| Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
+| Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B | 1.8B-Chat rostered; rest base/ceiling — NO rows |
+| Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B | 0.5/1.5/3B rostered; 7B+ ceiling — NO rows |
+| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered; 8B+ ceiling — NO rows |
+| Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — NO rows |
+| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
+| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | all three rostered (2k window) |
+| SmolLM | 2 | 135M, 360M, 1.7B | all rostered |
+| SmolLM | 3 | 3B | rostered |
 | xLAM | 1 (v0.1) | v0.1-r, 1b-fc-r, 7b-fc-r | 1b-fc-r rostered; 7b ceiling — NO row |
 | xLAM | 2 | 1B-fc-r, 3B-fc-r | both rostered |
-| Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
-| Jamba | 2 | 3B (fc), 3B (reasoning) | both rostered/measured-fail rows |
-| Apriel | 5B | Instruct, Base | Instruct rostered; Base NO row |
-| Apriel | 15B thinkers / 26B agent / guard / voice | 15B, 26B, 27B | ceiling/specialised — NO rows |
-| Mistral | mistral-7b / Nemo / Small | 7B, 12B, 24B | ceiling — NO rows |
-|ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B ceiling — NO rows |
-| internlm | 2.5 | 1.8B-Chat | rostered |
-| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
