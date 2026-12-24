@@ -25,7 +25,7 @@ The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest fi
 | Llama-3.2-1B-Instruct | 1.236 | 2.3 | 131,072 | meta-llama/Llama-3.2-1B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | MiniCPM-1B-sft | 1.36 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | OLMo-2-0425-1B-Instruct | 1.485 | 2.8 | 4,096 | allenai/OLMo-2-0425-1B-Instruct | no | https://arxiv.org/abs/2501.00656 | conversational |
-| RWKV7-G1n-1.5B | 1.527 | 2.8 | 65,536 | RWKV/RWKV7-G1n-1.5B-20261212 | no | https://arxiv.org/abs/2503.14456 | conversational |
+| RWKV7-World-1.5B | 1.527 | 2.8 | 2,048 | RWKV/RWKV7-Goose-World3-1.5B-HF | no | https://arxiv.org/abs/2503.14456 | conversational |
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
 | xLAM-2-1b-fc-r | 1.544 | 2.9 | 32,768 | Salesforce/xLAM-2-1b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
 | Falcon-H1-1.5B-Instruct | 1.555 | 2.9 | 131,072 | tiiuae/Falcon-H1-1.5B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
