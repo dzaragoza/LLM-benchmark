@@ -24,10 +24,15 @@ Evidence: `results/exhaustive/<model>/*.jsonl` (per-cell level records).
 - **MiniCPM4-0.5B** — 167 cells `time_limit`, 578 `stop` but wrong; level 0
   passes only sporadically (10/745). 0.5B is below the chain-following
   threshold on this exam.
-- **RWKV7-World-1.5B** — the RWKV recurrence degrades on the long chain prompt:
-  579/744 cells end in `length` (repetition loops), all 3 level-1 attempts
-  included. Despite 1.5B params, the architecture loops instead of tracking the
-  chain past level 0.
+- **RWKV7-World-1.5B** — prompt length is a red herring: level 0 is a single
+  pair on a short prompt, yet 579/744 cells still end in `length`. The real
+  cause is the checkpoint: `RWKV/RWKV7-Goose-World3-1.5B-HF` is built on
+  `BlinkDL/rwkv-7-world`, a **base (world) pretraining model**, not an instruct
+  model — the `conversational` tag is cosmetic. Fed the exam prompt it does not
+  answer: the short `stop` answers are it writing pseudo-code *about* the task
+  (e.g. `def solve_task(input): tokens = input.split(',')...`), and the `length`
+  cells are repetition loops until the 2000-token bell. It never engages with
+  the chain at any level, and its 2,048-token window caps longer levels anyway.
 
 ## Common thread
 
