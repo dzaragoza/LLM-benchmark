@@ -43,6 +43,7 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 1.711 | SmolLM2-1.7B-Instruct | HuggingFaceTB/SmolLM2-1.7B-Instruct | 8,192 | YES | rostered (md/models.md) |
 | 1.729 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 262,144 | YES | rostered (md/models.md) |
 | 1.791 | Hunyuan-1.8B-Instruct | tencent/Hunyuan-1.8B-Instruct | 262,144 | YES | rostered (md/models.md) |
+| 1.8 | internlm2-chat-1_8b (-sft) | internlm/internlm2-chat-1_8b | 32,768 | YES | gen-2 passes rules (InternLM2 arch, llama.cpp-convertible); slot held by internlm2.5-1.8B-Chat (1.889B) |
 | 1.837 | Qwen1.5-1.8B-Chat | Qwen/Qwen1.5-1.8B-Chat | 32,768 | YES | rostered (md/models.md) |
 | 1.84 | Qwen-1_8B-Chat | Qwen/Qwen-1_8B-Chat | 2,048 | YES | rostered (md/models.md) |
 | 1.889 | internlm2.5-1.8B-Chat | internlm/internlm2_5-1_8b-chat | 32,768 | YES | rostered (md/models.md) |
@@ -162,6 +163,12 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 1.0 | OLMo-1B / OLMo-1B-hf | allenai/OLMo-1B, allenai/OLMo-1B-hf | 2,048 | NO - rule 1 | OLMo gen-1: 1B is base-only, no instruct checkpoint exists |
 | 6.9 | OLMoE-1B-7B-0924-Instruct | allenai/OLMoE-1B-7B-0924-Instruct | 32k | NO - ceiling | OLMo gen-1 MoE, 6.9B total > 5.439B |
 | 7.0 | OLMo-7B-Instruct / SFT | allenai/OLMo-7B-Instruct | — | NO - ceiling | OLMo gen-1 7B |
+| 7.0 | internlm-chat-7b | internlm/internlm-chat-7b | 2,048 | NO - ceiling | InternLM gen-1 chat starts at 7B |
+| 20.0 | internlm-chat-20b | internlm/internlm-chat-20b | 4,096 | NO - ceiling | InternLM gen-1 |
+| 7.0 | internlm2-chat-7b / internlm2_5-7b-chat | internlm/internlm2-chat-7b | 32k | NO - ceiling | InternLM gen-2/2.5 7B |
+| 20.0 | internlm2-chat-20b / internlm2_5-20b-chat | internlm/internlm2-chat-20b | 32k | NO - ceiling | InternLM gen-2/2.5 20B |
+| 8.0 | internlm3-8b-instruct | internlm/internlm3-8b-instruct | 32k | NO - ceiling | InternLM gen-3 |
+| — | internlm2-math/math-plus, internlm2-*-reward, internlm2-step-prover, internlm-xcomposer* | internlm/ | — | NO - specialised | math/reward/prover/multimodal variants, not general conversational |
 | — | LFM2.5-1.2B-JP-202606 | LiquidAI/LFM2.5-1.2B-JP-202606 | — | NO - language-tuned | JP-language-tuned, not general conversational |
 | — | LFM2.5-700M (checked: does not exist) | LiquidAI/LFM2.5-700M | — | NO - does not exist | repo absent on HF |
 | — | LFM3-1.7B-DFlash2/DSpark | LiquidAI | — | NO - draft model | draft/speculative models, not standalone |
@@ -250,7 +257,10 @@ main table above with reasons).
 | Granite | 4.1 | 3B | rostered |
 | Granite | 4.2 | 3B | rostered |
 | Hunyuan | dense v1 | 0.5B, 1.8B, 4B, 7B | 0.5/1.8/4B rostered (0.5B measured-fail NO); 7B ceiling — NO row |
-| internlm | 2.5 | 1.8B-Chat | rostered |
+| internlm | 1 | 7B, 20B (+chat, xcomposer multimodal) | chat 7B+ ceiling — NO rows |
+| internlm | 2 | 1.8B, 7B, 20B (+chat/sft/math/reward) | 1.8B-chat YES row; 7B+ ceiling — NO rows |
+| internlm | 2.5 | 1.8B, 7B, 20B (+1m context) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
+| internlm | 3 | 8B | ceiling — NO row |
 | Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
 | Jamba | 2 | 3B (fc), 3B (reasoning) | both rostered/measured-fail rows |
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
