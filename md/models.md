@@ -1,5 +1,7 @@
 # models.md — The Model Registry
 
+The full registry of every considered model/variant (with rule verdicts) lives in [all_models.md](all_models.md); this file is the passes=yes subset, 64 smallest.
+
 **Last updated: 2026-10-20**
 
 The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag (instruct) = the Hugging Face tag used to classify the repo as an instruct/chat model (`conversational`; base repos lack it).
