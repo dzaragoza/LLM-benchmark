@@ -198,3 +198,40 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | — | v6-Finch-3B-HF | RWKV/v6-Finch-3B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) |
 | — | v6-Finch-7B-HF | RWKV/v6-Finch-7B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) |
 | — | v6-Finch-7B-World3-HF | RWKV/v6-Finch-7B-World3-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) |
+
+## Family versions (every parameter variant of every family)
+
+One row per family; each cell lists the size variants that exist on HF and
+whether each is registered in the table above.
+
+| family (owner org) | size variants | registered? |
+|---|---|---|
+| Qwen1.5 (Qwen) | 0.5B, 1.8B-Chat, 4B, 7B, 14B, 72B | 1.8B-Chat yes; 0.5B/4B/7B+ not conversational-or-ceiling — see rows |
+| Qwen2.5 (Qwen) | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B (Instruct each) | 0.5/1.5/3B rostered; 7B+ ceiling — rows present |
+| Qwen3 (Qwen) | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered; 8B/14B ceiling — rows present |
+| Qwen3.5 (Qwen) | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — rows present |
+| Gemma 2 (google) | 2B, 9B, 27B | 2B rostered; 9B/27B ceiling — rows present |
+| Gemma 3 (google) | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — rows present |
+| Gemma 3n (google) | E2B, E4B | both rostered/ceiling — rows present |
+| Gemma 4 (google) | E2B, E4B | E2B rostered; E4B ceiling — rows present |
+| Granite 3.x (ibm-granite) | 2B (3.0/3.1/3.2/3.3), 8B (3.3) | all registered |
+| Granite 4.0 (ibm-granite) | 350M, H-350M, micro, H-micro, 1B, H-1B | all registered (350m/micro/h-350m rostered; 1b/h-1b measured-fail rows) |
+| Granite 4.1/4.2 (ibm-granite) | 3B each | rostered |
+| LFM2 (LiquidAI) | 350M, 700M, 1.2B, 2.6B | 700M rostered; 350M/1.2B/2.6B superseded by LFM2.5 — rows present |
+| LFM2.5 (LiquidAI) | 230M, 350M, 1.2B-Instruct, 2.6B (+JP/audio/VL variants) | text variants registered; JP/audio/VL/draft rows present as NO |
+| LFM3 (LiquidAI) | 1.7B (+DFlash2/DSpark drafts, VL, Omni, Audio) | 1.7B rostered; specialised variants as NO rows |
+| SmolLM2 (HuggingFaceTB) | 135M, 360M, 1.7B (Instruct each) | all rostered |
+| SmolLM3 (HuggingFaceTB) | 3B | rostered |
+| Falcon3 (tiiuae) | 1B, 3B, 7B, 10B (Instruct each) | 1B/3B rostered; 7B/10B ceiling — rows present |
+| Falcon-H1 (tiiuae) | 0.5B, 1.5B, 3B, 7B (Instruct each) | 0.5/1.5/3B rostered; 7B ceiling — row present |
+| Hunyuan dense (tencent) | 0.5B, 1.8B, 4B, 7B (Instruct) | 0.5/1.8/4B registered; 7B ceiling — row present |
+| Phi (microsoft) | 1, 1.5, 2, 3-mini-4k, 3-mini-128k, 3.5-mini, 4-mini | all registered (base phi-1/1.5/2 as NO; instruct variants rostered or measured-fail) |
+| MiniCPM (openbmb) | 1B-sft, 2B-sft, 3-4B, 4-0.5B, 5-1B, 5-2B, S-1B | all registered |
+| Llama (meta-llama) | 1: 7B/13B; 2-Chat: 7B/13B/70B; 3.1: 8B/70B; 3.2: 1B/3B | all registered (3.2 rostered; rest ceiling/base-only — rows present) |
+| OLMo (allenai) | OLMo-2: 1B, 7B; OLMo-3: 7B | all registered |
+| xLAM-2 (Salesforce) | 1b-fc-r, 3b-fc-r | both rostered |
+| Jamba (ai21labs) | Jamba2-3B, Jamba-Reasoning-3B, Mini/Large 1.5-1.7 | registered |
+| Apriel (ServiceNow-AI) | 5B-Instruct, 5B-Base, 15B Thinkers, 26B Agent, Guard, Voice | all registered |
+| Mistral/Ministral (mistralai) | mistral-7b-v0.3, Nemo-12B, Small-24B, Ministral-3: 3B/8B/14B | all registered |
+| internlm2.5 (internlm) | 1.8B-Chat | rostered |
+| RWKV (RWKV) | rwkv-4/5/6 world+pile, v6-Finch, RWKV7 Goose Pile/World/World3-HF, G1j-G1n 1.5-13.3B | every org repo registered as NO (pinned llama.cpp) |
