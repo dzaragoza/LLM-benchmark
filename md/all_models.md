@@ -232,9 +232,9 @@ main table above with reasons).
 | Apriel | 5B | Instruct, Base | Instruct rostered; Base NO row |
 | Apriel | 15B thinkers / 26B agent / guard / voice | 15B, 26B, 27B | ceiling/specialised — NO rows |
 | Falcon | 1 | rw-1B, rw-7B, 7B, 40B, 180B (+instruct/chat) | rw-1b base-only NO row; 7B+ ceiling — NO rows |
-| Falcon | H1 | 0.5B, 1.5B, 3B, 7B | 0.5/1.5/3B rostered; 7B ceiling — NO row |
 | Falcon | 2 | 11B | NO row — no first-party HF repo (mirrors only); >ceiling |
 | Falcon | 3 | 1B, 3B, 7B, 10B | 1B/3B rostered; 7B/10B ceiling — NO rows |
+| Falcon | H1 | 0.5B, 1.5B, 3B, 7B | 0.5/1.5/3B rostered; 7B ceiling — NO row |
 | Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
 | Gemma | 2 | 2B, 9B, 27B | 2B rostered; 9B/27B ceiling — NO rows |
 | Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
@@ -261,8 +261,8 @@ main table above with reasons).
 | Llama | 2 | 7B, 13B, 70B (Chat) | ceiling — NO rows |
 | Llama | 3.1 | 8B, 70B | ceiling — NO row (8B) |
 | Llama | 3.2 | 1B, 3B | both rostered |
-| MiniCPM | S | 1B | measured-fail NO row |
 | MiniCPM | 1/2 (sft) | 1B, 2B | rostered |
+| MiniCPM | S | 1B | measured-fail NO row |
 | MiniCPM | 3 | 4B | measured-fail NO row |
 | MiniCPM | 4 | 0.5B | rostered |
 | MiniCPM | 5 | 1B, 2B | rostered |
