@@ -1,6 +1,6 @@
 # Pick your model
 
-*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 5.44B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
+*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 4.07B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 

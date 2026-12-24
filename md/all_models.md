@@ -9,12 +9,12 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | params (B) | model | repo | window | passes rules | note |
 |---|---|---|---|---|---|
 | 0.135 | SmolLM2-135M-Instruct | HuggingFaceTB/SmolLM2-135M-Instruct | 8,192 | YES | rostered (md/models.md) |
-| 0.135 | SmolLM-135M-Instruct | HuggingFaceTB/SmolLM-135M-Instruct | 2,048 | YES | gen-1 passes rules; ties rostered SmolLM2-135M at 0.135B, roster full at 64 |
+| 0.135 | SmolLM-135M-Instruct | HuggingFaceTB/SmolLM-135M-Instruct | 2,048 | YES | rostered (md/models.md) |
 | 0.23 | LFM2.5-230M | LiquidAI/LFM2.5-230M | 128,000 | YES | rostered (md/models.md) |
 | 0.268 | gemma-3-270m-it | google/gemma-3-270m-it | 32,768 | YES | rostered (md/models.md) |
 | 0.3524 | granite-4.0-350m | ibm-granite/granite-4.0-350m | 32,768 | YES | rostered (md/models.md) |
 | 0.354 | LFM2.5-350M | LiquidAI/LFM2.5-350M | 128,000 | YES | rostered (md/models.md) |
-| 0.36 | SmolLM-360M-Instruct | HuggingFaceTB/SmolLM-360M-Instruct | 2,048 | YES | gen-1 passes rules; slot held by SmolLM2-360M-Instruct (0.3618B) |
+| 0.36 | SmolLM-360M-Instruct | HuggingFaceTB/SmolLM-360M-Instruct | 2,048 | YES | rostered (md/models.md) |
 | 0.3618 | SmolLM2-360M-Instruct | HuggingFaceTB/SmolLM2-360M-Instruct | 8,192 | YES | rostered (md/models.md) |
 | 0.4339 | MiniCPM4-0.5B | openbmb/MiniCPM4-0.5B | 32,768 | YES | rostered (md/models.md) |
 | 0.494 | Qwen2.5-0.5B-Instruct | Qwen/Qwen2.5-0.5B-Instruct | 32,768 | YES | rostered (md/models.md) |
@@ -25,7 +25,7 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 0.7516 | Qwen3-0.6B | Qwen/Qwen3-0.6B | 40,960 | YES | rostered (md/models.md) |
 | 0.8734 | Qwen3.5-0.8B | Qwen/Qwen3.5-0.8B | 262,144 | YES | rostered (md/models.md) |
 | 1.0 | gemma-3-1b-it | google/gemma-3-1b-it | 32,768 | YES | rostered (md/models.md) |
-| 1.0 | xLAM-1b-fc-r | Salesforce/xLAM-1b-fc-r | 16,384 | YES | gen-1 passes rules; slot held by xLAM-2-1b-fc-r (1.544B) |
+| 1.0 | xLAM-1b-fc-r | Salesforce/xLAM-1b-fc-r | 16,384 | YES | rostered (md/models.md) |
 | 1.081 | MiniCPM5-1B | openbmb/MiniCPM5-1B | 131,072 | YES | rostered (md/models.md) |
 | 1.17 | LFM2.5-1.2B-Instruct | LiquidAI/LFM2.5-1.2B-Instruct | 128,000 | YES | rostered (md/models.md) |
 | 1.236 | Llama-3.2-1B-Instruct | meta-llama/Llama-3.2-1B-Instruct | 131,072 | YES | rostered (md/models.md) |
@@ -39,17 +39,17 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 1.555 | Falcon-H1-1.5B-Instruct | tiiuae/Falcon-H1-1.5B-Instruct | 131,072 | YES | rostered (md/models.md) |
 | 1.632 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 131,072 | YES | rostered (md/models.md) |
 | 1.669 | Falcon3-1B-Instruct | tiiuae/Falcon3-1B-Instruct | 8,192 | YES | rostered (md/models.md) |
-| 1.7 | SmolLM-1.7B-Instruct | HuggingFaceTB/SmolLM-1.7B-Instruct | 2,048 | YES | gen-1 passes rules; slot held by SmolLM2-1.7B-Instruct (1.711B) |
+| 1.7 | SmolLM-1.7B-Instruct | HuggingFaceTB/SmolLM-1.7B-Instruct | 2,048 | YES | rostered (md/models.md) |
 | 1.711 | SmolLM2-1.7B-Instruct | HuggingFaceTB/SmolLM2-1.7B-Instruct | 8,192 | YES | rostered (md/models.md) |
 | 1.729 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 262,144 | YES | rostered (md/models.md) |
 | 1.791 | Hunyuan-1.8B-Instruct | tencent/Hunyuan-1.8B-Instruct | 262,144 | YES | rostered (md/models.md) |
 | 1.837 | Qwen1.5-1.8B-Chat | Qwen/Qwen1.5-1.8B-Chat | 32,768 | YES | rostered (md/models.md) |
-| 1.84 | Qwen-1_8B-Chat | Qwen/Qwen-1_8B-Chat | 2,048 | YES | gen-1 passes rules; near-tie with rostered Qwen1.5-1.8B-Chat (1.837B) |
+| 1.84 | Qwen-1_8B-Chat | Qwen/Qwen-1_8B-Chat | 2,048 | YES | rostered (md/models.md) |
 | 1.889 | internlm2.5-1.8B-Chat | internlm/internlm2_5-1_8b-chat | 32,768 | YES | rostered (md/models.md) |
 | 2.032 | Qwen3-1.7B | Qwen/Qwen3-1.7B | 40,960 | YES | rostered (md/models.md) |
 | 2.274 | Qwen3-2B | Qwen/Qwen3-2B | 262,144 | YES | rostered (md/models.md) |
 | 2.274 | Qwen3.5-2B | Qwen/Qwen3.5-2B | 262,144 | YES | rostered (md/models.md) |
-| 2.5 | gemma-2b-it | google/gemma-2b-it | 8,192 | YES | gen-1 passes rules (2.5B incl. embeddings); slot held by gemma-2-2b-it (2.614B) |
+| 2.5 | gemma-2b-it | google/gemma-2b-it | 8,192 | YES | rostered (md/models.md) |
 | 2.517 | MiniCPM5-2B | openbmb/MiniCPM5-2B | 131,072 | YES | rostered (md/models.md) |
 | 2.534 | granite-3.1-2b-instruct | ibm-granite/granite-3.1-2b-instruct | 131,072 | YES | rostered (md/models.md) |
 | 2.534 | granite-3.2-2b-instruct | ibm-granite/granite-3.2-2b-instruct | 131,072 | YES | rostered (md/models.md) |
@@ -59,14 +59,14 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 2.697 | LFM2.5-2.6B | LiquidAI/LFM2.5-2.6B | 131,072 | YES | rostered (md/models.md) |
 | 2.7 | phi-2 | microsoft/phi-2 | 2048 | NO - rule 1/2 spirit | base model, no chat template |
 | 2.725 | MiniCPM-2B-sft | openbmb/MiniCPM-2B-sft-bf16 | 4,096 | YES | rostered (md/models.md) |
-| 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2,048 | YES | rostered (md/models.md) |
+| 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2,048 | NO - rule 4 | not convertible by pinned llama.cpp b11669 |
 | 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2048 | NO - not supported by pinned llama.cpp | same |
 | 3.029 | AI21-Jamba2-3B | ai21labs/AI21-Jamba2-3B | 262,144 | YES | rostered (md/models.md) |
 | 3.075 | SmolLM3-3B | HuggingFaceTB/SmolLM3-3B | 65,536 | YES | rostered (md/models.md) |
 | 3.086 | Qwen2.5-3B-Instruct | Qwen/Qwen2.5-3B-Instruct | 32,768 | YES | rostered (md/models.md) |
 | 3.086 | xLAM-2-3b-fc-r | Salesforce/xLAM-2-3b-fc-r | 32,768 | YES | rostered (md/models.md) |
-| 3.1 | granite-3b-code-instruct-2k | ibm-granite/granite-3b-code-instruct-2k | 2,048 | YES | gen-1/2 passes rules (Llama arch, llama.cpp-convertible); slot held by granite-3.x-2b-instruct (2.534B) |
-| 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 128,000 | YES | gen-2 variant of the row above |
+| 3.1 | granite-3b-code-instruct-2k | ibm-granite/granite-3b-code-instruct-2k | 2,048 | YES | rostered (md/models.md) |
+| 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 128,000 | YES | rostered (md/models.md) |
 | 3.149 | Falcon-H1-3B-Instruct | tiiuae/Falcon-H1-3B-Instruct | 131,072 | YES | rostered (md/models.md) |
 | 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 262,144 | YES | rostered (md/models.md) |
 | 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 256k | NO - measured fail | time_limit at level 0, all quants |
@@ -83,26 +83,26 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 3.836 | phi-4-mini-instruct | microsoft/phi-4-mini-instruct | 131k | NO - measured fail | time_limit at level 0 |
 | 3.849 | Ministral-3-3B-Instruct-2512 | mistralai/Ministral-3-3B-Instruct-2512 | 262,144 | YES | rostered (md/models.md) |
 | 3.849 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 131k | NO - measured fail | degenerate output, time_limit level 0; sweep pending |
-| 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 262,144 | YES | rostered (md/models.md) |
+| 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 262,144 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
 | 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 256k | NO - measured fail | time_limit at level 0 |
 | 4.074 | MiniCPM3-4B | openbmb/MiniCPM3-4B | 32,768 | YES | rostered (md/models.md) |
 | 4.074 | MiniCPM3-4B | openbmb/MiniCPM3-4B | 32k | NO - measured fail | time_limit at level 0 |
-| 4.222 | Hunyuan-4B-Instruct | tencent/Hunyuan-4B-Instruct | 262,144 | YES | rostered (md/models.md) |
-| 4.3 | gemma-3-4b-it | google/gemma-3-4b-it | 131,072 | YES | rostered (md/models.md) |
+| 4.222 | Hunyuan-4B-Instruct | tencent/Hunyuan-4B-Instruct | 262,144 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
+| 4.3 | gemma-3-4b-it | google/gemma-3-4b-it | 131,072 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
 | 4.3 | gemma-3-4b-it | google/gemma-3-4b-it | 131k | NO - measured fail | time_limit at level 0 |
-| 4.66 | Qwen3.5-4B | Qwen/Qwen3.5-4B | 262,144 | YES | rostered (md/models.md) |
+| 4.66 | Qwen3.5-4B | Qwen/Qwen3.5-4B | 262,144 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
 | 4.66 | Qwen3.5-4B | Qwen/Qwen3.5-4B | 256k | NO - measured fail | time_limit at level 0 |
-| 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16,384 | YES | rostered (md/models.md) |
-| 5.123 | gemma-4-e2b-it | google/gemma-4-e2b-it | 131,072 | YES | rostered (md/models.md) |
-| 5.439 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32,768 | YES | rostered (md/models.md) |
-| 6.061 | Yi-1.5-6B-Chat | 01-ai/Yi-1.5-6B-Chat | 4k | NO - ceiling | 5.4B ceiling pass |
-| 7.248 | mistral-7b-instruct-v0.3 | mistralai/mistral-7b-instruct-v0.3 | 32k | NO - ceiling | 5.4B ceiling pass |
-| 7.298 | Falcon-H1-7B-Instruct | tiiuae/Falcon-H1-7B-Instruct | 131k | NO - ceiling | 7.2B floor pass |
-| 7.3 | Falcon3-7B-Instruct | tiiuae/Falcon3-7B-Instruct | 32k | NO - ceiling | 7.2B floor pass |
-| 7.5 | Qwen2.5-7B-Instruct | Qwen/Qwen2.5-7B-Instruct | 128k | NO - ceiling | 7.2B floor pass |
-| 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 7.2B floor pass |
-| 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 131k | NO - ceiling | 7.2B floor pass |
-| 8.0 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 131k | NO - ceiling | sub-8B cap pass |
+| 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16,384 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
+| 5.123 | gemma-4-e2b-it | google/gemma-4-e2b-it | 131,072 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
+| 5.439 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32,768 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
+| 6.061 | Yi-1.5-6B-Chat | 01-ai/Yi-1.5-6B-Chat | 4k | NO - ceiling | 4.074B ceiling |
+| 7.248 | mistral-7b-instruct-v0.3 | mistralai/mistral-7b-instruct-v0.3 | 32k | NO - ceiling | 4.074B ceiling |
+| 7.298 | Falcon-H1-7B-Instruct | tiiuae/Falcon-H1-7B-Instruct | 131k | NO - ceiling | 4.074B ceiling |
+| 7.3 | Falcon3-7B-Instruct | tiiuae/Falcon3-7B-Instruct | 32k | NO - ceiling | 4.074B ceiling |
+| 7.5 | Qwen2.5-7B-Instruct | Qwen/Qwen2.5-7B-Instruct | 128k | NO - ceiling | 4.074B ceiling |
+| 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 4.074B ceiling |
+| 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 131k | NO - ceiling | 4.074B ceiling |
+| 8.0 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 131k | NO - ceiling | 4.074B ceiling |
 | 7.0 | Llama-1-7B (base) | meta-llama/Llama-1-7B | 2048 | NO - no instruct variant + ceiling | Llama-1 shipped base-only; no conversational checkpoint exists |
 | 13.0 | Llama-1-13B (base) | meta-llama/Llama-1-13B | 2048 | NO - no instruct variant + ceiling | same |
 | 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4096 | NO - ceiling | smallest Llama-2 chat is 7B > 5.439B ceiling (gated license: sign-in only, not a rejection) |
@@ -110,18 +110,18 @@ Rejected entries live here (merged from rejected-models.md) with their reason.
 | 70.0 | Llama-2-70B-Chat | meta-llama/Llama-2-70B-Chat | 4096 | NO - ceiling | same; gated = sign license, not a rejection |
 | — | granite-4.0-h-1b | ibm-granite/granite-4.0-h-1b | 131k | NO - measured fail (hybrid garbage/time_limit family) | measured in state, removed from roster |
 | 1.485 | OLMo-2-0425-1B-Instruct (dup of roster) | allenai/OLMo-2-0425-1B-Instruct | 4096 | YES | rostered |
-| 7.0 | OLMo-2-1124-7B-Instruct | allenai/OLMo-2-1124-7B-Instruct | 4096 | NO - ceiling | 7.2B floor pass |
-| — | OLMo-3-7B-Instruct | allenai/OLMo-3-7B-Instruct | 32k | NO - ceiling | 7.2B floor pass |
+| 7.0 | OLMo-2-1124-7B-Instruct | allenai/OLMo-2-1124-7B-Instruct | 4096 | NO - ceiling | 4.074B ceiling |
+| — | OLMo-3-7B-Instruct | allenai/OLMo-3-7B-Instruct | 32k | NO - ceiling | 4.074B ceiling |
 | — | Qwen2.5-7B-Instruct (dup) | Qwen/Qwen2.5-7B-Instruct | 128k | NO - ceiling | listed above |
-| — | gemma-3-12b-it | google/gemma-3-12b-it | 131k | NO - ceiling | sub-8B cap pass |
-| — | gemma-2-9b-it | google/gemma-2-9b-it | 8k | NO - ceiling | sub-8B cap pass |
-| — | Qwen3-8B | Qwen/Qwen3-8B | 40k | NO - ceiling | sub-8B cap pass |
-| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - ceiling | sub-8B cap pass |
-| — | Yi-1.5-9B-Chat | 01-ai/Yi-1.5-9B-Chat | 4k | NO - ceiling | sub-8B cap pass |
-| — | Falcon3-10B-Instruct | tiiuae/Falcon3-10B-Instruct | 32k | NO - ceiling | sub-8B cap pass |
-| — | Ministral-3-8B-Instruct-2512 | mistralai/Ministral-3-8B-Instruct-2512 | 256k | NO - ceiling | sub-8B cap pass |
-| 8.03 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | NO - ceiling | sub-8B cap pass |
-| 12.25 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | NO - ceiling | sub-8B cap pass |
+| — | gemma-3-12b-it | google/gemma-3-12b-it | 131k | NO - ceiling | 4.074B ceiling |
+| — | gemma-2-9b-it | google/gemma-2-9b-it | 8k | NO - ceiling | 4.074B ceiling |
+| — | Qwen3-8B | Qwen/Qwen3-8B | 40k | NO - ceiling | 4.074B ceiling |
+| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - ceiling | 4.074B ceiling |
+| — | Yi-1.5-9B-Chat | 01-ai/Yi-1.5-9B-Chat | 4k | NO - ceiling | 4.074B ceiling |
+| — | Falcon3-10B-Instruct | tiiuae/Falcon3-10B-Instruct | 32k | NO - ceiling | 4.074B ceiling |
+| — | Ministral-3-8B-Instruct-2512 | mistralai/Ministral-3-8B-Instruct-2512 | 256k | NO - ceiling | 4.074B ceiling |
+| 8.03 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | NO - ceiling | 4.074B ceiling |
+| 12.25 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | NO - ceiling | 4.074B ceiling |
 | 14.7 | Ministral-3-14B-Instruct-2512 | mistralai/Ministral-3-14B-Instruct-2512 | 256k | NO - ceiling | ceiling lowered |
 | 14.8 | Qwen3-14B | Qwen/Qwen3-14B | 40k | NO - ceiling | ceiling lowered |
 | 24.6 | Mistral-Small-3.2-24B-Instruct-2506 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 131k | NO - ceiling | ceiling lowered |
@@ -229,7 +229,7 @@ main table above with reasons).
 
 | family | version | parameter variants | status |
 |---|---|---|---|
-| Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat YES row above; 7B+ ceiling — NO rows |
+| Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
 | Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B | 1.8B-Chat rostered; rest base/ceiling — NO rows |
 | Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B | 0.5/1.5/3B rostered; 7B+ ceiling — NO rows |
 | Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered; 8B+ ceiling — NO rows |
@@ -238,9 +238,9 @@ main table above with reasons).
 | Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
 | Gemma | 3n | E2B, E4B | E2B rostered; E4B ceiling — NO row |
 | Gemma | 4 | E2B, E4B | E2B rostered; E4B ceiling — NO row |
-| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it YES row above; 7b-it ceiling — NO row |
-| Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | 3b-code-instruct-2k YES row above; 8B+ ceiling — NO row |
-| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k YES row above; 8B+ ceiling — NO row |
+| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
+| Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | 3b-code-instruct-2k rostered; 8B+ ceiling — NO row |
+| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rostered; 8B+ ceiling — NO row |
 | Granite | 3.0 | 2B | rostered (measured) |
 | Granite | 3.1 | 2B | rostered |
 | Granite | 3.2 | 2B | rostered |
@@ -252,7 +252,7 @@ main table above with reasons).
 | LFM | 2 | 350M, 700M, 1.2B, 2.6B | 700M rostered; others superseded by 2.5 — rows |
 | LFM | 2.5 | 230M, 350M, 1.2B, 2.6B (+JP/audio/VL) | 230M/350M/1.2B/2.6B rostered; specialised NO rows |
 | LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B rostered; specialised NO rows |
-| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | all three YES rows above (2k window); slots held by SmolLM2 gen |
+| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | all three rostered (2k window) |
 | SmolLM | 2 | 135M, 360M, 1.7B | all rostered |
 | SmolLM | 3 | 3B | rostered |
 | Falcon | 1 | rw-1B, rw-7B, 7B, 40B, 180B (+instruct/chat) | rw-1b base-only NO row; 7B+ ceiling — NO rows |
@@ -276,7 +276,7 @@ main table above with reasons).
 | OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO row; 7B + OLMoE ceiling — NO rows |
 | OLMo | 2 | 1B, 7B | 1B rostered; 7B ceiling — NO row |
 | OLMo | 3 | 7B | ceiling — NO row |
-| xLAM | 1 (v0.1) | v0.1-r, 1b-fc-r, 7b-fc-r | 1b-fc-r YES row above; 7b ceiling — NO row |
+| xLAM | 1 (v0.1) | v0.1-r, 1b-fc-r, 7b-fc-r | 1b-fc-r rostered; 7b ceiling — NO row |
 | xLAM | 2 | 1B-fc-r, 3B-fc-r | both rostered |
 | Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
 | Jamba | 2 | 3B (fc), 3B (reasoning) | both rostered/measured-fail rows |
