@@ -47,7 +47,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen3-0.6B | 2 | Q5_K_S | k=q8_0 v=iq4_nl | 3.2 |
 | Qwen3.5-0.8B | 4 | Q4_1 | k=f16 v=q8_0 | 6.4 |
 | gemma-3-1b-it | 2 | Q5_0 | k=q4_1 v=f16 | 4.7 |
-| xLAM-1b-fc-r | 1 | Q4_0 | k=iq4_nl v=q8_0 | 12.5 |
+| xLAM-1b-fc-r | 1 | Q4_K_S | k=q8_0 v=q5_1 | 7.9 |
 | MiniCPM5-1B | 3 | Q4_1 | k=q8_0 v=q5_1 | 12.4 |
 | LFM2.5-1.2B-Instruct | 0 | Q3_K_M | k=q4_0 v=q8_0 | 6.1 |
 | Llama-3.2-1B-Instruct | 2 | Q4_1 | k=f16 v=q5_1 | 4.2 |
