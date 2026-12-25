@@ -37,7 +37,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-3-270m-it | 0 | Q8_0 | k=f16 v=q8_0 | 0.3 |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
 | LFM2.5-350M | 0 | Q4_1 | k=q4_1 v=q5_0 | 0.5 |
-| SmolLM-360M-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| SmolLM-360M-Instruct | 0 | Q4_0 | k=iq4_nl v=q5_0 | 1.8 |
 | SmolLM2-360M-Instruct | 1 | Q4_1 | k=q5_0 v=f16 | 1.1 |
 | MiniCPM4-0.5B | 0 | Q6_K | k=q4_0 v=q5_0 | 128.0 |
 | Qwen2.5-0.5B-Instruct | 4 | Q3_K_S | k=q8_0 v=q5_1 | 4.6 |
