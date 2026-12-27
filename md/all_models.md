@@ -69,7 +69,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 3.1 | granite-3b-code-instruct-2k | ibm-granite/granite-3b-code-instruct-2k | 2,048 | YES | rostered (md/models.md) |
 | 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 128,000 | YES | rostered (md/models.md) |
 | 3.149 | Falcon-H1-3B-Instruct | tiiuae/Falcon-H1-3B-Instruct | 131,072 | YES | rostered (md/models.md) |
-| 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 262,144 | YES | rostered (md/models.md) |
+| 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 262,144 | NO - rule 1 | no reasoning off switch (no enable_thinking in chat template; Reasoning name) — measured -1 confirms |
 | 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 256k | NO - measured fail | time_limit at level 0, all quants |
 | 3.213 | Llama-3.2-3B-Instruct | meta-llama/Llama-3.2-3B-Instruct | 131,072 | YES | rostered (md/models.md) |
 | 3.228 | Falcon3-3B-Instruct | tiiuae/Falcon3-3B-Instruct | 32,768 | YES | rostered (md/models.md) |
@@ -84,7 +84,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 3.836 | phi-4-mini-instruct | microsoft/phi-4-mini-instruct | 131k | NO - measured fail | time_limit at level 0 |
 | 3.849 | Ministral-3-3B-Instruct-2512 | mistralai/Ministral-3-3B-Instruct-2512 | 262,144 | YES | rostered (md/models.md) |
 | 3.849 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 131k | NO - measured fail | degenerate output, time_limit level 0; sweep pending |
-| 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 262,144 | NO - ceiling | 4.074B ceiling (64-slot roster full) |
+| 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 262,144 | YES | rostered (md/models.md); measured -1 (time_limit at level 0, all quants) |
 | 4.022 | Qwen3-4B-Instruct-2507 | Qwen/Qwen3-4B-Instruct-2507 | 256k | NO - measured fail | time_limit at level 0 |
 | 4.074 | MiniCPM3-4B | openbmb/MiniCPM3-4B | 32,768 | YES | rostered (md/models.md); measured -1 (level 0 fails on every quant) |
 | 4.074 | MiniCPM3-4B | openbmb/MiniCPM3-4B | 32k | NO - measured fail | time_limit at level 0 |
@@ -262,7 +262,7 @@ main table above with reasons).
 | internlm | 2.5 | 1.8B, 7B, 20B (+1m context) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
 | internlm | 3 | 8B | ceiling — NO row |
 | Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
-| Jamba | 2 | 3B (fc), 3B (reasoning) | both rostered/measured-fail rows |
+| Jamba | 2 | 3B (fc), 3B (reasoning) | 3B-fc rostered (unmeasured); 3B-Reasoning NO - rule 1 (no off switch) + measured -1 |
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
 | LFM | 2 | 350M, 700M, 1.2B, 2.6B | 700M rostered; others superseded by 2.5 — rows |
 | LFM | 2.5 | 230M, 350M, 1.2B, 2.6B (+JP/audio/VL) | 230M/350M/1.2B/2.6B rostered; specialised NO rows |
@@ -288,7 +288,7 @@ main table above with reasons).
 | Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
 | Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B | 1.8B-Chat rostered; rest base/ceiling — NO rows |
 | Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B | 0.5/1.5/3B rostered; 7B+ ceiling — NO rows |
-| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2B rostered; 4B/8B+ ceiling — NO rows |
+| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered (4B measured -1); 8B+ ceiling — NO rows |
 | Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2B rostered; 4B/9B+ ceiling — NO rows |
 | RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
 | SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | all three rostered (2k window) |

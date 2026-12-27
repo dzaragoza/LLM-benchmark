@@ -41,7 +41,7 @@ Insights:
   Several capable models lose levels purely by rambling past the flat 128 s
   budget (see granite-4.2-3b: 695/768 level-0 cells time_limit).
 
-## 2. Models with max score = -1 — why they could not score at all
+## 2. Roster models with max score = -1 — why they could not score at all
 
 | model | params | reason (evidence in `results/exhaustive/<model>/`) |
 |---|---|---|
@@ -49,7 +49,7 @@ Insights:
 | Hunyuan-0.5B-Instruct | 0.539B | `time_limit` on **all 735 cells** — verbose self-correction (`</answer></answer>```` loops) never finishes within 128 s at level 0. |
 | Hunyuan-1.8B-Instruct | 1.791B | `time_limit` on 595/595 level-0 cells — answers correctly inside `<answer>` tags but keeps generating duplicates past the budget. |
 | granite-4.0-1b | 1.632B | Degenerate output from token 1 on every rung incl. F16 (backslash/word-salad, 319 time_limit + 35 garbage stops, 0 passes). Same arch/template/launch as working 4.x siblings; conversion carries all scaling kvs — checkpoint-specific failure. |
-| AI21-Jamba-Reasoning-3B | 3.197B | Pure reasoning model with no off switch: thinking ramble exhausts the 128 s at level 0 on all quants (rule 1 allows only toggleable hybrids; measured fail confirms). |
+| Qwen3-4B-Instruct-2507 | 4.022B | `time_limit` at level 0 on all quants (verbose rambling past the 128 s budget). |
 | Phi-3-mini-4k-instruct | 3.821B | `time_limit` at level 0 on all quants (4k window also truncates at the frontier). |
 | Phi-3.5-mini-instruct | 3.821B | `time_limit` at level 0 on all quants. |
 | phi-4-mini-instruct | 3.836B | `time_limit` at level 0 on all quants. |
@@ -58,6 +58,6 @@ Common threads for the -1 group: (a) **verbosity under a flat per-level
 timer** (Hunyuan ×2, Phi ×3, Jamba-Reasoning) — the model can often produce
 the right answer but not inside 128 s; (b) **capability floor** at ≤0.5B
 (SmolLM-135M); (c) **broken generation from a specific checkpoint**
-(granite-4.0-1b). LFM3-1.7B is not in this table: it is a rule-4 launch
+(granite-4.0-1b). AI21-Jamba-Reasoning-3B is no longer rostered: rule 1 now requires a reasoning off switch, which it lacks (measured -1 confirmed this). LFM3-1.7B is not in this table: it is a rule-4 launch
 failure (Lfm3ForCausalLM unsupported by pinned llama.cpp), not a measured
 -1.

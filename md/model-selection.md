@@ -10,6 +10,10 @@ is checked. Corrections welcome — this file is the single source of truth.
    `-Instruct`/`-Chat` name — *not* a base/pretraining-only checkpoint.
    Pure-reasoning models with no off switch are excluded; hybrid
    (toggleable) reasoning models are allowed and run with thinking off.
+   **A thinking model must have a reasoning off switch**, detectable from the
+   repo: the chat template accepts an `enable_thinking`-style kwarg (or an
+   equivalent documented toggle). A `Reasoning`/`R1` name or a template that
+   unconditionally emits think markup = no off switch = excluded.
 2. **First-party weights.** The repo must belong to the model's owner org
    (e.g. `Qwen/`, `google/`, `ibm-granite/`, `LiquidAI/`, `HuggingFaceTB/`,
    `tiiuae/`, `tencent/`, `microsoft/`, `openbmb/`, `meta-llama/`,

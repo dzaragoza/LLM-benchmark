@@ -63,7 +63,6 @@ Parameter ceiling: **4.074B** (the 64th smallest passing model, MiniCPM3-4B).
 | granite-3b-code-instruct-2k | 3.1 | 5.8 | 2,048 | ibm-granite/granite-3b-code-instruct-2k | no | https://arxiv.org/abs/2405.04324 | conversational |
 | granite-3b-code-instruct-128k | 3.1 | 5.8 | 128,000 | ibm-granite/granite-3b-code-instruct-128k | no | https://arxiv.org/abs/2405.04324 | conversational |
 | Falcon-H1-3B-Instruct | 3.149 | 5.9 | 131,072 | tiiuae/Falcon-H1-3B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
-| AI21-Jamba-Reasoning-3B | 3.197 | 6 | 262,144 | ai21labs/AI21-Jamba-Reasoning-3B | no | https://arxiv.org/abs/2507.02782 | conversational |
 | Llama-3.2-3B-Instruct | 3.213 | 6 | 131,072 | meta-llama/Llama-3.2-3B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | Falcon3-3B-Instruct | 3.228 | 6.0 | 32,768 | tiiuae/Falcon3-3B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | granite-4.0-micro | 3.403 | 6.3 | 131,072 | ibm-granite/granite-4.0-micro | no | https://arxiv.org/abs/2510.17848 | conversational |
@@ -73,4 +72,5 @@ Parameter ceiling: **4.074B** (the 64th smallest passing model, MiniCPM3-4B).
 | Phi-3.5-mini-instruct | 3.821 | 7.1 | 131,072 | microsoft/Phi-3.5-mini-instruct | no | https://arxiv.org/abs/2404.14219 | conversational |
 | phi-4-mini-instruct | 3.836 | 7.1 | 131,072 | microsoft/phi-4-mini-instruct | no | https://huggingface.co/papers/2503.01743 | conversational |
 | Ministral-3-3B-Instruct-2512 | 3.849 | 7.2 | 262,144 | mistralai/Ministral-3-3B-Instruct-2512 | no | https://arxiv.org/abs/2601.08584 | conversational |
+| Qwen3-4B-Instruct-2507 | 4.022 | 7.5 | 262,144 | Qwen/Qwen3-4B-Instruct-2507 | no | https://arxiv.org/abs/2505.09388 | conversational |
 | MiniCPM3-4B | 4.074 | 7.6 | 32,768 | openbmb/MiniCPM3-4B | no | https://arxiv.org/abs/2404.06395 | conversational |
