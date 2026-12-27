@@ -58,6 +58,6 @@ Common threads for the -1 group: (a) **verbosity under a flat per-level
 timer** (Hunyuan ×2, Phi ×3, Jamba-Reasoning) — the model can often produce
 the right answer but not inside 128 s; (b) **capability floor** at ≤0.5B
 (SmolLM-135M); (c) **broken generation from a specific checkpoint**
-(granite-4.0-1b). AI21-Jamba-Reasoning-3B is no longer rostered: rule 1 now requires a reasoning off switch, which it lacks (measured -1 confirmed this). LFM3-1.7B is not in this table: it is a rule-4 launch
+(granite-4.0-1b). AI21-Jamba-Reasoning-3B is no longer rostered: rule 2 now requires a reasoning off switch, which it lacks (measured -1 confirmed this). LFM3-1.7B is not in this table: it is a rule-5 launch
 failure (Lfm3ForCausalLM unsupported by pinned llama.cpp), not a measured
 -1.

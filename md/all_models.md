@@ -29,7 +29,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 1.081 | MiniCPM5-1B | openbmb/MiniCPM5-1B | 131,072 | YES | rostered (md/models.md) |
 | 1.17 | LFM2.5-1.2B-Instruct | LiquidAI/LFM2.5-1.2B-Instruct | 128,000 | YES | rostered (md/models.md) |
 | 1.236 | Llama-3.2-1B-Instruct | meta-llama/Llama-3.2-1B-Instruct | 131,072 | YES | rostered (md/models.md) |
-| 1.3 | phi-1 | microsoft/phi-1 | 2048 | NO - rule 1/2 spirit | base model, no chat template |
+| 1.3 | phi-1 | microsoft/phi-1 | 2048 | NO - rule 1 | base model, no chat template |
 | 1.36 | MiniCPM-1B-sft | openbmb/MiniCPM-1B-sft-bf16 | 4,096 | YES | rostered (md/models.md) |
 | 1.36 | MiniCPM-S-1B-sft | openbmb/MiniCPM-S-1B-sft | 4k | NO - measured fail | measured fail level 0; replaced by Apriel-5B |
 | 1.485 | OLMo-2-0425-1B-Instruct | allenai/OLMo-2-0425-1B-Instruct | 4,096 | YES | rostered (md/models.md) |
@@ -41,7 +41,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 1.669 | Falcon3-1B-Instruct | tiiuae/Falcon3-1B-Instruct | 8,192 | YES | rostered (md/models.md) |
 | 1.7 | SmolLM-1.7B-Instruct | HuggingFaceTB/SmolLM-1.7B-Instruct | 2,048 | YES | rostered (md/models.md) |
 | 1.711 | SmolLM2-1.7B-Instruct | HuggingFaceTB/SmolLM2-1.7B-Instruct | 8,192 | YES | rostered (md/models.md) |
-| 1.729 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 262,144 | NO - rule 4 | Lfm3ForCausalLM not supported by pinned llama.cpp b11669 (hf-to-gguf: "Model Lfm3ForCausalLM is not supported"); all 735 candidates failed at launch, measured -1 |
+| 1.729 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 262,144 | NO - rule 5 | Lfm3ForCausalLM not supported by pinned llama.cpp b11669 (hf-to-gguf: "Model Lfm3ForCausalLM is not supported"); all 735 candidates failed at launch, measured -1 |
 | 1.791 | Hunyuan-1.8B-Instruct | tencent/Hunyuan-1.8B-Instruct | 262,144 | YES | rostered (md/models.md) |
 | 1.8 | internlm2-chat-1_8b (-sft) | internlm/internlm2-chat-1_8b | 32,768 | YES | rostered (md/models.md) |
 | 1.837 | Qwen1.5-1.8B-Chat | Qwen/Qwen1.5-1.8B-Chat | 32,768 | YES | rostered (md/models.md) |
@@ -58,9 +58,9 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 2.614 | gemma-2-2b-it | google/gemma-2-2b-it | 8,192 | YES | rostered (md/models.md) |
 | 2.634 | granite-3.0-2b-instruct | ibm-granite/granite-3.0-2b-instruct | 4,096 | YES | rostered (md/models.md) |
 | 2.697 | LFM2.5-2.6B | LiquidAI/LFM2.5-2.6B | 131,072 | YES | rostered (md/models.md) |
-| 2.7 | phi-2 | microsoft/phi-2 | 2048 | NO - rule 1/2 spirit | base model, no chat template |
+| 2.7 | phi-2 | microsoft/phi-2 | 2048 | NO - rule 1 | base model, no chat template |
 | 2.725 | MiniCPM-2B-sft | openbmb/MiniCPM-2B-sft-bf16 | 4,096 | YES | rostered (md/models.md) |
-| 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2,048 | NO - rule 4 | not convertible by pinned llama.cpp b11669 |
+| 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2,048 | NO - rule 5 | not convertible by pinned llama.cpp b11669 |
 | 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2048 | NO - not supported by pinned llama.cpp | same |
 | 3.029 | AI21-Jamba2-3B | ai21labs/AI21-Jamba2-3B | 262,144 | YES | rostered (md/models.md) |
 | 3.075 | SmolLM3-3B | HuggingFaceTB/SmolLM3-3B | 65,536 | YES | rostered (md/models.md) |
@@ -69,7 +69,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | 3.1 | granite-3b-code-instruct-2k | ibm-granite/granite-3b-code-instruct-2k | 2,048 | YES | rostered (md/models.md) |
 | 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 128,000 | YES | rostered (md/models.md) |
 | 3.149 | Falcon-H1-3B-Instruct | tiiuae/Falcon-H1-3B-Instruct | 131,072 | YES | rostered (md/models.md) |
-| 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 262,144 | NO - rule 1 | no reasoning off switch (no enable_thinking in chat template; Reasoning name) — measured -1 confirms |
+| 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 262,144 | NO - rule 2 | no reasoning off switch (no enable_thinking in chat template; Reasoning name) — measured -1 confirms |
 | 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 256k | NO - measured fail | time_limit at level 0, all quants |
 | 3.213 | Llama-3.2-3B-Instruct | meta-llama/Llama-3.2-3B-Instruct | 131,072 | YES | rostered (md/models.md) |
 | 3.228 | Falcon3-3B-Instruct | tiiuae/Falcon3-3B-Instruct | 32,768 | YES | rostered (md/models.md) |
@@ -147,7 +147,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | — | Apriel-Nemotron-15b-Thinker | ServiceNow-AI/Apriel-Nemotron-15b-Thinker | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling |
 | — | Apriel-Voice-27B-preview | ServiceNow-AI/Apriel-Voice-27B-preview | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling |
 | — | AprielGuard | ServiceNow-AI/AprielGuard | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling |
-| — | DeepSeek-R1-Distill-* | deepseek-ai | — | NO - rule 1 | pure reasoning, no off switch (rule 1) |
+| — | DeepSeek-R1-Distill-* | deepseek-ai | — | NO - rule 2 | pure reasoning, no off switch |
 | — | Jamba-v0.1 | ai21labs/Jamba-v0.1 | — | NO - ceiling/variant | Jamba gen-1 (52B-A12B MoE): >ceiling |
 | 7.0 | Qwen-7B-Chat | Qwen/Qwen-7B-Chat | 8k | NO - ceiling | Qwen gen-1: smallest chat above 1.8B is 7B > 5.439B |
 | 14.0 | Qwen-14B-Chat | Qwen/Qwen-14B-Chat | 8k | NO - ceiling | Qwen gen-1 |
@@ -206,7 +206,7 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 | — | SuperApriel-15B-Instruct | ServiceNow-AI/SuperApriel-15B-Instruct | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling |
 | — | SuperApriel-15b-Base | ServiceNow-AI/SuperApriel-15b-Base | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling |
 | — | granite-3.1-2b-instruct (dup of roster) | ibm-granite/granite-3.1-2b-instruct | — | YES (rostered) | already rostered |
-| — | phi-1_5 | microsoft/phi-1_5 | — | NO - rule 1/2 spirit | base, 2048 window |
+| — | phi-1_5 | microsoft/phi-1_5 | — | NO - rule 1 | base, 2048 window |
 | — | phi-3-mini-128k-instruct | microsoft/Phi-3-mini-128k-instruct | — | NO - ceiling (slot) | 3.8B > slots; window variant noted |
 | — | rwkv-4-169m-pile | RWKV/rwkv-4-169m-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) |
 | — | rwkv-4-1b5-pile | RWKV/rwkv-4-1b5-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) |
@@ -262,11 +262,11 @@ main table above with reasons).
 | internlm | 2.5 | 1.8B, 7B, 20B (+1m context) | 1.8B-Chat rostered; 7B+ ceiling — NO rows |
 | internlm | 3 | 8B | ceiling — NO row |
 | Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
-| Jamba | 2 | 3B (fc), 3B (reasoning) | 3B-fc rostered (unmeasured); 3B-Reasoning NO - rule 1 (no off switch) + measured -1 |
+| Jamba | 2 | 3B (fc), 3B (reasoning) | 3B-fc rostered (unmeasured); 3B-Reasoning NO - rule 2 (no off switch) + measured -1 |
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
 | LFM | 2 | 350M, 700M, 1.2B, 2.6B | 700M rostered; others superseded by 2.5 — rows |
 | LFM | 2.5 | 230M, 350M, 1.2B, 2.6B (+JP/audio/VL) | 230M/350M/1.2B/2.6B rostered; specialised NO rows |
-| LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B NO - rule 4 (Lfm3ForCausalLM unsupported by pinned llama.cpp); specialised NO rows |
+| LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B NO - rule 5 (Lfm3ForCausalLM unsupported by pinned llama.cpp); specialised NO rows |
 | Llama | 1 | 7B, 13B | base-only — NO rows |
 | Llama | 2 | 7B, 13B, 70B (Chat) | ceiling — NO rows |
 | Llama | 3.1 | 8B, 70B | ceiling — NO row (8B) |
