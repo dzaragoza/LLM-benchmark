@@ -60,8 +60,8 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Falcon3-1B-Instruct | 1 | Q4_1 | k=q5_0 v=q5_1 | 19.4 |
 | SmolLM-1.7B-Instruct | 0 | Q5_K_M | k=q4_1 v=q5_1 | 7.2 |
 | SmolLM2-1.7B-Instruct | 2 | Q4_K_S | k=q5_1 v=q4_0 | 29.0 |
-| LFM3-1.7B | - | (not measured) | - | - |
-| Hunyuan-1.8B-Instruct | - | (not measured) | - | - |
+| LFM3-1.7B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| Hunyuan-1.8B-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | internlm2-chat-1_8b | - | (not measured) | - | - |
 | Qwen1.5-1.8B-Chat | - | (not measured) | - | - |
 | Qwen-1_8B-Chat | - | (not measured) | - | - |
