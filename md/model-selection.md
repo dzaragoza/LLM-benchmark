@@ -21,8 +21,8 @@ is checked. Corrections welcome — this file is the single source of truth.
    able to convert and serve the checkpoint (this is what excludes e.g. the
    RWKV G1 series). The runtime version is fixed for cross-model
    comparability and is not changed to admit a model.
-5. **Within the parameter ceiling.** Currently ≤ 3.849B params (the ceiling
-   is the 64th smallest passing model, Ministral-3-3B-Instruct-2512; it moves only when the
+5. **Within the parameter ceiling.** Currently ≤ 4.074B params (the ceiling
+   is the 64th smallest passing model, MiniCPM3-4B; it moves only when the
    qualifying pool changes; every move is recorded).
 6. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are
@@ -41,4 +41,4 @@ is checked. Corrections welcome — this file is the single source of truth.
    run old specs — this is how a run once skipped a freshly added model).
 9. **Commands verbatim** — full arguments, copy-paste runnable.
 10. **Rejections are recorded, not deleted** — with the reason, in
-    `md/all_models.md` (merged from rejected-models.md).
+    `md/all_models.md`.

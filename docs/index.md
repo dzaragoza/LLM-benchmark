@@ -1,6 +1,6 @@
 # Pick your model
 
-*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 3.85B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
+*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 4.07B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 
@@ -59,4 +59,4 @@ llama-server -m <model>-<rung>.gguf --port 8210 -lv 5 -c <context> --parallel 1 
 - `-m <model>-<rung>.gguf` — the weights rung (F16 last). Weights are the value axis: highest weights quant that fits, then KV.
 - `--parallel 1` — one conversation; the benchmark measures what a single reader gets.
 
-**Score semantics:** the best level passed under the flat timer on the same fixed chain corpus for every candidate — levels compare directly across models and quants. −1 means level 0 failed (time_limit) on every quant; "—" means the sweep has not reached the model yet. Evidence per candidate (answers, finish reason, timing) is in `results/exhaustive/<model>/`; removed/rejected models are tracked in `md/rejected-models.md`.
+**Score semantics:** the best level passed under the flat timer on the same fixed chain corpus for every candidate — levels compare directly across models and quants. −1 means level 0 failed (time_limit) on every quant; "—" means the sweep has not reached the model yet. Evidence per candidate (answers, finish reason, timing) is in `results/exhaustive/<model>/`; removed/rejected models are tracked in `md/all_models.md`.

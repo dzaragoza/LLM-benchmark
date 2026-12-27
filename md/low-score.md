@@ -53,7 +53,7 @@ in `md/exhaustive.md`). The ones at max 0:
 | LFM2-700M | 764 | 46 | 6 | 4 wrong, 2 `time_limit` |
 | LFM2.5-1.2B-Instruct | 939 | 208 | 15 | 14 wrong, 1 pass |
 
-(LFM3-1.7B and LFM2.5-2.6B are not measured yet.)
+(LFM3-1.7B is a launch failure, not a measured fail: Lfm3ForCausalLM is not supported by pinned llama.cpp b11669, so no GGUF was ever produced. LFM2.5-2.6B is not measured yet.)
 
 **Why:** not loops, not hardware — the level-1 failures are clean `stop`s
 with *wrong* chains: the models reason about the task ("the unique path is
