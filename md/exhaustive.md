@@ -84,7 +84,6 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3b-code-instruct-2k | - | (not measured) | - | - |
 | granite-3b-code-instruct-128k | - | (not measured) | - | - |
 | Falcon-H1-3B-Instruct | - | (not measured) | - | - |
-| AI21-Jamba-Reasoning-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Llama-3.2-3B-Instruct | 2 | Q4_1 | k=q4_0 v=q4_0 | 72.6 |
 | Falcon3-3B-Instruct | - | (not measured) | - | - |
 | granite-4.0-micro | 9 | Q4_1 | k=f16 v=q8_0 | 470.1 |
@@ -94,4 +93,5 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-3.5-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | phi-4-mini-instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Ministral-3-3B-Instruct-2512 | 12 | Q4_K_S | k=q5_0 v=q4_1 | 879.9 |
+| Qwen3-4B-Instruct-2507 | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | MiniCPM3-4B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
