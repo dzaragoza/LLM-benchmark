@@ -41,6 +41,34 @@ Insights:
   Several capable models lose levels purely by rambling past the flat 128 s
   budget (see granite-4.2-3b: 695/768 level-0 cells time_limit).
 
+### Extended factor scan (no memory; arch data from `etc/registry_data.json`)
+
+Pearson r / Spearman ρ of best score vs each factor — all 53 scored models,
+and the 44 with score ≥ 0 (arch-detail features only available for 30/24 of
+them, so treat those with care):
+
+| factor | r (all) | ρ (all) | r (≥0) | ρ (≥0) |
+|---|---|---|---|---|
+| **params (B)** | 0.30 | 0.32 | **0.66** | **0.73** |
+| training window | 0.14 | 0.15 | 0.38 | 0.43 |
+| window × params | 0.27 | 0.23 | **0.61** | 0.55 |
+| layers | -0.10 | 0.07 | 0.11 | 0.21 |
+| layers × log10(params) | 0.21 | 0.28 | 0.55 | 0.66 |
+| hidden size | 0.04 | 0.03 | 0.63 | 0.62 |
+| width/depth (hidden/layers) | 0.34 | 0.38 | 0.62 | **0.70** |
+| params per layer | -0.06 | -0.17 | -0.15 | -0.17 |
+| attention heads | 0.16 | 0.10 | 0.44 | 0.46 |
+| GQA ratio (heads/kv-heads) | 0.35 | 0.47 | 0.35 | 0.58 |
+| FFN intermediate size | 0.25 | 0.19 | 0.48 | 0.59 |
+
+Takeaways: params remains the strongest single predictor; **training window
+helps on its own (r≈0.4) and combined with params (r≈0.6)** — expected, since
+a bigger window avoids frontier truncation. Among pure architecture details,
+**width/depth ratio** (wide-and-shallow beats narrow-and-deep at fixed size,
+ρ≈0.7) and **hidden size** (r≈0.6) correlate positively, while raw **layer
+count is flat** and **params-per-layer is slightly negative** — i.e. at a
+fixed parameter budget, fewer wider layers score better on this exam.
+
 ## 2. Roster models with max score = -1 — why they could not score at all
 
 | model | params | reason (evidence in `results/exhaustive/<model>/`) |
