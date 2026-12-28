@@ -25,8 +25,8 @@ is checked. Corrections welcome — this file is the single source of truth.
    able to convert and serve the checkpoint (this is what excludes e.g. the
    RWKV G1 series). The runtime version is fixed for cross-model
    comparability and is not changed to admit a model.
-6. **Within the parameter ceiling.** Currently ≤ 4.074B params (the ceiling
-   is the 64th smallest passing model, MiniCPM3-4B; it moves only when the
+6. **Within the parameter ceiling.** Currently ≤ 4.222B params (the ceiling
+   is the 64th smallest passing model, Hunyuan-4B-Instruct; it moves only when the
    qualifying pool changes; every move is recorded).
 7. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are

@@ -6,7 +6,7 @@ The full registry of every considered model/variant (with rule verdicts) lives i
 
 The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag (instruct) = the Hugging Face tag used to classify the repo as an instruct/chat model (`conversational`; base repos lack it).
 
-Parameter ceiling: **4.074B** (the 64th smallest passing model, MiniCPM3-4B).
+Parameter ceiling: **4.222B** (the 64th smallest passing model, Hunyuan-4B-Instruct).
 
 | model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag (instruct) |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,6 @@ Parameter ceiling: **4.074B** (the 64th smallest passing model, MiniCPM3-4B).
 | SmolLM-1.7B-Instruct | 1.7 | 3.2 | 2,048 | HuggingFaceTB/SmolLM-1.7B-Instruct | no | https://huggingface.co/blog/smollm | conversational |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
 | Hunyuan-1.8B-Instruct | 1.791 | 3.3 | 262,144 | tencent/Hunyuan-1.8B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
-| internlm2-chat-1_8b | 1.8 | 3.4 | 32,768 | internlm/internlm2-chat-1_8b | no | https://arxiv.org/abs/2403.17297 | conversational |
 | Qwen1.5-1.8B-Chat | 1.837 | 3.4 | 32,768 | Qwen/Qwen1.5-1.8B-Chat | no | https://arxiv.org/abs/2309.16609 | conversational |
 | Qwen-1_8B-Chat | 1.84 | 3.4 | 2,048 | Qwen/Qwen-1_8B-Chat | no | https://arxiv.org/abs/2309.16609 | conversational |
 | internlm2.5-1.8B-Chat | 1.889 | 3.5 | 32,768 | internlm/internlm2_5-1_8b-chat | no | https://arxiv.org/abs/2403.17297 | conversational |
@@ -74,3 +73,4 @@ Parameter ceiling: **4.074B** (the 64th smallest passing model, MiniCPM3-4B).
 | Ministral-3-3B-Instruct-2512 | 3.849 | 7.2 | 262,144 | mistralai/Ministral-3-3B-Instruct-2512 | no | https://arxiv.org/abs/2601.08584 | conversational |
 | Qwen3-4B-Instruct-2507 | 4.022 | 7.5 | 262,144 | Qwen/Qwen3-4B-Instruct-2507 | no | https://arxiv.org/abs/2505.09388 | conversational |
 | MiniCPM3-4B | 4.074 | 7.6 | 32,768 | openbmb/MiniCPM3-4B | no | https://arxiv.org/abs/2404.06395 | conversational |
+| Hunyuan-4B-Instruct | 4.222 | 7.9 | 262,144 | tencent/Hunyuan-4B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
