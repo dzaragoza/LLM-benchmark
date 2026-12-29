@@ -74,7 +74,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.0-2b-instruct | 6 | Q3_K_S | k=f16 v=q5_0 | 138.7 |
 | LFM2.5-2.6B | 2 | Q4_K_M | k=f16 v=q8_0 | 41.8 |
 | MiniCPM-2B-sft | 3 | Q4_0 | k=q5_0 v=q4_1 | 29.1 |
-| AI21-Jamba2-3B | - | (not measured) | - | - |
+| AI21-Jamba2-3B | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | SmolLM3-3B | 4 | Q5_1 | k=q8_0 v=q4_0 | 182.1 |
 | Qwen2.5-3B-Instruct | 4 | Q5_K_M | k=q5_0 v=q4_1 | 221.7 |
 | xLAM-2-3b-fc-r | - | (not measured) | - | - |

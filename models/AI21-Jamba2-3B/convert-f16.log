@@ -480,7 +480,74 @@ INFO:gguf.vocab:Setting special token type pad to 0
 INFO:gguf.vocab:Setting add_bos_token to True
 INFO:gguf.vocab:Setting add_sep_token to False
 INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting chat_template to {%- if bos_token is defined and bos_token is not none %}{{- bos_token -}}{%- endif %}
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages|length > 0 and messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages|length > 0 and messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set content = message.content %}
+        {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif -%}
+
 INFO:gguf.gguf_writer:Writing the following files:
 INFO:gguf.gguf_writer:models/AI21-Jamba2-3B/AI21-Jamba2-3B-f16.gguf: n_tensors = 463, total_size = 6.4G
-Writing:   0%|          | 0.00/6.40G [00:00<?, ?byte/s]Writing:   5%|▌         | 336M/6.40G [00:00<00:09, 662Mbyte/s]Writing:  10%|█         | 671M/6.40G [00:01<00:08, 662Mbyte/s]Writing:  12%|█▏        | 755M/6.40G [00:01<00:08, 658Mbyte/s]Writing:  13%|█▎        | 851M/6.40G [00:01<00:08, 646Mbyte/s]Writing:  14%|█▍        | 921M/6.40G [00:01<00:08, 645Mbyte/s]Writing:  16%|█▌        | 1.01G/6.40G [00:01<00:08, 647Mbyte/s]Writing:  17%|█▋        | 1.09G/6.40G [00:01<00:08, 635Mbyte/s]Writing:  18%|█▊        | 1.17G/6.40G [00:01<00:08, 639Mbyte/s]Writing:  20%|█▉        | 1.25G/6.40G [00:01<00:08, 643Mbyte/s]Writing:  21%|██        | 1.34G/6.40G [00:02<00:07, 645Mbyte/s]Writing:  22%|██▏       | 1.44G/6.40G [00:02<00:07, 644Mbyte/s]Writing:  24%|██▍       | 1.53G/6.40G [00:02<00:07, 647Mbyte/s]Writing:  25%|██▌       | 1.60G/6.40G [00:02<00:07, 649Mbyte/s]Writing:  26%|██▋       | 1.68G/6.40G [00:02<00:07, 649Mbyte/s]Writing:  28%|██▊       | 1.76G/6.40G [00:02<00:07, 651Mbyte/s]Writing:  29%|██▉       | 1.85G/6.40G [00:02<00:06, 652Mbyte/s]Writing:  30%|██▉       | 1.92G/6.40G [00:02<00:06, 650Mbyte/s]Writing:  31%|███▏      | 2.00G/6.40G [00:03<00:06, 651Mbyte/s]Writing:  33%|███▎      | 2.08G/6.40G [00:03<00:06, 652Mbyte/s]Writing:  34%|███▍      | 2.17G/6.40G [00:03<00:06, 651Mbyte/s]Writing:  35%|███▌      | 2.26G/6.40G [00:03<00:06, 646Mbyte/s]Writing:  37%|███▋      | 2.35G/6.40G [00:03<00:06, 650Mbyte/s]Writing:  38%|███▊      | 2.42G/6.40G [00:03<00:06, 650Mbyte/s]Writing:  39%|███▉      | 2.51G/6.40G [00:03<00:05, 652Mbyte/s]Writing:  40%|████      | 2.58G/6.40G [00:03<00:05, 641Mbyte/s]Writing:  41%|████▏     | 2.66G/6.40G [00:04<00:05, 638Mbyte/s]Writing:  43%|████▎     | 2.74G/6.40G [00:04<00:05, 645Mbyte/s]Writing:  44%|████▍     | 2.81G/6.40G [00:04<00:05, 645Mbyte/s]Writing:  45%|████▌     | 2.91G/6.40G [00:04<00:05, 646Mbyte/s]Writing:  47%|████▋     | 2.99G/6.40G [00:04<00:05, 646Mbyte/s]Writing:  48%|████▊     | 3.06G/6.40G [00:04<00:05, 650Mbyte/s]Writing:  49%|████▉     | 3.15G/6.40G [00:04<00:05, 651Mbyte/s]Writing:  51%|█████     | 3.24G/6.40G [00:04<00:04, 650Mbyte/s]Writing:  52%|█████▏    | 3.33G/6.40G [00:05<00:04, 650Mbyte/s]Writing:  53%|█████▎    | 3.40G/6.40G [00:05<00:04, 648Mbyte/s]Writing:  55%|█████▍    | 3.50G/6.40G [00:05<00:04, 649Mbyte/s]Writing:  56%|█████▌    | 3.57G/6.40G [00:05<00:04, 650Mbyte/s]Writing:  57%|█████▋    | 3.65G/6.40G [00:05<00:04, 651Mbyte/s]Writing:  58%|█████▊    | 3.73G/6.40G [00:05<00:04, 650Mbyte/s]Writing:  60%|█████▉    | 3.83G/6.40G [00:05<00:03, 643Mbyte/s]Writing:  61%|██████    | 3.90G/6.40G [00:06<00:03, 644Mbyte/s]Writing:  62%|██████▏   | 3.98G/6.40G [00:06<00:03, 606Mbyte/s]Writing:  63%|██████▎   | 4.05G/6.40G [00:06<00:04, 571Mbyte/s]Writing:  65%|██████▍   | 4.14G/6.40G [00:06<00:04, 527Mbyte/s]Writing:  66%|██████▌   | 4.21G/6.40G [00:06<00:04, 513Mbyte/s]Writing:  67%|██████▋   | 4.29G/6.40G [00:06<00:04, 515Mbyte/s]Writing:  68%|██████▊   | 4.36G/6.40G [00:06<00:03, 516Mbyte/s]Writing:  70%|██████▉   | 4.46G/6.40G [00:07<00:03, 506Mbyte/s]Writing:  71%|███████   | 4.55G/6.40G [00:07<00:03, 519Mbyte/s]Writing:  72%|███████▏  | 4.62G/6.40G [00:07<00:03, 535Mbyte/s]Writing:  73%|███████▎  | 4.67G/6.40G [00:07<00:03, 539Mbyte/s]Writing:  75%|███████▍  | 4.77G/6.40G [00:07<00:03, 517Mbyte/s]Writing:  76%|███████▌  | 4.85G/6.40G [00:07<00:02, 546Mbyte/s]Writing:  77%|███████▋  | 4.95G/6.40G [00:08<00:02, 550Mbyte/s]Writing:  78%|███████▊  | 5.02G/6.40G [00:08<00:02, 559Mbyte/s]Writing:  79%|███████▉  | 5.09G/6.40G [00:08<00:02, 555Mbyte/s]Writing:  81%|████████  | 5.19G/6.40G [00:08<00:02, 569Mbyte/s]Writing:  83%|████████▎ | 5.28G/6.40G [00:08<00:02, 543Mbyte/s]Writing:  84%|████████▎ | 5.35G/6.40G [00:08<00:01, 552Mbyte/s]Writing:  84%|████████▍ | 5.41G/6.40G [00:08<00:01, 536Mbyte/s]Writing:  86%|████████▌ | 5.49G/6.40G [00:09<00:01, 542Mbyte/s]Writing:  87%|████████▋ | 5.59G/6.40G [00:09<00:01, 502Mbyte/s]Writing:  88%|████████▊ | 5.66G/6.40G [00:09<00:01, 517Mbyte/s]Writing:  90%|████████▉ | 5.74G/6.40G [00:09<00:01, 490Mbyte/s]Writing:  91%|█████████ | 5.82G/6.40G [00:09<00:01, 483Mbyte/s]Writing:  92%|█████████▏| 5.91G/6.40G [00:09<00:01, 476Mbyte/s]Writing:  93%|█████████▎| 5.96G/6.40G [00:10<00:00, 467Mbyte/s]Writing:  95%|█████████▍| 6.07G/6.40G [00:10<00:00, 479Mbyte/s]Writing:  96%|█████████▌| 6.14G/6.40G [00:10<00:00, 508Mbyte/s]Writing:  97%|█████████▋| 6.19G/6.40G [00:10<00:00, 501Mbyte/s]Writing:  98%|█████████▊| 6.27G/6.40G [00:10<00:00, 483Mbyte/s]Writing:  99%|█████████▉| 6.33G/6.40G [00:10<00:00, 484Mbyte/s]Writing: 100%|█████████▉| 6.40G/6.40G [00:10<00:00, 490Mbyte/s]Writing: 100%|██████████| 6.40G/6.40G [00:10<00:00, 586Mbyte/s]
+Writing:   0%|          | 0.00/6.40G [00:00<?, ?byte/s]Writing:   5%|▌         | 336M/6.40G [00:00<00:09, 655Mbyte/s]Writing:  10%|█         | 671M/6.40G [00:01<00:08, 660Mbyte/s]Writing:  12%|█▏        | 755M/6.40G [00:01<00:08, 654Mbyte/s]Writing:  13%|█▎        | 851M/6.40G [00:01<00:08, 651Mbyte/s]Writing:  14%|█▍        | 921M/6.40G [00:01<00:08, 648Mbyte/s]Writing:  16%|█▌        | 1.01G/6.40G [00:01<00:08, 651Mbyte/s]Writing:  17%|█▋        | 1.09G/6.40G [00:01<00:08, 637Mbyte/s]Writing:  18%|█▊        | 1.17G/6.40G [00:01<00:08, 642Mbyte/s]Writing:  20%|█▉        | 1.25G/6.40G [00:01<00:07, 645Mbyte/s]Writing:  21%|██        | 1.34G/6.40G [00:02<00:07, 647Mbyte/s]Writing:  22%|██▏       | 1.44G/6.40G [00:02<00:07, 648Mbyte/s]Writing:  24%|██▍       | 1.53G/6.40G [00:02<00:07, 649Mbyte/s]Writing:  25%|██▌       | 1.60G/6.40G [00:02<00:07, 650Mbyte/s]Writing:  26%|██▋       | 1.68G/6.40G [00:02<00:07, 653Mbyte/s]Writing:  28%|██▊       | 1.76G/6.40G [00:02<00:07, 653Mbyte/s]Writing:  29%|██▉       | 1.85G/6.40G [00:02<00:06, 653Mbyte/s]Writing:  30%|██▉       | 1.92G/6.40G [00:02<00:06, 651Mbyte/s]Writing:  31%|███▏      | 2.00G/6.40G [00:03<00:06, 651Mbyte/s]Writing:  33%|███▎      | 2.08G/6.40G [00:03<00:06, 651Mbyte/s]Writing:  34%|███▍      | 2.17G/6.40G [00:03<00:06, 651Mbyte/s]Writing:  35%|███▌      | 2.26G/6.40G [00:03<00:06, 652Mbyte/s]Writing:  37%|███▋      | 2.35G/6.40G [00:03<00:06, 653Mbyte/s]Writing:  38%|███▊      | 2.42G/6.40G [00:03<00:06, 653Mbyte/s]Writing:  39%|███▉      | 2.51G/6.40G [00:03<00:05, 653Mbyte/s]Writing:  40%|████      | 2.58G/6.40G [00:03<00:05, 650Mbyte/s]Writing:  41%|████▏     | 2.66G/6.40G [00:04<00:05, 653Mbyte/s]Writing:  43%|████▎     | 2.74G/6.40G [00:04<00:05, 652Mbyte/s]Writing:  44%|████▍     | 2.81G/6.40G [00:04<00:05, 650Mbyte/s]Writing:  45%|████▌     | 2.91G/6.40G [00:04<00:05, 650Mbyte/s]Writing:  47%|████▋     | 2.99G/6.40G [00:04<00:05, 649Mbyte/s]Writing:  48%|████▊     | 3.06G/6.40G [00:04<00:05, 652Mbyte/s]Writing:  49%|████▉     | 3.15G/6.40G [00:04<00:04, 652Mbyte/s]Writing:  51%|█████     | 3.24G/6.40G [00:04<00:04, 651Mbyte/s]Writing:  52%|█████▏    | 3.33G/6.40G [00:05<00:04, 650Mbyte/s]Writing:  53%|█████▎    | 3.40G/6.40G [00:05<00:04, 649Mbyte/s]Writing:  55%|█████▍    | 3.50G/6.40G [00:05<00:04, 649Mbyte/s]Writing:  56%|█████▌    | 3.57G/6.40G [00:05<00:04, 650Mbyte/s]Writing:  57%|█████▋    | 3.65G/6.40G [00:05<00:04, 647Mbyte/s]Writing:  58%|█████▊    | 3.73G/6.40G [00:05<00:04, 638Mbyte/s]Writing:  60%|█████▉    | 3.83G/6.40G [00:05<00:04, 609Mbyte/s]Writing:  61%|██████    | 3.90G/6.40G [00:06<00:04, 617Mbyte/s]Writing:  62%|██████▏   | 3.98G/6.40G [00:06<00:03, 623Mbyte/s]Writing:  63%|██████▎   | 4.05G/6.40G [00:06<00:03, 613Mbyte/s]Writing:  65%|██████▍   | 4.14G/6.40G [00:06<00:03, 616Mbyte/s]Writing:  66%|██████▌   | 4.21G/6.40G [00:06<00:03, 600Mbyte/s]Writing:  67%|██████▋   | 4.29G/6.40G [00:06<00:03, 609Mbyte/s]Writing:  68%|██████▊   | 4.36G/6.40G [00:06<00:03, 603Mbyte/s]Writing:  70%|██████▉   | 4.46G/6.40G [00:06<00:03, 594Mbyte/s]Writing:  71%|███████   | 4.55G/6.40G [00:07<00:03, 600Mbyte/s]Writing:  72%|███████▏  | 4.62G/6.40G [00:07<00:02, 595Mbyte/s]Writing:  74%|███████▎  | 4.72G/6.40G [00:07<00:02, 568Mbyte/s]Writing:  75%|███████▌  | 4.81G/6.40G [00:07<00:02, 568Mbyte/s]Writing:  76%|███████▋  | 4.89G/6.40G [00:07<00:02, 583Mbyte/s]Writing:  78%|███████▊  | 4.98G/6.40G [00:07<00:02, 582Mbyte/s]Writing:  79%|███████▉  | 5.06G/6.40G [00:07<00:02, 591Mbyte/s]Writing:  80%|████████  | 5.13G/6.40G [00:08<00:02, 590Mbyte/s]Writing:  82%|████████▏ | 5.23G/6.40G [00:08<00:01, 587Mbyte/s]Writing:  83%|████████▎ | 5.31G/6.40G [00:08<00:01, 586Mbyte/s]Writing:  84%|████████▍ | 5.41G/6.40G [00:08<00:01, 588Mbyte/s]Writing:  86%|████████▌ | 5.49G/6.40G [00:08<00:01, 600Mbyte/s]Writing:  87%|████████▋ | 5.59G/6.40G [00:08<00:01, 595Mbyte/s]Writing:  88%|████████▊ | 5.66G/6.40G [00:08<00:01, 607Mbyte/s]Writing:  90%|████████▉ | 5.74G/6.40G [00:09<00:01, 566Mbyte/s]Writing:  91%|█████████ | 5.82G/6.40G [00:09<00:00, 583Mbyte/s]Writing:  92%|█████████▏| 5.91G/6.40G [00:09<00:00, 600Mbyte/s]Writing:  94%|█████████▍| 6.02G/6.40G [00:09<00:00, 605Mbyte/s]Writing:  95%|█████████▌| 6.11G/6.40G [00:09<00:00, 619Mbyte/s]Writing:  97%|█████████▋| 6.19G/6.40G [00:09<00:00, 612Mbyte/s]Writing:  98%|█████████▊| 6.27G/6.40G [00:10<00:00, 623Mbyte/s]Writing: 100%|█████████▉| 6.37G/6.40G [00:10<00:00, 630Mbyte/s]Writing: 100%|██████████| 6.40G/6.40G [00:10<00:00, 627Mbyte/s]
 INFO:hf-to-gguf:Model successfully exported to models/AI21-Jamba2-3B/AI21-Jamba2-3B-f16.gguf
