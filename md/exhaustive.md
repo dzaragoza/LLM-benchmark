@@ -19,7 +19,6 @@ the sum of its pass times, 128s PER LEVEL)
 | 2 | LFM2.5-230M Q5_0 k=q5_0 v=q8_0 | 2.2 |
 | 1 | SmolLM2-360M-Instruct Q4_1 k=q5_0 v=f16 | 1.1 |
 | 0 | SmolLM2-135M-Instruct Q3_K_S k=q4_1 v=q8_0 | 0.3 |
-| -1 | SmolLM-135M-Instruct Q2_K k=f16 v=f16 | 0.0 |
 
 ## the per-model best (t=128s)
 
