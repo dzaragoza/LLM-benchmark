@@ -78,7 +78,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM3-3B | 4 | Q5_1 | k=q8_0 v=q4_0 | 182.1 |
 | Qwen2.5-3B-Instruct | 4 | Q5_K_M | k=q5_0 v=q4_1 | 221.7 |
 | xLAM-2-3b-fc-r | 3 | Q5_K_S | k=q5_0 v=q4_1 | 33.9 |
-| granite-3b-code-instruct-2k | - | (not measured) | - | - |
+| granite-3b-code-instruct-2k | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | granite-3b-code-instruct-128k | - | (not measured) | - | - |
 | Falcon-H1-3B-Instruct | - | (not measured) | - | - |
 | Llama-3.2-3B-Instruct | 2 | Q4_1 | k=q4_0 v=q4_0 | 72.6 |
