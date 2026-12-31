@@ -21,12 +21,13 @@ import subprocess
 import sys
 from typing import NoReturn
 
+import infra.gguf_contract as gguf_contract
 import infra.hf_download as hf_download
 
 QUANTIZE_BIN = os.path.join(
     ".", "llama-b11669", "llama-quantize.exe" if os.name == "nt" else "llama-quantize"
 )
-CONVERTER = "./llama.cpp/convert_hf_to_gguf.py"
+CONVERTER = "./infra/run_converter.py"
 
 IMATRIX_BIN = os.path.join(
     ".", "llama-b11669", "llama-imatrix.exe" if os.name == "nt" else "llama-imatrix"
@@ -149,6 +150,8 @@ GUIDE = {
         "RAM/disk: f16 conversion needs several GB of each",
         "disk space: free some (the f16 gguf is written next to its "
         "source; both live together until the verified delete)",
+        "GGUF contract: fix the converter special-token metadata, then delete the "
+        "invalid GGUF and its .contract-v*.json sidecar before rerunning",
     ],
 }
 
@@ -230,13 +233,36 @@ def _add_overrides(famdir: str, overrides: str, names: list[str]) -> list[str]:
 def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = False) -> str | None:
     """Phase 2: ensure the rung file exists locally. Returns its path
     (None on dry run with nothing to do)."""
+    st_dir = os.path.join(famdir, "safetensors-source")
+    convert_log = os.path.join(famdir, "convert-f16.log")
+
+    def validate(
+        path: str, name: str, require_smoke: bool, reference: str | None = None
+    ) -> None:
+        gguf_contract.validate_gguf(
+            path,
+            source_dir=st_dir if os.path.isdir(st_dir) else None,
+            log_path=convert_log if os.path.isfile(convert_log) else None,
+            smoke_log_path=os.path.join(famdir, f"contract-{name}.log"),
+            require_smoke=require_smoke,
+            reference_path=reference,
+        )
+
     p = hf_download.local_rung(famdir, rung)
     if p:
+        if not dry_run:
+            f16 = hf_download.resolve_f16_local(famdir)
+            f16_ready = bool(
+                f16 and gguf_contract.marker_valid(f16, require_smoke=True)
+            )
+            require_smoke = rung.lower() == "f16" or not f16_ready
+            validate(p, rung, require_smoke)
         return p
     if dry_run:
         return None
     f16 = hf_download.resolve_f16_local(famdir)
-    st_dir = os.path.join(famdir, "safetensors-source")
+    if f16:
+        validate(f16, "F16", True)
     has_st = os.path.isdir(st_dir) and (
         hf_download.st_source_complete(st_dir)
         or glob.glob(os.path.join(st_dir, "pytorch_model*.bin"))
@@ -276,19 +302,37 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
         print(
             "  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)"
         )
-        log = os.path.join(famdir, "convert-f16.log")
+        log = convert_log
         # the pinned converter (b29c606e2) has NO --chat-template flag -
         # it reads the template itself from the model dir (tokenizer_config.json's
         # chat_template, else chat_template.jinja) and embeds it in the gguf
         rc = run_quiet(
-            [sys.executable, CONVERTER, st_dir, "--outfile", out_f16, "--outtype", "f16"],
+            [
+                sys.executable,
+                CONVERTER,
+                "--contract-source",
+                st_dir,
+                st_dir,
+                "--outfile",
+                out_f16,
+                "--outtype",
+                "f16",
+            ],
             log,
             2,
             rung,
             "safetensors -> f16 conversion",
         )
         if rc != 0 or not os.path.isfile(out_f16):
+            if os.path.isfile(out_f16):
+                os.remove(out_f16)
             fail(2, rung, f"f16 conversion failed (full log: {log})", GUIDE[2])
+        try:
+            validate(out_f16, "F16", True)
+        except gguf_contract.ContractViolationError:
+            if os.path.isfile(out_f16):
+                os.remove(out_f16)
+            raise
         f16 = out_f16
         # the tensors are dead weight once the f16 exists (addendum 42):
         # every further quant comes from the f16, never the safetensors.
@@ -352,4 +396,10 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
             os.remove(out)
             print("  [2] removed the partial output of the failed run")
         fail(2, rung, f"llama-quantize failed (full log: {log})", GUIDE[2])
+    try:
+        validate(out, rung, False, f16)
+    except gguf_contract.ContractViolationError:
+        if os.path.isfile(out):
+            os.remove(out)
+        raise
     return out

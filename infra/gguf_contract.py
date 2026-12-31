@@ -1,0 +1,689 @@
+"""Generic GGUF conversion metadata and stopping contracts."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import socket
+import tempfile
+from dataclasses import dataclass
+from numbers import Integral
+from pathlib import Path
+from typing import Any
+
+import infra.llama_server as llama_server
+
+CONTRACT_VERSION = 1
+SMOKE_MAX_TOKENS = 64
+SMOKE_TIMEOUT_S = 180.0
+SPECIAL_KEYS = {
+    "bos": "tokenizer.ggml.bos_token_id",
+    "eos": "tokenizer.ggml.eos_token_id",
+    "eot": "tokenizer.ggml.eot_token_id",
+    "eom": "tokenizer.ggml.eom_token_id",
+    "unk": "tokenizer.ggml.unknown_token_id",
+    "pad": "tokenizer.ggml.padding_token_id",
+    "sep": "tokenizer.ggml.seperator_token_id",
+    "cls": "tokenizer.ggml.cls_token_id",
+    "mask": "tokenizer.ggml.mask_token_id",
+}
+ADD_KEYS = {typ: f"tokenizer.ggml.add_{typ}_token" for typ in SPECIAL_KEYS}
+DUPLICATE_RE = re.compile(r"Duplicated key name '([^']+)', overwriting it with new value")
+TEMPLATE_TOKEN_RE = re.compile(r"\b([a-z]+)_token\b")
+
+
+class ContractViolationError(AssertionError):
+    """A violated conversion contract."""
+
+
+def _contract(kind: str, name: str, ok: bool, detail: str) -> None:
+    if not ok:
+        raise ContractViolationError(f"[contract:{kind}:{name}] VIOLATED: {detail}")
+
+
+@dataclass(frozen=True)
+class _Special:
+    ids: tuple[int, ...]
+    content: str | None
+    origin: str
+
+
+@dataclass(frozen=True)
+class _Source:
+    specials: dict[str, _Special]
+    add_flags: dict[str, bool]
+    template: Any
+    literals: dict[str, int]
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {}
+    try:
+        with path.open(encoding="utf-8") as fh:
+            value = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise ContractViolationError(
+            f"[contract:pre:convert.json_readable] VIOLATED: {path}: {exc}"
+        ) from exc
+    _contract("pre", "convert.json_object", isinstance(value, dict), f"{path} is not an object")
+    return value
+
+
+def _literal_tokens(tokenizer_config: dict[str, Any], tokenizer: dict[str, Any]) -> dict[str, int]:
+    result: dict[str, int] = {}
+    reverse: dict[int, str] = {}
+
+    def add(content: Any, raw_id: Any, origin: str) -> None:
+        if not isinstance(content, str) or isinstance(raw_id, bool):
+            return
+        if not isinstance(raw_id, Integral):
+            try:
+                raw_id = int(raw_id)
+            except (TypeError, ValueError):
+                return
+        token_id = int(raw_id)
+        if content in result and result[content] != token_id:
+            _contract(
+                "pre",
+                "convert.literal_token_conflict",
+                False,
+                f"{content!r} has IDs {result[content]} and {token_id} at {origin}",
+            )
+        if token_id in reverse and reverse[token_id] != content:
+            _contract(
+                "pre",
+                "convert.literal_token_conflict",
+                False,
+                f"ID {token_id} has contents {reverse[token_id]!r} and {content!r} at {origin}",
+            )
+        result[content] = token_id
+        reverse[token_id] = content
+
+    decoder = tokenizer_config.get("added_tokens_decoder") or {}
+    if isinstance(decoder, dict):
+        for raw_id, entry in decoder.items():
+            if isinstance(entry, dict):
+                add(entry.get("content"), raw_id, "tokenizer_config.json:added_tokens_decoder")
+    for config, origin in (
+        (tokenizer_config, "tokenizer_config.json:added_tokens"),
+        (tokenizer, "tokenizer.json:added_tokens"),
+    ):
+        entries = config.get("added_tokens") or []
+        if isinstance(entries, list):
+            for entry in entries:
+                if isinstance(entry, dict):
+                    add(entry.get("content"), entry.get("id"), origin)
+    return result
+
+
+def _content(value: Any) -> str | None:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        content = value.get("content")
+        return content if isinstance(content, str) else None
+    if isinstance(value, list) and value:
+        return _content(value[0])
+    return None
+
+
+def _as_ids(value: Any, literals: dict[str, int]) -> tuple[int, ...] | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, Integral):
+        return (int(value),)
+    if isinstance(value, str):
+        token_id = literals.get(value)
+        return (token_id,) if token_id is not None else None
+    if isinstance(value, dict):
+        if "id" in value:
+            return _as_ids(value["id"], literals)
+        if "content" in value:
+            return _as_ids(value["content"], literals)
+        return None
+    if isinstance(value, list):
+        ids: list[int] = []
+        for item in value:
+            resolved = _as_ids(item, literals)
+            if resolved is None:
+                return None
+            ids.extend(resolved)
+        return tuple(dict.fromkeys(ids))
+    return None
+
+
+def _content_for_id(token_id: int, literals: dict[str, int]) -> str | None:
+    return next((content for content, candidate in literals.items() if candidate == token_id), None)
+
+
+def _load_source(root: Path) -> _Source:
+    tokenizer_config = _read_json(root / "tokenizer_config.json")
+    generation_config = _read_json(root / "generation_config.json")
+    model_config = _read_json(root / "config.json")
+    tokenizer = _read_json(root / "tokenizer.json")
+    literals = _literal_tokens(tokenizer_config, tokenizer)
+    sources: list[tuple[str, dict[str, Any], bool]] = [
+        ("tokenizer_config.json", tokenizer_config, True),
+        ("generation_config.json", generation_config, False),
+        ("config.json", model_config, False),
+    ]
+    text_config = model_config.get("text_config")
+    if isinstance(text_config, dict):
+        sources.append(("config.json:text_config", text_config, False))
+    specials: dict[str, _Special] = {}
+    add_flags: dict[str, bool] = {}
+    for typ in SPECIAL_KEYS:
+        candidates: list[_Special] = []
+        for origin, config, include_token in sources:
+            fields = [f"{typ}_token_id"]
+            if include_token:
+                fields.append(f"{typ}_token")
+            for field in fields:
+                if field not in config:
+                    continue
+                value = config[field]
+                ids = _as_ids(value, literals)
+                if not ids:
+                    continue
+                content = (
+                    _content(value)
+                    if field == f"{typ}_token"
+                    else _content_for_id(ids[0], literals)
+                )
+                candidates.append(_Special(ids, content, f"{origin}:{field}"))
+        if candidates:
+            primary = candidates[0]
+            for other in candidates[1:]:
+                if other.origin.split(":", 1)[0] != primary.origin.split(":", 1)[0]:
+                    continue
+                left, right = set(primary.ids), set(other.ids)
+                compatible = left == right or left < right or right < left
+                _contract(
+                    "post",
+                    "convert.special_token_precedence",
+                    compatible,
+                    f"{typ} has conflicting source IDs: "
+                    f"{primary.ids} at {primary.origin} versus {other.ids} at {other.origin}",
+                )
+            if primary.content is None:
+                content = next(
+                    (
+                        item.content
+                        for item in candidates[1:]
+                        if item.content and item.ids[0] == primary.ids[0]
+                    ),
+                    None,
+                )
+                primary = _Special(primary.ids, content, primary.origin)
+            specials[typ] = primary
+        for _origin, config, _include_token in sources:
+            flag = config.get(f"add_{typ}_token")
+            if not isinstance(flag, bool):
+                continue
+            add_flags.setdefault(typ, flag)
+            break
+    template = tokenizer_config.get("chat_template")
+    if template is None:
+        jinja = root / "chat_template.jinja"
+        if jinja.is_file():
+            template = jinja.read_text(encoding="utf-8")
+    if template is None:
+        template = _read_json(root / "chat_template.json").get("chat_template")
+    _contract(
+        "pre",
+        "convert.chat_template_type",
+        template is None or isinstance(template, (str, list)),
+        f"unsupported chat template type in {root}",
+    )
+    return _Source(specials, add_flags, template, literals)
+
+
+def _metadata(path: str) -> dict[str, Any]:
+    try:
+        import gguf
+    except ImportError as exc:
+        raise ContractViolationError(
+            "[contract:pre:convert.gguf_dependency] VIOLATED: install the pinned gguf package"
+        ) from exc
+    try:
+        reader = gguf.GGUFReader(path)
+    except Exception as exc:
+        raise ContractViolationError(
+            f"[contract:pre:convert.gguf_readable] VIOLATED: {path}: {exc}"
+        ) from exc
+    wanted = set(SPECIAL_KEYS.values()) | set(ADD_KEYS.values()) | {
+        "tokenizer.ggml.tokens",
+        "tokenizer.ggml.token_type",
+        "tokenizer.chat_template",
+    }
+    for name in reader.fields:
+        if name.startswith("tokenizer.chat_template"):
+            wanted.add(name)
+        if name.startswith("tokenizer.ggml.") and (
+            name.endswith("_token_id") or ".add_" in name
+        ):
+            wanted.add(name)
+    result: dict[str, Any] = {}
+    for name in wanted:
+        field = reader.fields.get(name)
+        if field is not None:
+            result[name] = field.contents()
+    return result
+
+
+def _numeric_ids(value: Any) -> tuple[int, ...]:
+    if isinstance(value, bool):
+        return ()
+    if isinstance(value, Integral):
+        return (int(value),)
+    if isinstance(value, (list, tuple)):
+        ids: list[int] = []
+        for item in value:
+            ids.extend(_numeric_ids(item))
+        return tuple(ids)
+    return ()
+
+
+def _validate_metadata(
+    metadata: dict[str, Any], source: _Source | None, reference_path: str | None
+) -> None:
+    tokens = metadata.get("tokenizer.ggml.tokens")
+    _contract(
+        "post",
+        "convert.token_list_present",
+        isinstance(tokens, list) and bool(tokens),
+        "tokenizer.ggml.tokens is missing or empty",
+    )
+    token_types = metadata.get("tokenizer.ggml.token_type")
+    if token_types is not None:
+        _contract(
+            "post",
+            "convert.token_type_shape",
+            isinstance(token_types, list) and len(token_types) == len(tokens),
+            "tokenizer.ggml.token_type does not match the token list length",
+        )
+
+    def checked(value: Any, label: str) -> tuple[int, ...]:
+        ids = _numeric_ids(value)
+        _contract("post", "convert.special_token_ids", bool(ids), f"{label} has no integer ID")
+        for token_id in ids:
+            _contract(
+                "post",
+                "convert.special_token_range",
+                0 <= token_id < len(tokens),
+                f"{label} ID {token_id} is outside the {len(tokens)}-token vocabulary",
+            )
+        return ids
+
+    for name, value in sorted(metadata.items()):
+        if name.startswith("tokenizer.ggml.") and name.endswith("_token_id"):
+            checked(value, name)
+    template = metadata.get("tokenizer.chat_template")
+    if isinstance(template, str):
+        for typ in set(TEMPLATE_TOKEN_RE.findall(template)):
+            key = SPECIAL_KEYS.get(typ)
+            if key is not None:
+                _contract(
+                    "post",
+                    "convert.template_token_metadata",
+                    key in metadata,
+                    f"the chat template references {typ}_token but {key} is missing",
+                )
+    if reference_path is not None:
+        reference = _metadata(reference_path)
+        names = {name for name in set(metadata) | set(reference) if name.startswith("tokenizer.")}
+        for name in sorted(names):
+            _contract(
+                "post",
+                "convert.quantize_preserves_tokenizer",
+                name in metadata and name in reference and metadata[name] == reference[name],
+                f"quantization changed or dropped {name} relative to {reference_path}",
+            )
+    if source is None:
+        return
+    if isinstance(source.template, str):
+        _contract(
+            "post",
+            "convert.chat_template_preserved",
+            metadata.get("tokenizer.chat_template") == source.template,
+            "the embedded chat template differs from the source template",
+        )
+    elif source.template is not None:
+        _contract(
+            "post",
+            "convert.chat_template_present",
+            any(name.startswith("tokenizer.chat_template") for name in metadata),
+            "the source chat template was not embedded",
+        )
+    for typ, expected in source.specials.items():
+        key = SPECIAL_KEYS[typ]
+        _contract(
+            "post",
+            "convert.special_token_present",
+            key in metadata,
+            f"{key} is required by {expected.origin}",
+        )
+        actual = checked(metadata[key], key)
+        matches = actual == expected.ids or (
+            len(actual) == 1 and bool(expected.ids) and actual[0] == expected.ids[0]
+        )
+        _contract(
+            "post",
+            "convert.special_token_matches_source",
+            matches,
+            f"{key}: expected {expected.ids} from {expected.origin}, got {actual}",
+        )
+        if expected.content:
+            _contract(
+                "post",
+                "convert.special_token_content",
+                tokens[actual[0]] == expected.content,
+                f"{key} points to {tokens[actual[0]]!r}, expected {expected.content!r}",
+            )
+    for typ, flag in source.add_flags.items():
+        key = ADD_KEYS[typ]
+        if key not in metadata and typ not in {"bos", "eos"}:
+            continue
+        _contract("post", "convert.add_special_token_present", key in metadata, f"{key} is missing")
+        _contract(
+            "post",
+            "convert.add_special_token_matches",
+            bool(metadata[key]) == flag,
+            f"{key}: expected {flag}, got {metadata[key]}",
+        )
+    template_text = source.template if isinstance(source.template, str) else template
+    if isinstance(template_text, str):
+        for content, token_id in source.literals.items():
+            if not content or content not in template_text:
+                continue
+            _contract(
+                "post",
+                "convert.template_literal_token",
+                0 <= token_id < len(tokens) and tokens[token_id] == content,
+                f"template token {content!r} is missing or has the wrong ID in the GGUF",
+            )
+
+
+def _validate_log(path: str) -> None:
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            lines = fh.read().splitlines()
+    except OSError as exc:
+        raise ContractViolationError(
+            f"[contract:pre:convert.log_readable] VIOLATED: {path}: {exc}"
+        ) from exc
+    duplicates = []
+    for line in lines:
+        match = DUPLICATE_RE.search(line)
+        if match and match.group(1).startswith("tokenizer."):
+            duplicates.append(line.strip())
+    _contract(
+        "post",
+        "convert.unique_tokenizer_metadata",
+        not duplicates,
+        f"the converter wrote duplicate tokenizer metadata in {path}; resolve each key "
+        "once instead of overwriting it\n" + "\n".join(duplicates[:5]),
+    )
+    broken = [
+        line.strip()
+        for line in lines
+        if "No handler for special token type" in line or "out of range, must be under" in line
+    ]
+    _contract(
+        "post",
+        "convert.special_token_supported",
+        not broken,
+        "the converter could not represent special-token metadata\n" + "\n".join(broken[:5]),
+    )
+
+
+_MISSING = object()
+
+
+def _writer_value_matches(value: Any, expected: Any) -> bool:
+    if isinstance(expected, tuple):
+        if isinstance(value, Integral) and not isinstance(value, bool):
+            return bool(expected) and int(value) == expected[0]
+        return _numeric_ids(value) == expected
+    return value == expected
+
+
+def install_writer_contract(source_dir: str) -> None:
+    """Resolve duplicate tokenizer writes from source precedence inside the converter."""
+    import logging
+
+    import gguf
+
+    if getattr(gguf.GGUFWriter, "_source_contract_installed", False):
+        return
+    source = _load_source(Path(source_dir))
+    expected: dict[str, Any] = {
+        SPECIAL_KEYS[typ]: special.ids for typ, special in source.specials.items()
+    }
+    expected.update({ADD_KEYS[typ]: flag for typ, flag in source.add_flags.items()})
+    if isinstance(source.template, str):
+        expected["tokenizer.chat_template"] = source.template
+    original = gguf.GGUFWriter.add_key_value
+    logger = logging.getLogger(__name__)
+
+    def checked_write(
+        self: Any, key: str, val: Any, vtype: Any, sub_type: Any = None
+    ) -> None:
+        existing = next((kv[key] for kv in self.kv_data if key in kv), None)
+        if existing is None or not key.startswith("tokenizer."):
+            original(self, key, val, vtype, sub_type)
+            return
+        if existing.value == val:
+            return
+        expected_value = expected.get(key, _MISSING)
+        if expected_value is _MISSING:
+            raise ContractViolationError(
+                f"[contract:post:convert.unique_tokenizer_metadata] VIOLATED: "
+                f"duplicate {key} has no source-contract value: {existing.value!r} versus {val!r}"
+            )
+        old_matches = _writer_value_matches(existing.value, expected_value)
+        new_matches = _writer_value_matches(val, expected_value)
+        if old_matches and not new_matches:
+            logger.info(
+                "keeping source-contract value for %s: %r; ignoring conflicting write %r",
+                key,
+                existing.value,
+                val,
+            )
+            return
+        if new_matches:
+            self.kv_data[0][key] = gguf.GGUFValue(
+                value=val, type=vtype, sub_type=sub_type
+            )
+            logger.info("resolved duplicate %s using source-contract value %r", key, val)
+            return
+        raise ContractViolationError(
+            f"[contract:post:convert.unique_tokenizer_metadata] VIOLATED: "
+            f"ambiguous duplicate {key}: {existing.value!r} versus {val!r}; "
+            f"source contract requires {expected_value!r}"
+        )
+
+    gguf.GGUFWriter.add_key_value = checked_write
+    gguf.GGUFWriter._source_contract_installed = True
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
+def _smoke_stop(gguf_path: str, log_path: str) -> None:
+    port = _free_port()
+    proc = None
+    try:
+        proc, healthy = llama_server.start_server(
+            gguf_path,
+            port=port,
+            extra_args=[
+                "--host",
+                "127.0.0.1",
+                "--ctx-size",
+                "2048",
+                "--n-gpu-layers",
+                "999",
+                "--parallel",
+                "1",
+                "--jinja",
+                "--reasoning",
+                "off",
+                "--reasoning-budget",
+                "0",
+            ],
+            health_timeout=300,
+            log_path=log_path,
+        )
+        _contract(
+            "post",
+            "convert.smoke_server_healthy",
+            healthy,
+            f"llama-server did not become healthy; see {log_path}",
+        )
+        payload = {
+            "messages": [
+                {"role": "user", "content": "Reply with exactly OK."},
+                {"role": "assistant", "content": "OK"},
+                {"role": "user", "content": "Reply with exactly OK again."},
+            ],
+            "max_tokens": SMOKE_MAX_TOKENS,
+            "temperature": 0,
+            "seed": 1024,
+            "stream": False,
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
+        try:
+            response = llama_server.post_json(
+                port, "/v1/chat/completions", payload, timeout=SMOKE_TIMEOUT_S
+            )
+        except Exception as exc:
+            raise ContractViolationError(
+                f"[contract:post:convert.smoke_request] VIOLATED: {exc}; see {log_path}"
+            ) from exc
+        choices = response.get("choices") or []
+        _contract(
+            "post",
+            "convert.smoke_response",
+            len(choices) == 1,
+            f"expected one completion choice, got {len(choices)}; see {log_path}",
+        )
+        choice = choices[0]
+        message = choice.get("message") or {}
+        content = message.get("content")
+        _contract(
+            "post",
+            "convert.smoke_answer_nonempty",
+            isinstance(content, str) and bool(content.strip()),
+            f"the smoke completion was empty; see {log_path}",
+        )
+        finish = choice.get("finish_reason")
+        _contract(
+            "post",
+            "convert.smoke_stop",
+            finish == "stop",
+            f"expected finish_reason 'stop', got {finish!r}; see {log_path}",
+        )
+    finally:
+        if proc is not None:
+            llama_server.stop_server(proc, port, warn_after=5)
+    try:
+        with open(log_path, encoding="utf-8", errors="replace") as fh:
+            log = fh.read()
+    except OSError as exc:
+        raise ContractViolationError(
+            f"[contract:post:convert.smoke_log_readable] VIOLATED: {log_path}: {exc}"
+        ) from exc
+    _contract(
+        "post",
+        "convert.eog_consistent",
+        "special_eos_id is not in special_eog_ids" not in log,
+        f"llama-server reported inconsistent EOS/EOG metadata; see {log_path}",
+    )
+
+
+def _marker_path(gguf_path: str) -> str:
+    return f"{gguf_path}.contract-v{CONTRACT_VERSION}.json"
+
+
+def _stamp(gguf_path: str) -> tuple[int, int]:
+    stat = os.stat(gguf_path)
+    return stat.st_size, stat.st_mtime_ns
+
+
+def marker_valid(gguf_path: str, require_smoke: bool) -> bool:
+    try:
+        with open(_marker_path(gguf_path), encoding="utf-8") as fh:
+            marker = json.load(fh)
+        size, mtime_ns = _stamp(gguf_path)
+    except (OSError, ValueError, TypeError):
+        return False
+    if not isinstance(marker, dict):
+        return False
+    return (
+        marker.get("version") == CONTRACT_VERSION
+        and marker.get("size") == size
+        and marker.get("mtime_ns") == mtime_ns
+        and (not require_smoke or marker.get("smoke") is True)
+    )
+
+
+def _write_marker(gguf_path: str, smoke: bool) -> None:
+    size, mtime_ns = _stamp(gguf_path)
+    marker = {
+        "version": CONTRACT_VERSION,
+        "size": size,
+        "mtime_ns": mtime_ns,
+        "smoke": smoke,
+    }
+    directory = os.path.dirname(os.path.abspath(gguf_path))
+    fd, temporary = tempfile.mkstemp(dir=directory, prefix=".gguf-contract-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(marker, fh, sort_keys=True)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(temporary, _marker_path(gguf_path))
+    except BaseException:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+        raise
+
+
+def validate_gguf(
+    gguf_path: str,
+    *,
+    source_dir: str | None = None,
+    log_path: str | None = None,
+    smoke_log_path: str | None = None,
+    require_smoke: bool = True,
+    reference_path: str | None = None,
+) -> None:
+    """Validate one GGUF; source precedence is tokenizer, generation, then model config."""
+    _contract("pre", "convert.gguf_exists", os.path.isfile(gguf_path), gguf_path)
+    _contract(
+        "pre",
+        "convert.source_dir",
+        source_dir is None or os.path.isdir(source_dir),
+        f"source directory does not exist: {source_dir}",
+    )
+    if reference_path is None and marker_valid(gguf_path, require_smoke):
+        return
+    try:
+        os.remove(_marker_path(gguf_path))
+    except FileNotFoundError:
+        pass
+    if log_path is not None:
+        _validate_log(log_path)
+    metadata = _metadata(gguf_path)
+    source = _load_source(Path(source_dir)) if source_dir is not None else None
+    _validate_metadata(metadata, source, reference_path)
+    if require_smoke:
+        _smoke_stop(gguf_path, smoke_log_path or f"{gguf_path}.smoke.log")
+    _write_marker(gguf_path, require_smoke)

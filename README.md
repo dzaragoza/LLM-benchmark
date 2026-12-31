@@ -88,6 +88,8 @@ touch only the orchestrator's CLI:
 | Middle | `ruler_gate.py` | the RULER instrument: VT (variable tracking), FWE, and the depth probes | CLI + import |
 | Bottom | `infra/hf_download.py` | every Hugging Face interaction: downloads, repo listings, ARC question fetch | import only |
 | Bottom | `infra/convert_quant.py` | llama.cpp conversion tooling: safetensors -> f16, f16 -> rung | import only |
+| Bottom | `infra/gguf_contract.py` | generic GGUF tokenizer/metadata contracts and loopback stop-smoke validation | import only |
+| Bottom | `infra/run_converter.py` | pinned-converter entry point with generic special-token write precedence | CLI + import |
 | Bottom | `infra/llama_server.py` | llama-server lifecycle (launch, health, teardown), HTTP, and stale-server kills | import only |
 | Bottom | `infra/git_ops.py` | the git binary seam: add/commit/pull/push for the artifact tail (session 40, addendum 5) | import only |
 

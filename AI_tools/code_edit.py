@@ -320,10 +320,12 @@ def write(path: str, content: str, repair: bool = False) -> None:
     """Create or overwrite a file with the same atomic, synced write
     as edit(); the ONLY path for new files (an edit on a missing file
     is still an error - write is deliberate). Markdown content runs
-    through the auto-fixer (session 35, addendum 17). THE STRUCTURED-
+    through the auto-fixer (session 35, addendum 17), and Python content
+    through the same syntax gate as edit()/safe_append(). THE STRUCTURED-
     FILE RULE applies (see edit): json/csv only with repair=True."""
     _structured_file_guard(path, repair)
     content = _fix_markdown(content, path)
+    _check_python_syntax("", content, path)
     _atomic_write_sync(path, content)
     with open(path, encoding="utf-8") as f:
         if f.read() != content:
