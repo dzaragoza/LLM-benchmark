@@ -744,6 +744,7 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
     from bench.exhaustive import _param_of
 
     models = [fam for fam, _repo in dyadic_picks()]
+    roster = set(models)
     models.sort(key=_param_of)
 
     # the per-candidate scores at the report tiers
@@ -766,6 +767,8 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         if len(parts) != 4:
             continue
         fam, rung, k, v = parts
+        if fam not in roster:
+            continue
         rec = {"fam": fam, "rung": rung, "k": k, "v": v}
         for cut in TIER_CUTS:
             s = exhaustive.score_under(hist, cut)
