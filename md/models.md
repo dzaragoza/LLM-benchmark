@@ -2,13 +2,13 @@
 
 The full registry of every considered model/variant (with rule verdicts) lives in [all_models.md](all_models.md); this file is the passes=yes subset, 64 smallest.
 
-**Last updated: 2026-12-24**
+**Last updated: 2026-12-31**
 
-The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag (instruct) = the Hugging Face tag used to classify the repo as an instruct/chat model (`conversational`; base repos lack it).
+The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model (`conversational` or `instruct (model card)`; base repos lack it).
 
-Parameter ceiling: **4.66B** (the 64th smallest passing model, Qwen3.5-4B).
+Parameter ceiling: **5.123B** (the 64th smallest passing model, gemma-4-e2b-it).
 
-| model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag (instruct) |
+| model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag / instruct evidence |
 |---|---|---|---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0.135 | 0.3 | 8,192 | HuggingFaceTB/SmolLM2-135M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
 | SmolLM-135M-Instruct | 0.135 | 0.3 | 2,048 | HuggingFaceTB/SmolLM-135M-Instruct | no | https://huggingface.co/blog/smollm | conversational |
@@ -57,7 +57,6 @@ Parameter ceiling: **4.66B** (the 64th smallest passing model, Qwen3.5-4B).
 | SmolLM3-3B | 3.075 | 5.7 | 65,536 | HuggingFaceTB/SmolLM3-3B | no | https://arxiv.org/abs/2506.09313 | conversational |
 | Qwen2.5-3B-Instruct | 3.086 | 5.7 | 32,768 | Qwen/Qwen2.5-3B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
 | xLAM-2-3b-fc-r | 3.086 | 5.7 | 32,768 | Salesforce/xLAM-2-3b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
-| granite-3b-code-instruct-2k | 3.1 | 5.8 | 2,048 | ibm-granite/granite-3b-code-instruct-2k | no | https://arxiv.org/abs/2405.04324 | conversational |
 | granite-3b-code-instruct-128k | 3.1 | 5.8 | 128,000 | ibm-granite/granite-3b-code-instruct-128k | no | https://arxiv.org/abs/2405.04324 | conversational |
 | Falcon-H1-3B-Instruct | 3.149 | 5.9 | 131,072 | tiiuae/Falcon-H1-3B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
 | Llama-3.2-3B-Instruct | 3.213 | 6 | 131,072 | meta-llama/Llama-3.2-3B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
@@ -74,3 +73,4 @@ Parameter ceiling: **4.66B** (the 64th smallest passing model, Qwen3.5-4B).
 | Hunyuan-4B-Instruct | 4.222 | 7.9 | 262,144 | tencent/Hunyuan-4B-Instruct | no | https://github.com/Tencent-Hunyuan/Hunyuan-0.5B | conversational |
 | gemma-3-4b-it | 4.3 | 8 | 131,072 | google/gemma-3-4b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
 | Qwen3.5-4B | 4.66 | 8.7 | 262,144 | Qwen/Qwen3.5-4B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
+| gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | instruct (model card) |

@@ -11,10 +11,10 @@ the sum of its pass times, 128s PER LEVEL)
 | 12 | Ministral-3-3B-Instruct-2512 Q4_K_S k=q5_0 v=q4_1 | 879.9 |
 | 11 | Ministral-3-3B-Instruct-2512 Q5_K_S k=q5_0 v=f16 | 691.6 |
 | 10 | Ministral-3-3B-Instruct-2512 Q4_K_M k=q4_1 v=q4_0 | 509.7 |
-| 9 | Ministral-3-3B-Instruct-2512 Q4_0 k=q8_0 v=q8_0 | 457.6 |
-| 8 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
-| 7 | granite-4.1-3b Q5_0 k=q5_1 v=q4_0 | 290.0 |
-| 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
+| 9 | gemma-4-e2b-it Q4_1 k=f16 v=q4_1 | 380.3 |
+| 8 | gemma-4-e2b-it Q5_0 k=q4_1 v=q5_0 | 53.0 |
+| 7 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
+| 6 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
 | 5 | granite-3b-code-instruct-128k Q4_1 k=f16 v=f16 | 33.7 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
 | 3 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=f16 | 2.6 |
@@ -78,7 +78,6 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM3-3B | 4 | Q5_1 | k=q8_0 v=q4_0 | 182.1 |
 | Qwen2.5-3B-Instruct | 4 | Q5_K_M | k=q5_0 v=q4_1 | 221.7 |
 | xLAM-2-3b-fc-r | 3 | Q5_K_S | k=q5_0 v=q4_1 | 33.9 |
-| granite-3b-code-instruct-2k | 4 | Q4_K_S | k=f16 v=f16 | 20.7 |
 | granite-3b-code-instruct-128k | 5 | Q4_1 | k=f16 v=f16 | 33.7 |
 | Falcon-H1-3B-Instruct | 8 | Q4_0 | k=q4_1 v=q8_0 | 563.8 |
 | Llama-3.2-3B-Instruct | 2 | Q4_1 | k=q4_0 v=q4_0 | 72.6 |
@@ -95,3 +94,4 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
 | Qwen3.5-4B | - | (not measured) | - | - |
+| gemma-4-e2b-it | 9 | Q4_1 | k=f16 v=q4_1 | 380.3 |
