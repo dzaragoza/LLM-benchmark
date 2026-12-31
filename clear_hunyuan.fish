@@ -5,7 +5,7 @@ set -l models \
     Hunyuan-0.5B-Instruct \
     Hunyuan-1.8B-Instruct
 
-python3 - $repo/state/exhaustive-state.json $repo/AI_tools $models <<'PY'
+python3 -c '
 import json
 import sys
 from pathlib import Path
@@ -37,7 +37,7 @@ with path.open(encoding="utf-8") as fh:
 if remaining:
     raise RuntimeError(f"Hunyuan candidate entries remain: {len(remaining)}")
 print(f"purged {len(removed)} candidate keys")
-PY
+' $repo/state/exhaustive-state.json $repo/AI_tools $models
 or exit 1
 
 for model in $models
