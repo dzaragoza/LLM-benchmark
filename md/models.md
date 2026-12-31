@@ -6,12 +6,11 @@ The full registry of every considered model/variant (with rule verdicts) lives i
 
 The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model (`conversational` or `instruct (model card)`; base repos lack it).
 
-Parameter ceiling: **5.123B** (the 64th smallest passing model, gemma-4-e2b-it).
+Parameter ceiling: **6.061B** (the 64th smallest passing model, Yi-1.5-6B-Chat).
 
 | model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag / instruct evidence |
 |---|---|---|---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0.135 | 0.3 | 8,192 | HuggingFaceTB/SmolLM2-135M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
-| SmolLM-135M-Instruct | 0.135 | 0.3 | 2,048 | HuggingFaceTB/SmolLM-135M-Instruct | no | https://huggingface.co/blog/smollm | conversational |
 | LFM2.5-230M | 0.230 | 0.4 | 128,000 | LiquidAI/LFM2.5-230M | no | https://arxiv.org/abs/2511.23404 | conversational |
 | gemma-3-270m-it | 0.268 | 0.5 | 32,768 | google/gemma-3-270m-it | yes | https://arxiv.org/abs/2503.19786 | conversational |
 | granite-4.0-350m | 0.3524 | 0.7 | 32,768 | ibm-granite/granite-4.0-350m | no | https://arxiv.org/abs/2510.17848 | conversational |
@@ -35,7 +34,6 @@ Parameter ceiling: **5.123B** (the 64th smallest passing model, gemma-4-e2b-it).
 | Qwen2.5-1.5B-Instruct | 1.544 | 2.9 | 32,768 | Qwen/Qwen2.5-1.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
 | xLAM-2-1b-fc-r | 1.544 | 2.9 | 32,768 | Salesforce/xLAM-2-1b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
 | Falcon-H1-1.5B-Instruct | 1.555 | 2.9 | 131,072 | tiiuae/Falcon-H1-1.5B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
-| granite-4.0-1b | 1.632 | 3 | 131,072 | ibm-granite/granite-4.0-1b | no | https://arxiv.org/abs/2510.17848 | conversational |
 | Falcon3-1B-Instruct | 1.669 | 3.1 | 8,192 | tiiuae/Falcon3-1B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
 | SmolLM-1.7B-Instruct | 1.7 | 3.2 | 2,048 | HuggingFaceTB/SmolLM-1.7B-Instruct | no | https://huggingface.co/blog/smollm | conversational |
 | SmolLM2-1.7B-Instruct | 1.711 | 3.2 | 8,192 | HuggingFaceTB/SmolLM2-1.7B-Instruct | no | https://arxiv.org/abs/2502.02737v1 | conversational |
@@ -74,3 +72,5 @@ Parameter ceiling: **5.123B** (the 64th smallest passing model, gemma-4-e2b-it).
 | gemma-3-4b-it | 4.3 | 8 | 131,072 | google/gemma-3-4b-it | yes | https://blog.google/technology/developers/gemma-3/ | conversational |
 | Qwen3.5-4B | 4.66 | 8.7 | 262,144 | Qwen/Qwen3.5-4B | no | https://qwen.ai/blog?id=qwen3.5 | conversational |
 | gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | instruct (model card) |
+| gemma-3n-E2B-it | 5.439 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/ | conversational |
+| Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
