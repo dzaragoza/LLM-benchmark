@@ -15,6 +15,7 @@ def main() -> None:
     source_dir = sys.argv[2]
     del sys.argv[1:3]
     sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(ROOT / "llama.cpp"))
     sys.path.insert(0, str(ROOT / "llama.cpp" / "gguf-py"))
     import infra.gguf_contract as gguf_contract
 
