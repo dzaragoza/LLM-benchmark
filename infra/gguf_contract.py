@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 1
+CONTRACT_VERSION = 2
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -31,6 +31,7 @@ SPECIAL_KEYS = {
 ADD_KEYS = {typ: f"tokenizer.ggml.add_{typ}_token" for typ in SPECIAL_KEYS}
 DUPLICATE_RE = re.compile(r"Duplicated key name '([^']+)', overwriting it with new value")
 TEMPLATE_TOKEN_RE = re.compile(r"\b([a-z]+)_token\b")
+EOG_TOKEN_RE = re.compile(r"\bprint_info:\s+EOG token\s*=\s*(\d+)")
 
 
 class ContractViolationError(AssertionError):
@@ -515,7 +516,9 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _smoke_stop(gguf_path: str, log_path: str) -> None:
+def _smoke_stop(
+    gguf_path: str, log_path: str, expected_eog_ids: frozenset[int]
+) -> None:
     port = _free_port()
     proc = None
     try:
@@ -599,11 +602,18 @@ def _smoke_stop(gguf_path: str, log_path: str) -> None:
         raise ContractViolationError(
             f"[contract:post:convert.smoke_log_readable] VIOLATED: {log_path}: {exc}"
         ) from exc
+    final_eog_ids = {
+        int(match.group(1))
+        for line in log.splitlines()
+        if (match := EOG_TOKEN_RE.search(line)) is not None
+    }
+    missing_eog_ids = sorted(expected_eog_ids - final_eog_ids)
     _contract(
         "post",
         "convert.eog_consistent",
-        "special_eos_id is not in special_eog_ids" not in log,
-        f"llama-server reported inconsistent EOS/EOG metadata; see {log_path}",
+        not missing_eog_ids,
+        f"validated EOS/EOT/EOM IDs {sorted(expected_eog_ids)} are missing from the final "
+        f"server EOG set {sorted(final_eog_ids)}; missing {missing_eog_ids}; see {log_path}",
     )
 
 
@@ -685,5 +695,14 @@ def validate_gguf(
     source = _load_source(Path(source_dir)) if source_dir is not None else None
     _validate_metadata(metadata, source, reference_path)
     if require_smoke:
-        _smoke_stop(gguf_path, smoke_log_path or f"{gguf_path}.smoke.log")
+        expected_eog_ids = frozenset(
+            token_id
+            for typ in ("eos", "eot", "eom")
+            for token_id in _numeric_ids(metadata.get(SPECIAL_KEYS[typ]))
+        )
+        _smoke_stop(
+            gguf_path,
+            smoke_log_path or f"{gguf_path}.smoke.log",
+            expected_eog_ids,
+        )
     _write_marker(gguf_path, require_smoke)
