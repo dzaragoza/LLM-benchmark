@@ -75,7 +75,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-3-mini-4k-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Phi-3.5-mini-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | phi-4-mini-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Ministral-3-3B-Instruct-2512 | - | (not measured) | - | - |
+| Ministral-3-3B-Instruct-2512 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
 | MiniCPM3-4B | - | (not measured) | - | - |
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
