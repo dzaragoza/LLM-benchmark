@@ -46,7 +46,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2.5-1.2B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.2-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.0-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| granite-3.1-1b-a400m-instruct | - | (not measured) | - | - |
+| granite-3.1-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-1b-fc-r | - | (not measured) | - | - |
 | MiniCPM-S-1B-sft | - | (not measured) | - | - |
 | MiniCPM-1B-sft | - | (not measured) | - | - |
