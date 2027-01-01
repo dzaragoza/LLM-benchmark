@@ -32,6 +32,10 @@ Vibe reads this section FIRST, every prompt, and follows it in order:
    CI cron (addendum 190) is the standing verification. If a
    test breaks against new code, the author rules on it - not
    the agent silently editing the suite.
+   Narrow exception (Daniela's exam2 ruling): `tests/test_exam2.py`
+   may be added and run once locally to validate levels 0-100 and all
+   256 instance keys for both exam2 tasks. This exception does not
+   permit any other test creation, test update, or local test run.
 3. **Commands to Daniela are handed over immediately** when the code
    is written - no waiting for green CI, no waiting for in-flight
    verdicts. Bugs are fixed as they come, from the CI evidence.

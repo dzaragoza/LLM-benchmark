@@ -14,6 +14,10 @@ Status: the shared instructions, chain-following and elevator prompts, and stric
 - Grading accepts only the exact final line `ANSWER: token, token, token`: case-sensitive tokens, exact order, one comma and one space between tokens, and no extra tokens or relaxed fallback. Concise work may appear before that line.
 - Transport and timing stay aligned with exam1: `length` and request errors fail; a complete exact final line produced before a `time_limit` cut can still pass.
 
+## Validation
+
+The one authorized local run of `tests/test_exam2.py` passed: 4 tests in 14.076s. Coverage includes both worked examples; 25,856 chain and 25,856 elevator exams (levels 0-100 inclusive, all 256 instance keys per level); independent unique-solution solving; prompt head and row-order checks; and strict-grader accept/reject cases.
+
 ## Next increment
 
 Wire exam2 into a separate runner, state file, and results directory. Do not mix exam2 artifacts with exam1 results.

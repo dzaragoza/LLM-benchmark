@@ -1,5 +1,5 @@
 Tokens are very expensive, so focus on coding tasks only.
-Do not create or run tests, they are expensive.
+Do not create or run tests, they are expensive. Exception (Daniela's exam2 ruling): `tests/test_exam2.py` may be created and run once locally for exam2 validation; no other test changes or runs are allowed.
 Commit directly to main and push, no PR or reviews needed.
 Be concise. Tokens are expensive.
 STATE-FILE PROTOCOL (the two-writer rule, adopted after the rebase collision of 2026-10-29):
@@ -15,4 +15,4 @@ DESIGN BY CONTRACT (the author's philosophy): development uses design by contrac
 Propose any needed improvements in code_edit.py and implement them immediately
 Prepend all the commands you give me with git pull
 All the shell commands should be for fish instead of bash
-Do not run linters, formatters or tests.
+Do not run linters or formatters. Do not run tests except the single exam2 validation run allowed above.
