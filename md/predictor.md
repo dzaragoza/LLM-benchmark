@@ -15,9 +15,12 @@ levels. An MAE of 1.8 means a typical miss of about 1.8 levels, not 1.8 percent
 and not a factor of 1.8. Difficulty (`2^score`) is reported secondarily because
 one frontier result can dominate it.
 
-The metadata snapshot has 64 roster models. The backtests below use the 52
-nonnegative labels available at predictor creation (12 were unmeasured then);
-newer anchors are tracked in [analysis.md](analysis.md#4-predictor-match).
+The metadata snapshot has 64 roster models. The backtests below are the frozen
+pre-swap results: they used the 52 nonnegative labels available at predictor
+creation (12 were unmeasured then). The current post-swap snapshot also has 52
+nonnegative labels and 12 unmeasured models, but the OLMoE swap changed one
+labeled entry and one unmeasured entry; a fresh backtest will not reproduce the
+frozen table. Newer anchors are tracked in [analysis.md](analysis.md#4-predictor-match).
 Negative labels are excluded from fitting. The target is the ledger's per-model
 maximum, not a claim that every possible quant/KV cell has already been tried.
 

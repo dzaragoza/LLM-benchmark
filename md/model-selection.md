@@ -25,9 +25,9 @@ is checked. Corrections welcome — this file is the single source of truth.
    able to convert and serve the checkpoint (this is what excludes e.g. the
    RWKV G1 series). The runtime version is fixed for cross-model
    comparability and is not changed to admit a model.
-6. **Within the parameter ceiling.** Currently ≤ 6.061B params (the ceiling
-   is the 64th smallest passing model, Yi-1.5-6B-Chat; it moves only when the
-   qualifying pool changes; every move is recorded).
+6. **Within the parameter ceiling.** Currently ≤ 6.919B params (the ceiling
+   is the 64th smallest passing model, OLMoE-1B-7B-0924-Instruct; it moves only
+   when the qualifying pool changes; every move is recorded).
 7. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are
    eligible (several rostered models are gated).

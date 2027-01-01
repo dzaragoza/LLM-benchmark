@@ -2,11 +2,11 @@
 
 The full registry of every considered model/variant (with rule verdicts) lives in [all_models.md](all_models.md); this file is the passes=yes subset, 64 smallest.
 
-**Last updated: 2026-12-31**
+**Last updated: 2027-01-01**
 
 The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are `etc/registry_data.json`'s exact counts; the training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model (`conversational` or `instruct (model card)`; base repos lack it).
 
-Parameter ceiling: **6.061B** (the 64th smallest passing model, Yi-1.5-6B-Chat).
+Parameter ceiling: **6.919B** (the 64th smallest passing model, OLMoE-1B-7B-0924-Instruct).
 
 | model name | params (B) | f16 (GiB) | training window | repo | gated? | paper/report | hf tag / instruct evidence |
 |---|---|---|---|---|---|---|---|
@@ -55,7 +55,6 @@ Parameter ceiling: **6.061B** (the 64th smallest passing model, Yi-1.5-6B-Chat).
 | SmolLM3-3B | 3.075 | 5.7 | 65,536 | HuggingFaceTB/SmolLM3-3B | no | https://arxiv.org/abs/2506.09313 | conversational |
 | Qwen2.5-3B-Instruct | 3.086 | 5.7 | 32,768 | Qwen/Qwen2.5-3B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
 | xLAM-2-3b-fc-r | 3.086 | 5.7 | 32,768 | Salesforce/xLAM-2-3b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
-| granite-3b-code-instruct-128k | 3.1 | 5.8 | 128,000 | ibm-granite/granite-3b-code-instruct-128k | no | https://arxiv.org/abs/2405.04324 | conversational |
 | Falcon-H1-3B-Instruct | 3.149 | 5.9 | 131,072 | tiiuae/Falcon-H1-3B-Instruct | no | https://arxiv.org/abs/2507.22448 | conversational |
 | Llama-3.2-3B-Instruct | 3.213 | 6 | 131,072 | meta-llama/Llama-3.2-3B-Instruct | yes | https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md | conversational |
 | Falcon3-3B-Instruct | 3.228 | 6.0 | 32,768 | tiiuae/Falcon3-3B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational |
@@ -74,3 +73,4 @@ Parameter ceiling: **6.061B** (the 64th smallest passing model, Yi-1.5-6B-Chat).
 | gemma-4-e2b-it | 5.123 | 9.5 | 131,072 | google/gemma-4-e2b-it | no | https://arxiv.org/abs/2607.02770 | instruct (model card) |
 | gemma-3n-E2B-it | 5.439 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/ | conversational |
 | Yi-1.5-6B-Chat | 6.061 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational |
+| OLMoE-1B-7B-0924-Instruct | 6.919 | 12.9 | 4,096 | allenai/OLMoE-1B-7B-0924-Instruct | no | https://arxiv.org/abs/2409.02060 | conversational |
