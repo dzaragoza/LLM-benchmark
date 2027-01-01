@@ -58,7 +58,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-Coder-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| xLAM-2-1b-fc-r | - | (not measured) | - | - |
+| xLAM-2-1b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
 | Falcon-H1-1.5B-Deep-Instruct | - | (not measured) | - | - |
 | granite-4.0-1b | - | (not measured) | - | - |
