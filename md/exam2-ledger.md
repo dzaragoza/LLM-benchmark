@@ -122,7 +122,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-4-e2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3n-E2B-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Yi-6B-Chat | - | (not measured) | - | - |
+| Yi-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-7b-instruct | - | (not measured) | - | - |
 | OLMo-7B-0424-Instruct-hf | - | (not measured) | - | - |
 | OLMo-7B-0424-SFT-hf | - | (not measured) | - | - |
