@@ -6,7 +6,7 @@ Everything that shells out to llama.cpp conversion tooling lives here
 and nothing else shells out to it: safetensors -> f16 conversion with
 the pinned converter (./llama.cpp/convert_hf_to_gguf.py, checkout
 b29c606e2) and f16 -> rung quantization with the pinned llama-quantize
-binary (build b11669). Not a CLI - the orchestrator imports it.
+binary (build b13865). Not a CLI - the orchestrator imports it.
 
 Create stage of the pipeline (its phase 2).
 
@@ -25,15 +25,15 @@ import infra.gguf_contract as gguf_contract
 import infra.hf_download as hf_download
 
 QUANTIZE_BIN = os.path.join(
-    ".", "llama-b11669", "llama-quantize.exe" if os.name == "nt" else "llama-quantize"
+    ".", "llama-b13865", "llama-quantize.exe" if os.name == "nt" else "llama-quantize"
 )
 CONVERTER = "./infra/run_converter.py"
 
 IMATRIX_BIN = os.path.join(
-    ".", "llama-b11669", "llama-imatrix.exe" if os.name == "nt" else "llama-imatrix"
+    ".", "llama-b13865", "llama-imatrix.exe" if os.name == "nt" else "llama-imatrix"
 )
 
-# types the b11669 quantizer refuses without an importance matrix
+# types the b13865 quantizer refuses without an importance matrix
 # (llama-quantize: "this quantization requires an importance matrix")
 IMATRIX_RUNGS = {
     "IQ1_S",
@@ -146,7 +146,7 @@ GUIDE = {
         "converter deps: pip install -r requirements.txt "
         "(needs transformers, torch, gguf, sentencepiece, protobuf)",
         "pinned converter missing: ./llama.cpp must be the matching checkout",
-        "quantizer missing: place the b11669 build at ./llama-b11669/",
+        "quantizer missing: place the b13865 build at ./llama-b13865/",
         "RAM/disk: f16 conversion needs several GB of each",
         "disk space: free some (the f16 gguf is written next to its "
         "source; both live together until the verified delete)",
