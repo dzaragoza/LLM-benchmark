@@ -51,7 +51,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen1.5-1.8B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3-1.7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3.5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 2.8 |
-| Qwen3-2B | - | (not measured) | - | - |
+| Qwen3-2B | 1 | Q4_0 | k=q4_0 v=q4_0 | 5.1 |
 | gemma-2b-it | - | (not measured) | - | - |
 | MiniCPM5-2B | - | (not measured) | - | - |
 | granite-3.1-2b-instruct | - | (not measured) | - | - |
