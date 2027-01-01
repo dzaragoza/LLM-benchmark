@@ -41,6 +41,7 @@ USAGE
       ("prepend", text),                 # start of file
   ])
   code_edit.write("new_file.py", content)  # create/overwrite - same atomic write
+  code_edit.delete_file("obsolete.py")     # delete + fsync + verify absence
   code_edit.edit_json("state.json", [          # structured JSON edits, one
       ("set", "_meta.roster_size", 64),        # transaction: parse -> mutate ->
       ("merge", "models.a", {"window": 32768}), # verify (re-parse + read-back) ->
@@ -86,6 +87,7 @@ __all__ = [
     "edit",
     "edit_json",
     "edit_many",
+    "delete_file",
     "preview",
     "write",
     "apply_patch_blocks",
@@ -330,6 +332,32 @@ def write(path: str, content: str, repair: bool = False) -> None:
     with open(path, encoding="utf-8") as f:
         if f.read() != content:
             raise CodeEditError(f"{path}: disk content diverged after write - re-check")
+
+
+def delete_file(path: str) -> None:
+    """Delete one existing file, sync its directory, and verify absence."""
+    _contract(
+        "pre",
+        "delete_file.target_exists",
+        os.path.isfile(path),
+        f"the delete target {path!r} does not exist",
+    )
+    if path.lower().endswith(".json"):
+        with open(path, encoding="utf-8") as f:
+            json.load(f)
+    os.unlink(path)
+    directory = os.path.dirname(os.path.abspath(path)) or "."
+    dir_fd = os.open(directory, os.O_RDONLY)
+    try:
+        os.fsync(dir_fd)
+    finally:
+        os.close(dir_fd)
+    _contract(
+        "post",
+        "delete_file.absent",
+        not os.path.lexists(path),
+        f"the delete target {path!r} still exists",
+    )
 
 
 def safe_append(path: str, addition: str) -> str:
