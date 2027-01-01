@@ -98,8 +98,8 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-micro | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.1-3b | 0 | Q4_0 | k=q4_0 v=q4_0 | 9.4 |
 | granite-4.2-3b | 0 | Q4_0 | k=q4_0 v=q4_0 | 4.3 |
-| Phi-tiny-MoE-instruct | - | (not measured) | - | - |
-| Phi-3-mini-4k-instruct | - | (not measured) | - | - |
+| Phi-tiny-MoE-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Phi-3-mini-4k-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Phi-3.5-mini-instruct | - | (not measured) | - | - |
 | phi-4-mini-instruct | - | (not measured) | - | - |
 | Ministral-3-3B-Instruct-2512 | - | (not measured) | - | - |
