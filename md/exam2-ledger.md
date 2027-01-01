@@ -88,4 +88,4 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen3.5-4B | 6 | Q4_0 | k=q4_0 v=q4_0 | 425.7 |
 | gemma-4-e2b-it | 2 | Q4_0 | k=q4_0 v=q4_0 | 79.0 |
 | gemma-3n-E2B-it | 1 | Q4_0 | k=q4_0 v=q4_0 | 10.2 |
-| Yi-1.5-6B-Chat | - | (not measured) | - | - |
+| Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
