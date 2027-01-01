@@ -119,9 +119,9 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Nemotron-H-4B-Instruct-128K | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.1-Nemotron-Nano-4B-v1.1 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3.5-4B | 6 | Q4_0 | k=q4_0 v=q4_0 | 425.0 |
-| gemma-4-e2b-it | - | (not measured) | - | - |
-| gemma-3n-E2B-it | - | (not measured) | - | - |
-| Yi-1.5-6B-Chat | - | (not measured) | - | - |
+| gemma-4-e2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| gemma-3n-E2B-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-6B-Chat | - | (not measured) | - | - |
 | granite-7b-instruct | - | (not measured) | - | - |
 | OLMo-7B-0424-Instruct-hf | - | (not measured) | - | - |
