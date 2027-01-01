@@ -49,7 +49,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2.5-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-2-1b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-1.5B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 3.1 |
-| Falcon3-1B-Instruct | - | (not measured) | - | - |
+| Falcon3-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Hunyuan-1.8B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -57,7 +57,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen3-1.7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3.5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 2.8 |
 | Qwen3-2B | 1 | Q4_0 | k=q4_0 v=q4_0 | 5.1 |
-| gemma-2b-it | - | (not measured) | - | - |
+| gemma-2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.0 |
 | granite-3.1-2b-instruct | 1 | Q4_0 | k=q4_0 v=q4_0 | 11.1 |
 | granite-3.2-2b-instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 3.6 |
