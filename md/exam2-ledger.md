@@ -89,10 +89,10 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2.5-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-Coder-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-2-3b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Falcon-H1-3B-Instruct | - | (not measured) | - | - |
-| granite-4.0-h-micro | - | (not measured) | - | - |
-| Llama-3.2-3B-Instruct | - | (not measured) | - | - |
-| Falcon3-3B-Instruct | - | (not measured) | - | - |
+| Falcon-H1-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| granite-4.0-h-micro | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Llama-3.2-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Falcon3-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.1-3b-a800m-instruct | - | (not measured) | - | - |
 | granite-3.0-3b-a800m-instruct | - | (not measured) | - | - |
 | granite-4.0-micro | - | (not measured) | - | - |
