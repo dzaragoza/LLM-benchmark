@@ -2,19 +2,21 @@
 
 Dataset: the 64-model roster of `md/models.md`, best score per model from
 `md/exhaustive.md`, reported memory from each best cell's llama-server `-lv 4`
-census, release date = HF repo `createdAt`. Only the 52 roster models with a
-measured best score ≥ 0 are included; unmeasured models and models scoring -1
-are excluded from every table, correlation, and conclusion.
+census, release date = HF repo `createdAt`. Sections 1–3 use the earlier
+52-model dataset; later anchors, including Hunyuan-1.8B-Instruct, are reported
+separately in section 4 rather than silently changing those tables. Models
+scoring -1 remain excluded.
 
-## Linear difficulty only
+## Linear difficulty correlations
 
-Every statistic below uses `D = 2^score`, difficulty relative to level 0:
+Sections 1–3 use `D = 2^score`, difficulty relative to level 0:
 `D = 1, 2, 4, 8, …, 4096` for scores `0, 1, 2, 3, …, 12`. No other score
-transformation is used.
+transformation is used in those sections. Section 4 separately reports the
+predictor's native score-unit match.
 
-Pearson r is calculated between each factor and linear difficulty D. The
-leave-one-out (LOO) range recomputes r after removing each model in turn; it is
-a sensitivity range, not a confidence interval. All numeric registry fields
+In sections 1–3, Pearson r is calculated between each factor and linear
+difficulty D. The leave-one-out (LOO) range recomputes r after removing each
+model in turn; it is a sensitivity range, not a confidence interval. All numeric registry fields
 were scanned. Fields duplicating roster params/window and fields with fewer
 than eight included models were omitted. These are exploratory, unadjusted
 correlations, not causal estimates.
@@ -89,3 +91,45 @@ residual D  = actual D - predicted D
 The negative intercept and zero crossing at 1.137B params make this fit
 unsuitable for prediction. The table is only a descriptive residual ranking
 on the requested linear scale, with substantial leverage from the frontier.
+
+## 4. Predictor match
+
+The predictor targets score, so this section uses score units rather than D.
+The backtest rows are nested held-out predictions from the 52-label snapshot,
+not in-sample fits. Exact match rounds the continuous prediction to the nearest
+integer; within ±1 and ±2 use the unrounded absolute error. Pearson r here is
+between actual and predicted score, not D.
+
+| holdout | n | score MAE | exact rounded match | within ±1 | within ±2 | Pearson r (score) | interval coverage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| leave one model out | 52 | 1.621 | 17.3% | 44.2% | 73.1% | 0.609 | 75% |
+| forward by HF creation date | 32 | 1.810 | 21.9% | 34.4% | 68.8% | 0.622 | 75% |
+| leave one owner out | 52 | 1.665 | 15.4% | 36.5% | 71.2% | 0.602 | 81% |
+
+The match shows a moderate linear association but weak exact individual
+predictions: only 15–22% are exact after rounding, although 69–73% land within
+two levels. These are retrospective backtests, not prospective validation.
+
+The largest leave-one-out misses show where the match breaks down:
+
+| model | actual score | predicted score | absolute error |
+| --- | ---: | ---: | ---: |
+| Ministral-3-3B-Instruct-2512 | 12 | 5.554 | 6.446 |
+| granite-4.2-3b | 1 | 6.073 | 5.073 |
+| AI21-Jamba2-3B | 0 | 5.009 | 5.009 |
+| granite-4.0-micro | 9 | 5.172 | 3.828 |
+
+### New pre-run anchor: Hunyuan-1.8B-Instruct
+
+The frozen prediction output predates ledger commit `d13503474`, which added
+this observed result. It therefore provides a separate prospective check rather
+than another row in the older backtests.
+
+| model | frozen score | rounded | observed | absolute error | frozen empirical interval | observed in interval? |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Hunyuan-1.8B-Instruct | 2.995841 | 3 | 1 | 1.995841 | 0.533435–5.846099 | yes |
+
+The rounded prediction missed by two levels; the unrounded error is 1.995841,
+so it is within ±2 but not exact. The observed score is inside the empirical
+interval. One anchor cannot validate the predictor, but it is a real calibration
+point and shows overprediction for this model.

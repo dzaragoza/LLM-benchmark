@@ -15,10 +15,11 @@ levels. An MAE of 1.8 means a typical miss of about 1.8 levels, not 1.8 percent
 and not a factor of 1.8. Difficulty (`2^score`) is reported secondarily because
 one frontier result can dominate it.
 
-The current snapshot has 64 roster models: 52 have nonnegative labels and 12
-are unmeasured. Negative labels are excluded from fitting. The target is the
-ledger's per-model maximum, not a claim that every possible quant/KV cell has
-already been tried.
+The metadata snapshot has 64 roster models. The backtests below use the 52
+nonnegative labels available at predictor creation (12 were unmeasured then);
+newer anchors are tracked in [analysis.md](analysis.md#4-predictor-match).
+Negative labels are excluded from fitting. The target is the ledger's per-model
+maximum, not a claim that every possible quant/KV cell has already been tried.
 
 ## Data boundary
 
@@ -44,9 +45,11 @@ coverage.
 
 ## Validation and current limits
 
-Backtests keep each outer held-out model out of fitting, imputation, scaling,
-category discovery, and model selection. Inner cross-validation chooses the
-simplest informative candidate within one standard error of the best inner MAE;
+These backtests use the 52 labels available at predictor creation and have not
+been refit with newer ledger results. They keep each outer held-out model out
+of fitting, imputation, scaling, category discovery, and model selection. Inner
+cross-validation chooses the simplest informative candidate within one standard
+error of the best inner MAE;
 the mean is retained as a baseline and fallback. In plain language, a complicated
 model must do more than win by a tiny, noisy amount.
 
@@ -62,12 +65,15 @@ score-versus-parameters candidate is selected in nearly every fold.
 The larger architecture/model-card candidates do **not** yet show a reliable
 improvement. Large misses remain: Ministral-3-3B-Instruct-2512 scores 12 but is
 underpredicted by about 6.45 levels in the leave-one-out and owner holdouts.
-This is a first predictor, not a validated forecasting system.
+This is a first predictor, not a validated forecasting system. See
+[analysis.md](analysis.md#4-predictor-match) for the subsequent Hunyuan pre-run
+match.
 
 These are **retrospective** backtests. The current Hugging Face snapshot was
 fetched on 2027-01-01 and some metadata may postdate older benchmark labels.
-A prospective check must freeze the roster and metadata before the new benchmark run; otherwise
-the evaluation can still leak information through metadata changes.
+A prospective check must freeze the roster and metadata before the new
+benchmark run; otherwise the evaluation can still leak information through
+metadata changes.
 
 ## Use it
 
