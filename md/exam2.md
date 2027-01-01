@@ -1,6 +1,6 @@
 # exam2
 
-Status: the shared instructions, chain-following and elevator prompts, strict grader, and live runner integration are implemented. No exam2 run has been dispatched.
+Status: the shared instructions, chain-following and elevator prompts, strict grader, and live runner integration are implemented. The initial Q4_0 results are recorded in the ledger; the new Q5_0 cells and restored models have not been dispatched.
 
 ## Differences from exam1
 
@@ -20,7 +20,7 @@ The one authorized local run of `tests/test_exam2.py` passed: 4 tests in 14.076s
 
 ## Runner integration
 
-`python3 full_benchmark.py --task exam2` runs the integrated exam2 sweep. The grid has exactly 64 cells: one per roster model, with `Q4_0` model weights and `q4_0`/`q4_0` K/V cache quants. Both chain following and elevator use the strict exam2 grader and the flat 128 s per-level timer.
+`python3 full_benchmark.py --task exam2` runs the integrated exam2 sweep. The grid has exactly 128 cells: two matched cells per roster model, `Q4_0/q4_0/q4_0` and `Q5_0/q5_0/q5_0` for weights/K/V. There is no cross-product of weight and K/V rungs. Both chain following and elevator use the strict exam2 grader and the flat 128 s per-level timer. Flash Attention is disabled and rejected by the shared launcher.
 
 Exam2 state, answers, and ledger are separate from exam1; console output appends to the shared results.txt:
 
@@ -30,4 +30,4 @@ Exam2 state, answers, and ledger are separate from exam1; console output appends
 - Console log: `results.txt` (shared, append-only)
 - Ledger: `md/exam2-ledger.md`
 
-The exam1 implementation and historical artifacts remain intact. No benchmark has been started locally.
+The exam1 implementation and historical artifacts remain intact. No benchmark or conversion has been started for this roster and quant-cell update.

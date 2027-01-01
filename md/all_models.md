@@ -11,7 +11,7 @@ For the main registry table below, `D` records explicit teacher–student knowle
 | params (B) | model | repo | window (binary k) | passes rules | note | training lineage |
 |---|---|---|---|---|---|---|
 | 0.135 | SmolLM2-135M-Instruct | HuggingFaceTB/SmolLM2-135M-Instruct | 8k | YES | rostered (md/models.md) | D: ND; PT: yes |
-| 0.135 | SmolLM-135M-Instruct | HuggingFaceTB/SmolLM-135M-Instruct | 2k | NO - measured fail | we cannot guarantee that the model is working properly, so it is not considered in the roster (measured -1); slot reassigned to gemma-3n-E2B-it | D: ND; PT: yes |
+| 0.135 | SmolLM-135M-Instruct | HuggingFaceTB/SmolLM-135M-Instruct | 2k | YES | rostered (md/models.md); measured-fail exclusion reversed; head dimension 64 is divisible by the required block size 32 | D: ND; PT: yes |
 | 0.230 | LFM2.5-230M | LiquidAI/LFM2.5-230M | 125k | YES | rostered (md/models.md) | D: yes (post) — LFM2.5-350M (350M); PT: yes (SFT+DPO+RL) |
 | 0.268 | gemma-3-270m-it | google/gemma-3-270m-it | 32k | YES | rostered (md/models.md) | D: ND for this later checkpoint; PT: yes |
 | 0.3524 | granite-4.0-350m | ibm-granite/granite-4.0-350m | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
@@ -32,13 +32,14 @@ For the main registry table below, `D` records explicit teacher–student knowle
 | 1.236 | Llama-3.2-1B-Instruct | meta-llama/Llama-3.2-1B-Instruct | 128k | YES | rostered (md/models.md) | D: yes (pre) — Llama-3.1 8B (8B) pruning; Llama-3.1 8B (8B) and 70B (70B) logits; PT: yes (instruct) |
 | 1.3 | phi-1 | microsoft/phi-1 | 2k | NO - rule 1 | base model, no chat template | D: ND; PT: no (base) |
 | 1.36 | MiniCPM-1B-sft | openbmb/MiniCPM-1B-sft-bf16 | 4k | YES | rostered (md/models.md) | D: ND; PT: yes |
-| 1.36 | MiniCPM-S-1B-sft | openbmb/MiniCPM-S-1B-sft | 4k | NO - measured fail | measured fail level 0; replaced by Apriel-5B | D: ND; PT: yes |
+| 1.36 | MiniCPM-S-1B-sft | openbmb/MiniCPM-S-1B-sft | 4k | YES | rostered (md/models.md); measured-fail exclusion reversed; head dimension 64 passes the block-size rule; generic tied-embedding conversion safeguard added, rerun required | D: ND; PT: yes |
+| 1.462 | granite-4.0-h-1b | ibm-granite/granite-4.0-h-1b | 128k | YES | rostered (md/models.md); measured-fail exclusion reversed; head dimension 128 is divisible by the required block size 32 | D: ND; PT: ND |
 | 1.485 | OLMo-2-0425-1B-Instruct | allenai/OLMo-2-0425-1B-Instruct | 4k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 1.527 | RWKV7-World-1.5B | RWKV/RWKV7-Goose-World3-1.5B-HF | 2k | NO - not supported by pinned llama.cpp | RWKV7 family dropped: base-only checkpoints, pinned llama.cpp | D: ND; PT: no (base) |
 | 1.544 | Qwen2.5-1.5B-Instruct | Qwen/Qwen2.5-1.5B-Instruct | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 1.544 | xLAM-2-1b-fc-r | Salesforce/xLAM-2-1b-fc-r | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 1.555 | Falcon-H1-1.5B-Instruct | tiiuae/Falcon-H1-1.5B-Instruct | 128k | YES | rostered (md/models.md) | D: ND; PT: yes |
-| 1.632 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 128k | NO - measured fail | we cannot guarantee that the model is working properly, so it is not considered in the roster (measured -1); slot reassigned to Yi-1.5-6B-Chat | D: ND; PT: yes |
+| 1.632 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 128k | YES | rostered (md/models.md); measured-fail exclusion reversed; head dimension 128 is divisible by the required block size 32 | D: ND; PT: yes |
 | 1.669 | Falcon3-1B-Instruct | tiiuae/Falcon3-1B-Instruct | 8k | YES | rostered (md/models.md) | D: yes (pre) — larger Falcon 3B model (3B; variant not disclosed); PT: yes (instruct) |
 | 1.7 | SmolLM-1.7B-Instruct | HuggingFaceTB/SmolLM-1.7B-Instruct | 2k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 1.711 | SmolLM2-1.7B-Instruct | HuggingFaceTB/SmolLM2-1.7B-Instruct | 8k | YES | rostered (md/models.md) | D: ND; PT: yes |
@@ -67,7 +68,7 @@ For the main registry table below, `D` records explicit teacher–student knowle
 | 3.086 | Qwen2.5-3B-Instruct | Qwen/Qwen2.5-3B-Instruct | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.086 | xLAM-2-3b-fc-r | Salesforce/xLAM-2-3b-fc-r | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.1 | granite-3b-code-instruct-2k | ibm-granite/granite-3b-code-instruct-2k | 2k | NO - replaced | superseded by granite-3b-code-instruct-128k; slot reassigned to gemma-4-e2b-it | D: ND; PT: yes |
-| 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 125k | NO - rule 5 | head dimension 80 is not divisible by the q4_0 K/V block size 32; strict q4_0 serving is unsupported; slot reassigned to OLMoE-1B-7B-0924-Instruct | D: ND; PT: yes |
+| 3.1 | granite-3b-code-instruct-128k | ibm-granite/granite-3b-code-instruct-128k | 125k | NO - rule 6 | head dimension 80 is not divisible by the block size 32 required by both q4_0 and q5_0 K/V; neither required matched cell can serve | D: ND; PT: yes |
 | 3.149 | Falcon-H1-3B-Instruct | tiiuae/Falcon-H1-3B-Instruct | 128k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.197 | AI21-Jamba-Reasoning-3B | ai21labs/AI21-Jamba-Reasoning-3B | 256k | NO - rule 2 | no reasoning off switch (no enable_thinking in chat template; Reasoning name) — measured -1 confirms; level-0 time_limit on all quants | D: ND; PT: yes (SFT+DPO+RL) |
 | 3.213 | Llama-3.2-3B-Instruct | meta-llama/Llama-3.2-3B-Instruct | 128k | YES | rostered (md/models.md) | D: yes (pre) — Llama-3.1 8B (8B) pruning; Llama-3.1 8B (8B) and 70B (70B) logits; PT: yes (instruct) |
@@ -85,34 +86,33 @@ For the main registry table below, `D` records explicit teacher–student knowle
 | 4.3 | gemma-3-4b-it | google/gemma-3-4b-it | 128k | YES | rostered (md/models.md); earlier conversion/time_limit artifacts cleared for rerun | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
 | 4.66 | Qwen3.5-4B | Qwen/Qwen3.5-4B | 256k | YES | rostered (md/models.md); earlier conversion/time_limit artifacts cleared for rerun | D: ND; PT: yes |
 | 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16k | NO - rule 5 | AprielForCausalLM is not supported by pinned converter b29c606e2 (no conversion/apriel.py) | D: ND; PT: yes |
-| 5.123 | gemma-4-e2b-it | google/gemma-4-e2b-it | 128k | YES | rostered (md/models.md) | D: ND; PT: yes |
-| 5.439 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32k | YES | rostered (md/models.md); replaces SmolLM-135M-Instruct | D: ND; PT: yes |
-| 6.061 | Yi-1.5-6B-Chat | 01-ai/Yi-1.5-6B-Chat | 4k | YES | rostered (md/models.md); replaces granite-4.0-1b; stale launch artifacts cleared for rerun; ceiling raised to 6.061B | D: ND; PT: yes |
-| 6.919 | OLMoE-1B-7B-0924-Instruct | allenai/OLMoE-1B-7B-0924-Instruct | 4k | YES | rostered (md/models.md); replaces granite-3b-code-instruct-128k; ceiling raised to 6.919B | D: ND; PT: yes |
-| 7.248 | mistral-7b-instruct-v0.3 | mistralai/mistral-7b-instruct-v0.3 | 32k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 7.298 | Falcon-H1-7B-Instruct | tiiuae/Falcon-H1-7B-Instruct | 256k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 7.3 | Falcon3-7B-Instruct | tiiuae/Falcon3-7B-Instruct | 32k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 7.5 | Qwen2.5-7B-Instruct | Qwen/Qwen2.5-7B-Instruct | 32k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 128k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 8.0 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 128k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
+| 5.123 | gemma-4-e2b-it | google/gemma-4-e2b-it | 128k | NO - ceiling | 4.66B ceiling; previously rostered; historical results retained | D: ND; PT: yes |
+| 5.439 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32k | NO - ceiling | 4.66B ceiling; SmolLM-135M-Instruct restored; historical results retained | D: ND; PT: yes |
+| 6.061 | Yi-1.5-6B-Chat | 01-ai/Yi-1.5-6B-Chat | 4k | NO - ceiling | 4.66B ceiling; granite-4.0-1b restored; previous ceiling was 6.061B | D: ND; PT: yes |
+| 6.919 | OLMoE-1B-7B-0924-Instruct | allenai/OLMoE-1B-7B-0924-Instruct | 4k | NO - ceiling | 4.66B ceiling; previously rostered after the Granite quant rejection; previous ceiling was 6.919B | D: ND; PT: yes |
+| 7.248 | mistral-7b-instruct-v0.3 | mistralai/mistral-7b-instruct-v0.3 | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.298 | Falcon-H1-7B-Instruct | tiiuae/Falcon-H1-7B-Instruct | 256k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.3 | Falcon3-7B-Instruct | tiiuae/Falcon3-7B-Instruct | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.5 | Qwen2.5-7B-Instruct | Qwen/Qwen2.5-7B-Instruct | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 8.0 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
 | 7.0 | Llama-1-7B (base) | meta-llama/Llama-1-7B | 2k | NO - no instruct variant + ceiling | Llama-1 shipped base-only; no conversational checkpoint exists | D: ND; PT: no (base) |
 | 13.0 | Llama-1-13B (base) | meta-llama/Llama-1-13B | 2k | NO - no instruct variant + ceiling | same | D: ND; PT: no (base) |
-| 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4k | NO - ceiling | smallest Llama-2 chat is 7B > 6.919B ceiling (gated license: sign-in only, not a rejection) | D: ND; PT: yes |
+| 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4k | NO - ceiling | smallest Llama-2 chat is 7B > 4.66B ceiling (gated license: sign-in only, not a rejection) | D: ND; PT: yes |
 | 13.0 | Llama-2-13B-Chat | meta-llama/Llama-2-13B-Chat | 4k | NO - ceiling | same; gated = sign license, not a rejection | D: ND; PT: yes |
 | 70.0 | Llama-2-70B-Chat | meta-llama/Llama-2-70B-Chat | 4k | NO - ceiling | same; gated = sign license, not a rejection | D: ND; PT: yes |
-| — | granite-4.0-h-1b | ibm-granite/granite-4.0-h-1b | 128k | NO - measured fail (hybrid garbage/time_limit family) | measured in state, removed from roster | D: ND; PT: ND |
-| 7.0 | OLMo-2-1124-7B-Instruct | allenai/OLMo-2-1124-7B-Instruct | 4k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| — | OLMo-3-7B-Instruct | allenai/OLMo-3-7B-Instruct | 64k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| — | gemma-3-12b-it | google/gemma-3-12b-it | 128k | NO - ceiling | 6.919B ceiling | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
-| — | gemma-2-9b-it | google/gemma-2-9b-it | 8k | NO - ceiling | 6.919B ceiling | D: yes (pre+post) — large teacher (name/size not disclosed); PT: yes (SFT+RLHF) |
-| — | Qwen3-8B | Qwen/Qwen3-8B | 40k | NO - ceiling | 6.919B ceiling | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
-| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| — | Yi-1.5-9B-Chat | 01-ai/Yi-1.5-9B-Chat | 4k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| — | Falcon3-10B-Instruct | tiiuae/Falcon3-10B-Instruct | 32k | NO - ceiling | 6.919B ceiling | D: no larger — depth-upscaled from Falcon3-7B (7B); PT: yes |
-| — | Ministral-3-8B-Instruct-2512 | mistralai/Ministral-3-8B-Instruct-2512 | 256k | NO - ceiling | 6.919B ceiling | D: yes (pre) — Mistral Small 3.1 (24B); PT: yes (SFT+ODPO) |
-| 8.03 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
-| 12.25 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | NO - ceiling | 6.919B ceiling | D: ND; PT: yes |
+| 7.0 | OLMo-2-1124-7B-Instruct | allenai/OLMo-2-1124-7B-Instruct | 4k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| — | OLMo-3-7B-Instruct | allenai/OLMo-3-7B-Instruct | 64k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| — | gemma-3-12b-it | google/gemma-3-12b-it | 128k | NO - ceiling | 4.66B ceiling | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
+| — | gemma-2-9b-it | google/gemma-2-9b-it | 8k | NO - ceiling | 4.66B ceiling | D: yes (pre+post) — large teacher (name/size not disclosed); PT: yes (SFT+RLHF) |
+| — | Qwen3-8B | Qwen/Qwen3-8B | 40k | NO - ceiling | 4.66B ceiling | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
+| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| — | Yi-1.5-9B-Chat | 01-ai/Yi-1.5-9B-Chat | 4k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| — | Falcon3-10B-Instruct | tiiuae/Falcon3-10B-Instruct | 32k | NO - ceiling | 4.66B ceiling | D: no larger — depth-upscaled from Falcon3-7B (7B); PT: yes |
+| — | Ministral-3-8B-Instruct-2512 | mistralai/Ministral-3-8B-Instruct-2512 | 256k | NO - ceiling | 4.66B ceiling | D: yes (pre) — Mistral Small 3.1 (24B); PT: yes (SFT+ODPO) |
+| 8.03 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 12.25 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
 | 14.7 | Ministral-3-14B-Instruct-2512 | mistralai/Ministral-3-14B-Instruct-2512 | 256k | NO - ceiling | ceiling lowered | D: yes (pre) — Mistral Small 3.1 (24B); PT: yes (SFT+ODPO) |
 | 14.8 | Qwen3-14B | Qwen/Qwen3-14B | 40k | NO - ceiling | ceiling lowered | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
 | 24.6 | Mistral-Small-3.2-24B-Instruct-2506 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 128k | NO - ceiling | ceiling lowered | D: ND; PT: yes |
@@ -139,7 +139,7 @@ For the main registry table below, `D` records explicit teacher–student knowle
 | — | AprielGuard | ServiceNow-AI/AprielGuard | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
 | — | DeepSeek-R1-Distill-* | deepseek-ai | — | NO - rule 2 | pure reasoning, no off switch | D: yes (post) — DeepSeek-R1 (671B total/37B active); PT: yes (reasoning) |
 | — | Jamba-v0.1 | ai21labs/Jamba-v0.1 | — | NO - ceiling/variant | Jamba gen-1 (52B-A12B MoE): >ceiling | D: ND; PT: ND |
-| 7.0 | Qwen-7B-Chat | Qwen/Qwen-7B-Chat | 32k | NO - ceiling | Qwen gen-1: smallest chat above 1.8B is 7B > 6.919B | D: ND; PT: yes |
+| 7.0 | Qwen-7B-Chat | Qwen/Qwen-7B-Chat | 32k | NO - ceiling | Qwen gen-1: smallest chat above 1.8B is 7B > 4.66B | D: ND; PT: yes |
 | 14.0 | Qwen-14B-Chat | Qwen/Qwen-14B-Chat | 8k | NO - ceiling | Qwen gen-1 | D: ND; PT: yes |
 | 72.0 | Qwen-72B-Chat | Qwen/Qwen-72B-Chat | 32k | NO - ceiling | Qwen gen-1 | D: ND; PT: yes |
 | 8.54 | gemma-7b-it | google/gemma-7b-it | 8k | NO - ceiling | Gemma gen-1 7B = 8.5B params incl. embeddings | D: ND; PT: yes |
@@ -232,15 +232,15 @@ main table above with reasons).
 | Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
 | Gemma | 2 | 2B, 9B, 27B | 2B rostered; 9B/27B ceiling — NO rows |
 | Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
-| Gemma | 3n | E2B, E4B | E2B rostered; E4B ceiling — NO row |
-| Gemma | 4 | E2B, E4B | E2B rostered; E4B ceiling — NO row |
+| Gemma | 3n | E2B, E4B | E2B/E4B ceiling — NO rows |
+| Gemma | 4 | E2B, E4B | E2B/E4B ceiling — NO rows |
 | Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | 2k superseded by 128k (later rule-5 NO); 8B+ ceiling — NO row |
-| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rule-5 NO (head dimension 80 vs q4_0 block 32); 8B+ ceiling — NO row |
+| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rule-6 NO (head dimension 80 vs block 32 for q4_0/q5_0); 8B+ ceiling — NO row |
 | Granite | 3.0 | 2B | rostered (measured) |
 | Granite | 3.1 | 2B | rostered |
 | Granite | 3.2 | 2B | rostered |
 | Granite | 3.3 | 2B, 8B | 2B rostered; 8B ceiling — NO row |
-| Granite | 4.0 | 350M, H-350M, micro, H-micro, 1B, H-1B | 350M/micro/H-350M rostered; 1B/H-1B measured-fail — NO rows |
+| Granite | 4.0 | 350M, H-350M, micro, H-micro, 1B, H-1B | 350M/micro/H-350M rostered; 1B/H-1B restored — YES rows |
 | Granite | 4.1 | 3B | rostered |
 | Granite | 4.2 | 3B | rostered |
 | Hunyuan | dense v1 | 0.5B, 1.8B, 4B, 7B | 0.5/1.8B rostered (0.5B measured -1); 4B rostered; 7B ceiling — NO row |
@@ -259,28 +259,28 @@ main table above with reasons).
 | Llama | 3.1 | 8B, 70B | ceiling — NO row (8B) |
 | Llama | 3.2 | 1B, 3B | both rostered |
 | MiniCPM | 1/2 (sft) | 1B, 2B | rostered |
-| MiniCPM | S | 1B | measured-fail NO row |
+| MiniCPM | S | 1B | restored to roster; generic tied-embedding safeguard added |
 | MiniCPM | 3 | 4B | rostered; measured -1 (level 0 fails on every quant) |
 | MiniCPM | 4 | 0.5B | rostered |
 | MiniCPM | 5 | 1B, 2B | rostered |
 |ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B ceiling — NO rows |
 | Mistral | mistral-7b / Nemo / Small | 7B, 12B, 24B | ceiling — NO rows |
-| OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO row; OLMoE rostered; other 7B variants ceiling — NO rows |
+| OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO row; OLMoE and other 7B variants ceiling — NO rows |
 | OLMo | 2 | 1B, 7B | 1B rostered; 7B ceiling — NO row |
 | OLMo | 3 | 7B | ceiling — NO row |
 | Phi | 1 / 1.5 / 2 | 1.3B, 1.3B, 2.7B | base-only — NO rows |
-| Phi | 3-mini | 3.8B (4k + 128k windows) | 4k measured-fail NO; 128k ceiling — NO rows |
-| Phi | 3.5-mini | 3.8B | measured-fail NO row |
-| Phi | 4-mini | 3.8B | measured-fail NO row |
+| Phi | 3-mini | 3.8B (4k + 128k windows) | both rostered; measured -1 is not a rejection |
+| Phi | 3.5-mini | 3.8B | rostered; measured -1 is not a rejection |
+| Phi | 4-mini | 3.8B | rostered; measured -1 is not a rejection |
 | Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B-Chat NO - repo removed from HF; 7B+ ceiling — NO rows |
 | Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B | 1.8B-Chat rostered; rest base/ceiling — NO rows |
 | Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B | 0.5/1.5/3B rostered; 7B+ ceiling — NO rows |
 | Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B, 30B-A3B, 235B-A22B | 0.6/1.7/2/4B rostered (4B measured -1); 8B+ ceiling — NO rows |
 | Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — NO rows |
 | RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
-| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | 135M measured-fail NO; 360M/1.7B rostered (2k window) |
+| SmolLM | 1 | 135M, 360M, 1.7B (+Instruct) | 135M restored; 360M/1.7B rostered (2k window) |
 | SmolLM | 2 | 135M, 360M, 1.7B | all rostered |
 | SmolLM | 3 | 3B | rostered |
 | xLAM | 1 (v0.1) | v0.1-r, 1b-fc-r, 7b-fc-r | 1b-fc-r rostered; 7b ceiling — NO row |
 | xLAM | 2 | 1B-fc-r, 3B-fc-r | both rostered |
-| Yi | 1.5 | 6B, 9B (Chat) | 6B rostered; 9B ceiling — NO row |
+| Yi | 1.5 | 6B, 9B (Chat) | 6B/9B ceiling — NO rows |

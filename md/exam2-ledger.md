@@ -12,7 +12,7 @@ that level - the sum of pass times up to it; 128s PER LEVEL)
 | 5 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 349.1 |
 | 4 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 249.7 |
 | 3 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 196.9 |
-| 2 | gemma-4-e2b-it Q4_0 k=q4_0 v=q4_0 | 79.0 |
+| 2 | Qwen3-4B-Instruct-2507 Q4_0 k=q4_0 v=q4_0 | 92.5 |
 | 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.8 |
 | 0 | OLMo-2-0425-1B-Instruct Q4_0 k=q4_0 v=q4_0 | 1.4 |
 
@@ -26,6 +26,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
 | SmolLM2-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| SmolLM-135M-Instruct | - | (not measured) | - | - |
 | LFM2.5-230M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3-270m-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -45,10 +46,13 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2.5-1.2B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.2-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| MiniCPM-S-1B-sft | - | (not measured) | - | - |
+| granite-4.0-h-1b | - | (not measured) | - | - |
 | OLMo-2-0425-1B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 1.4 |
 | Qwen2.5-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-2-1b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-1.5B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 3.1 |
+| granite-4.0-1b | - | (not measured) | - | - |
 | Falcon3-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -85,7 +89,3 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-4B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3-4b-it | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.7 |
 | Qwen3.5-4B | 6 | Q4_0 | k=q4_0 v=q4_0 | 425.7 |
-| gemma-4-e2b-it | 2 | Q4_0 | k=q4_0 v=q4_0 | 79.0 |
-| gemma-3n-E2B-it | 1 | Q4_0 | k=q4_0 v=q4_0 | 10.2 |
-| Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| OLMoE-1B-7B-0924-Instruct | - | (not measured) | - | - |

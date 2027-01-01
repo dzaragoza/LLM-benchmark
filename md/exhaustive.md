@@ -11,11 +11,11 @@ the sum of its pass times, 128s PER LEVEL)
 | 12 | Ministral-3-3B-Instruct-2512 Q4_K_S k=q5_0 v=q4_1 | 879.9 |
 | 11 | Ministral-3-3B-Instruct-2512 Q5_K_S k=q5_0 v=f16 | 691.6 |
 | 10 | Ministral-3-3B-Instruct-2512 Q4_K_M k=q4_1 v=q4_0 | 509.7 |
-| 9 | gemma-4-e2b-it Q4_1 k=f16 v=q4_1 | 380.3 |
-| 8 | gemma-4-e2b-it Q5_0 k=q4_1 v=q5_0 | 53.0 |
-| 7 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
-| 6 | gemma-4-e2b-it Q5_0 k=q5_1 v=f16 | 46.1 |
-| 5 | gemma-4-e2b-it F16 k=f16 v=q4_0 | 39.1 |
+| 9 | Ministral-3-3B-Instruct-2512 Q4_0 k=q8_0 v=q8_0 | 457.6 |
+| 8 | granite-4.1-3b Q5_K_S k=q5_1 v=iq4_nl | 358.3 |
+| 7 | granite-4.1-3b Q5_0 k=q5_1 v=q4_0 | 290.0 |
+| 6 | granite-3.0-2b-instruct Q3_K_S k=f16 v=q5_0 | 138.7 |
+| 5 | gemma-2-2b-it Q4_0 k=iq4_nl v=q5_0 | 95.4 |
 | 4 | Qwen2.5-0.5B-Instruct Q3_K_S k=q8_0 v=q5_1 | 4.6 |
 | 3 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=f16 | 2.6 |
 | 2 | Qwen2.5-0.5B-Instruct Q3_K_M k=f16 v=q4_1 | 1.9 |
@@ -32,6 +32,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
 | SmolLM2-135M-Instruct | 0 | Q3_K_S | k=q4_1 v=q8_0 | 0.3 |
+| SmolLM-135M-Instruct | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | LFM2.5-230M | 2 | Q5_0 | k=q5_0 v=q8_0 | 2.2 |
 | gemma-3-270m-it | 0 | Q8_0 | k=f16 v=q8_0 | 0.3 |
 | granite-4.0-350m | 2 | Q6_K | k=f16 v=iq4_nl | 7.6 |
@@ -51,10 +52,13 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2.5-1.2B-Instruct | 0 | Q3_K_M | k=q4_0 v=q8_0 | 6.1 |
 | Llama-3.2-1B-Instruct | 2 | Q4_1 | k=f16 v=q5_1 | 4.2 |
 | MiniCPM-1B-sft | 3 | Q5_1 | k=q4_0 v=q5_1 | 10.8 |
+| MiniCPM-S-1B-sft | -1 | Q2_K | k=f16 v=f16 | 0.0 |
+| granite-4.0-h-1b | 5 | Q5_0 | k=q5_0 v=iq4_nl | 456.4 |
 | OLMo-2-0425-1B-Instruct | 1 | Q4_K_M | k=iq4_nl v=q5_0 | 2.8 |
 | Qwen2.5-1.5B-Instruct | 3 | Q5_0 | k=f16 v=q4_0 | 43.8 |
 | xLAM-2-1b-fc-r | 2 | Q5_1 | k=f16 v=f16 | 9.8 |
 | Falcon-H1-1.5B-Instruct | 4 | Q3_K_S | k=f16 v=q8_0 | 114.4 |
+| granite-4.0-1b | -1 | Q2_K | k=f16 v=f16 | 0.0 |
 | Falcon3-1B-Instruct | 1 | Q4_1 | k=q5_0 v=q5_1 | 19.4 |
 | SmolLM-1.7B-Instruct | 0 | Q5_K_M | k=q4_1 v=q5_1 | 7.2 |
 | SmolLM2-1.7B-Instruct | 2 | Q4_K_S | k=q5_1 v=q4_0 | 29.0 |
@@ -91,7 +95,3 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
 | Qwen3.5-4B | - | (not measured) | - | - |
-| gemma-4-e2b-it | 9 | Q4_1 | k=f16 v=q4_1 | 380.3 |
-| gemma-3n-E2B-it | - | (not measured) | - | - |
-| Yi-1.5-6B-Chat | - | (not measured) | - | - |
-| OLMoE-1B-7B-0924-Instruct | - | (not measured) | - | - |

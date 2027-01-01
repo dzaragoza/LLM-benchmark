@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 5
+CONTRACT_VERSION = 6
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -585,6 +585,54 @@ def _writer_value_matches(value: Any, expected: Any) -> bool:
             return bool(expected) and int(value) == expected[0]
         return _numeric_ids(value) == expected
     return value == expected
+
+
+def install_tied_embedding_contract() -> None:
+    """Materialize a missing token embedding when the source ties it to output."""
+    import logging
+
+    from conversion import ModelBase
+
+    if getattr(ModelBase, "_tied_embedding_contract_installed", False):
+        return
+    ModelBase._tied_embedding_contract_installed = True
+    original_prepare = ModelBase.prepare_tensors
+    original_modify = ModelBase.modify_tensors
+    logger = logging.getLogger(__name__)
+    pending_attr = "_source_contract_tied_embedding_pending"
+
+    def checked_prepare(self: Any, *args: Any, **kwargs: Any) -> Any:
+        result = original_prepare(self, *args, **kwargs)
+        tied = self.hparams.get("tie_word_embeddings", True)
+        _contract(
+            "pre",
+            "convert.tie_word_embeddings_bool",
+            isinstance(tied, bool),
+            f"tie_word_embeddings must be boolean, got {tied!r}",
+        )
+        has_token_embedding = any(
+            self.tensor_map.get_name(name, try_suffixes=(".weight", ".bias"))
+            == "token_embd.weight"
+            for name in self.model_tensors
+        )
+        setattr(self, pending_attr, tied and not has_token_embedding)
+        return result
+
+    def checked_modify(self: Any, *args: Any, **kwargs: Any) -> Any:
+        results = list(original_modify(self, *args, **kwargs))
+        if not getattr(self, pending_attr, False):
+            return results
+        names = {name for name, _data in results}
+        if "output.weight" not in names or "token_embd.weight" in names:
+            return results
+        data = next(data for name, data in results if name == "output.weight")
+        results.append(("token_embd.weight", data))
+        setattr(self, pending_attr, False)
+        logger.info("duplicated output.weight as token_embd.weight for tied embeddings")
+        return results
+
+    ModelBase.prepare_tensors = checked_prepare
+    ModelBase.modify_tensors = checked_modify
 
 
 def install_writer_contract(source_dir: str) -> None:

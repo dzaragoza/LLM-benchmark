@@ -25,28 +25,34 @@ is checked. Corrections welcome — this file is the single source of truth.
    able to convert and serve the checkpoint (this is what excludes e.g. the
    RWKV G1 series). The runtime version is fixed for cross-model
    comparability and is not changed to admit a model.
-6. **Within the parameter ceiling.** Currently ≤ 6.919B params (the ceiling
-   is the 64th smallest passing model, OLMoE-1B-7B-0924-Instruct; it moves only
-   when the qualifying pool changes; every move is recorded).
-7. **Gated is NOT a rejection.** A gated license just means signing in /
+6. **Required quant support.** Every roster model must convert and serve both
+   evaluated cells: `Q4_0` weights with `q4_0`/`q4_0` K/V and `Q5_0` weights
+   with `q5_0`/`q5_0` K/V. Legacy q4_0/q5_0 K/V requires an attention head
+   dimension divisible by 32. A model that cannot run a required cell is
+   excluded; the benchmark never substitutes another quant.
+   `granite-3b-code-instruct-128k` fails this rule because its head dimension
+   is 80.
+7. **Within the parameter ceiling.** Currently ≤ 4.66B params (the ceiling
+   is the 64th smallest passing model, Qwen3.5-4B; it moves only when the
+   qualifying pool changes; every move is recorded).
+8. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are
    eligible (several rostered models are gated).
-8. **No measured -1.** A model scoring -1 is excluded because we cannot
-   guarantee that the model is working properly, so it is not considered in
-   the roster. The rejection and its replacement are recorded in
-   `md/all_models.md`.
+9. **Measured -1 is NOT a rejection.** Earlier measured-fail exclusions are
+   reversed. A model stays eligible when it passes criteria 1–8; its
+   historical scores remain in the ledgers and `md/all_models.md`.
 
 ## Roster shape
 
-9. **Fixed size: 64 models**, the smallest-parameter models that pass criteria
-   1–8, sorted by params ascending. `md/models.md` is exactly this set;
-   `md/all_models.md` registers every considered model/variant/repo with its
-   pass/fail verdict against these criteria.
+10. **Fixed size: 64 models**, the smallest-parameter models that pass criteria
+    1–9, sorted by params ascending. `md/models.md` is exactly this set;
+    `md/all_models.md` registers every considered model/variant/repo with its
+    pass/fail verdict against these criteria.
 
 ## Process rules
 
-10. **git pull first** at the start of every session (stale checkouts silently
-   run old specs — this is how a run once skipped a freshly added model).
-11. **Commands verbatim** — full arguments, copy-paste runnable.
-12. **Rejections are recorded, not deleted** — with the reason, in
+11. **git pull first** at the start of every session (stale checkouts silently
+    run old specs — this is how a run once skipped a freshly added model).
+12. **Commands verbatim** — full arguments, copy-paste runnable.
+13. **Rejections are recorded, not deleted** — with the reason, in
     `md/all_models.md`.

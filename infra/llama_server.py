@@ -107,6 +107,8 @@ def start_server(
     cmd = [server, "-m", model_path, "--port", str(port)] + list(LOG_VERBOSITY_ARGS)
     if extra_args:
         cmd += list(extra_args)
+    if any(arg.split("=", 1)[0] in {"-fa", "--fa"} for arg in cmd):
+        raise ValueError("Flash Attention is disabled for benchmark launches")
     if log_path:
         log_fh = open(log_path, "wb")
         try:

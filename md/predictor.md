@@ -17,11 +17,12 @@ one frontier result can dominate it.
 
 The metadata snapshot has 64 roster models. The backtests below are the frozen
 pre-swap results: they used the 52 nonnegative labels available at predictor
-creation (12 were unmeasured then). The current post-swap snapshot also has 52
-nonnegative labels and 12 unmeasured models, but the OLMoE swap changed one
-labeled entry and one unmeasured entry; a fresh backtest will not reproduce the
-frozen table. Newer anchors are tracked in [analysis.md](analysis.md#4-predictor-match).
-Negative labels are excluded from fitting. The target is the ledger's per-model
+creation (12 were unmeasured then). The current roster snapshot has 52
+nonnegative labels, 9 unmeasured models, and 3 negative labels. The latest
+roster swap changed the labeled and unmeasured sets, so a fresh backtest will
+not reproduce the frozen table. Newer anchors are tracked in
+[analysis.md](analysis.md#4-predictor-match). Negative labels are excluded from
+fitting. The target is the ledger's per-model
 maximum, not a claim that every possible quant/KV cell has already been tried.
 
 ## Data boundary
@@ -40,11 +41,11 @@ scores/results, quant and KV choices, memory, timing, downloads, likes,
 separately from the ledger so fitting cannot accidentally read a label as a
 feature.
 
-Coverage is explicit: 56/64 models have core architecture fields and 51/64 have
-RoPE theta. Public configs remain unavailable for `gemma-3-270m-it`,
-`gemma-2b-it`, and `gemma-3n-E2B-it`; their predictions carry warnings. Provide
-those `config.json` contents or make them publicly readable to improve
-coverage.
+Coverage is explicit: 57/64 models have core architecture fields and head
+dimension, 56/64 have intermediate size, and 51/64 have RoPE theta. Public
+configs remain unavailable for `gemma-3-270m-it` and `gemma-2b-it`; their
+predictions carry warnings. Provide those `config.json` contents or make them
+publicly readable to improve coverage.
 
 ## Validation and current limits
 

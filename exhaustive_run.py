@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic exam2 sweep with strict chain and elevator grading.
 
-Each roster model runs once with model quant Q4_0 and K/V quants
-q4_0/q4_0. State, answers, logs, and ledger are separate from exam1.
+Each roster model runs two matched cells: Q4_0/q4_0/q4_0 and
+Q5_0/q5_0/q5_0. State, answers, logs, and ledger are separate from exam1.
 Levels retain the flat 128s timer and resumable histories.
 """
 
@@ -31,7 +31,11 @@ from bench.exam2 import (
     elevator_prompt,
     score_exam,
 )
-LADDER = ["Q4_0"]
+QUANT_CELLS = [
+    ("Q4_0", "q4_0", "q4_0"),
+    ("Q5_0", "q5_0", "q5_0"),
+]
+LADDER = [rung for rung, _k, _v in QUANT_CELLS]
 
 # --- the entropy source: real randomness, never pseudorandom -------------
 
@@ -61,15 +65,18 @@ def entropy_bits(n: int) -> int:
     return val
 
 
-KV_LADDER = ["q4_0"]
-PICK_BITS = 6
+PICK_BITS = 7
+
+
+def kv_cells(rung: str) -> list[tuple[str, str]]:
+    return [(k, v) for candidate, k, v in QUANT_CELLS if candidate == rung]
 
 
 def the_pool() -> list[tuple[str, str]]:
-    """Return the 64 model/Q4_0 pairs in deterministic roster order.
+    """Return the 128 model/weight-quant pairs in deterministic roster order.
 
-    Every pair has exactly one K/V cell: q4_0/q4_0. There is no size
-    gate; launch failures remain honest candidate results."""
+    Every pair has exactly one matched K/V cell. There is no size gate;
+    launch failures remain honest candidate results."""
     from bench.roster import dyadic_picks
 
     pool: list[tuple[str, str]] = []
@@ -372,7 +379,7 @@ def run_pair(
     port: int,
     budget_s: float,
 ) -> None:
-    """Run one Q4_0/q4_0/q4_0 candidate with resumable exam2 history."""
+    """Run one model rung and its matched K/V cell with resumable history."""
     from bench.exam2 import bell_window
     from bench.roster import dyadic_picks
 
@@ -397,8 +404,7 @@ def run_pair(
     # expensive part); the author's audit caught the ordering.
     work_early = [
         (k, v)
-        for k in KV_LADDER
-        for v in KV_LADDER
+        for k, v in kv_cells(rung)
         if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), budget_s)
     ]
     if not work_early:
@@ -408,16 +414,15 @@ def run_pair(
 
     gguf = _acquire(fam, rung, models_dir)
     if not gguf:
-        for k in KV_LADDER:
-            for v in KV_LADDER:
-                key = exhaustive.cand_key(fam, rung, k, v)
-                if key not in candidates:
-                    candidates[key] = {
-                        "_launch": {
-                            "status": "failed",
-                            "detail": _last_acquire_error.get("detail", "")[:100],
-                        }
+        for k, v in kv_cells(rung):
+            key = exhaustive.cand_key(fam, rung, k, v)
+            if key not in candidates:
+                candidates[key] = {
+                    "_launch": {
+                        "status": "failed",
+                        "detail": _last_acquire_error.get("detail", "")[:100],
                     }
+                }
         save()
         _ACTIVE_FAMILY[0] = ""
         return
@@ -425,11 +430,10 @@ def run_pair(
     size_gib = round(os.path.getsize(gguf) / (2**30), 3)
     print(f"  [2] {rung}: measured {size_gib:.2f} GiB on disk")
     if size_gib > hf_download.DEVICE_LIMIT_GIB:
-        for k in KV_LADDER:
-            for v in KV_LADDER:
-                key = exhaustive.cand_key(fam, rung, k, v)
-                if key not in candidates:
-                    candidates[key] = {"_launch": {"status": "failed", "detail": "too large"}}
+        for k, v in kv_cells(rung):
+            key = exhaustive.cand_key(fam, rung, k, v)
+            if key not in candidates:
+                candidates[key] = {"_launch": {"status": "failed", "detail": "too large"}}
         save()
         _ACTIVE_FAMILY[0] = ""
         return
@@ -440,16 +444,15 @@ def run_pair(
     # budget (the derivation's needs_rerun)
     def work_list(budget: float) -> list:
         w = []
-        for k in KV_LADDER:
-            for v in KV_LADDER:
-                key = exhaustive.cand_key(fam, rung, k, v)
-                hist = candidates.get(key, {})
-                if exhaustive.needs_rerun(hist, budget):
-                    w.append((k, v, key, hist))
+        for k, v in kv_cells(rung):
+            key = exhaustive.cand_key(fam, rung, k, v)
+            hist = candidates.get(key, {})
+            if exhaustive.needs_rerun(hist, budget):
+                w.append((k, v, key, hist))
         return w
 
     work = work_list(budget_s)
-    n_settled = len(KV_LADDER) ** 2 - len(work)
+    n_settled = len(kv_cells(rung)) - len(work)
     print(
         f"[exam2] {len(work)} candidates need work under {budget_s:g}s "
         f"({n_settled} settled from history)"
@@ -457,7 +460,7 @@ def run_pair(
 
     print("0", end="", flush=True)
     n = 0
-    n_ladder = len(KV_LADDER)
+    n_ladder = len(kv_cells(rung))
     try:
         for k, v, key, hist in work:
             _run_combo(fam, rung, k, v, gguf, ctx, models_dir, port, budget_s, hist, state)
@@ -822,7 +825,7 @@ def _est_size_gib_of(r: dict[str, Any]) -> float | None:
 
 
 def main(on_progress: Any = None, walker_seed: int = 1) -> None:
-    """Run every roster model once with Q4_0/q4_0/q4_0 and flat 128s levels."""
+    """Run every roster model in both matched quant cells with flat 128s levels."""
     import socket
 
     _orig_getaddrinfo = socket.getaddrinfo
@@ -838,8 +841,8 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
     port = int(os.environ.get("EXHAUSTIVE_PORT", "8210"))
 
     print(
-        "[exam2] the deterministic sweep: 64 models, "
-        "Q4_0/q4_0/q4_0, flat per-level timer 128s"
+        "[exam2] the deterministic sweep: 64 models, 128 matched cells "
+        "(Q4_0/q4_0/q4_0 and Q5_0/q5_0/q5_0), flat per-level timer 128s"
     )
 
     st = exhaustive.load_state(EXHAUSTIVE_STATE_FILE)
@@ -875,8 +878,7 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
             # skip: every candidate settled at 128 already?
             work = [
                 (k, v)
-                for k in KV_LADDER
-                for v in KV_LADDER
+                for k, v in kv_cells(rung)
                 if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), 128.0)
             ]
             if not work:
