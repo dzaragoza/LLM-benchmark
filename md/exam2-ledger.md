@@ -8,6 +8,8 @@ that level - the sum of pass times up to it; 128s PER LEVEL)
 
 | score | candidate | cumulative time (s) |
 |---|---|---|
+| 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.7 |
+| 0 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 2.0 |
 
 ## the per-model best (t=128s)
 
@@ -47,7 +49,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Llama-3.2-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.0-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.1-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| xLAM-1b-fc-r | - | (not measured) | - | - |
+| xLAM-1b-fc-r | 1 | Q4_0 | k=q4_0 v=q4_0 | 3.7 |
 | MiniCPM-S-1B-sft | - | (not measured) | - | - |
 | MiniCPM-1B-sft | - | (not measured) | - | - |
 | granite-4.0-h-1b | - | (not measured) | - | - |
