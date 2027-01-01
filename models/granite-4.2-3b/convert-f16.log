@@ -391,7 +391,192 @@ INFO:gguf.vocab:Setting special token type bos to 100283
 INFO:gguf.vocab:Setting special token type eos to 100257
 INFO:gguf.vocab:Setting special token type unk to 100269
 INFO:gguf.vocab:Setting special token type pad to 100257
+INFO:gguf.vocab:Setting chat_template to {%- macro tool_to_json(tool) -%}
+    {%- set ns_tool = namespace(first=true) -%}
+    {{- '{' -}}
+    {%- for k, v in tool.items() -%}
+        {%- if k != 'defer_loading' and k != 'strict' -%}
+            {%- if not ns_tool.first -%}{{- ', ' -}}{%- endif -%}
+            {%- set ns_tool.first = false -%}
+            {{- '"' ~ k ~ '": ' ~ (v | tojson(ensure_ascii=False)) -}}
+        {%- endif -%}
+    {%- endfor -%}
+    {{- '}' -}}
+{%- endmacro -%}
+{%- set enable_thinking = enable_thinking if enable_thinking is defined else True %}
+{%- set low_effort = low_effort if low_effort is defined else False %}
+{%- if reasoning_effort is defined and reasoning_effort is not none %}
+    {%- set low_effort = reasoning_effort == "low" %}
+{%- endif %}
+{%- set truncate_history_thinking = truncate_history_thinking if truncate_history_thinking is defined else True %}
+
+{%- set ns = namespace(last_user_idx = -1) %}
+{%- set loop_messages = messages %}
+{%- for m in loop_messages %}
+  {%- if m["role"] == "user" %}
+    {%- set ns.last_user_idx = loop.index0 %}
+  {%- endif %}
+{%- endfor %}
+
+{%- if messages[0]["role"] == "system" %}
+    {%- set system_message = messages[0]["content"] %}
+    {%- set loop_messages = messages[1:] %}
+{%- else %}
+    {%- set system_message = "" %}
+    {%- set loop_messages = messages %}
+{%- endif %}
+{%- if not tools is defined %}
+    {%- set tools = [] %}
+{%- endif %}
+{# Recompute last_user_idx relative to loop_messages after handling system #}
+{%- set ns = namespace(last_user_idx = -1) %}
+{%- for m in loop_messages %}
+  {%- if m["role"] == "user" %}
+    {%- set ns.last_user_idx = loop.index0 %}
+  {%- endif %}
+{%- endfor %}
+{%- if system_message is defined %}
+    {{- "<|im_start|>system\n" + system_message }}
+{%- else %}
+    {%- if tools is iterable and tools | length > 0 %}
+        {{- "<|im_start|>system\n" }}
+    {%- endif %}
+{%- endif %}
+{%- if tools is iterable and tools | length > 0 %}
+    {%- if system_message is defined and system_message | length > 0 %}
+        {{- "\n\n" }}
+    {%- endif %}
+    {{- "# Tools\n\nYou have access to the following functions:\n\n" }}
+    {{- "<tools>" }}
+    {%- for tool in tools %}
+        {%- if tool.function is defined %}
+            {%- set tool = tool.function %}
+        {%- endif %}
+        {%- if tool.defer_loading is not defined or not tool.defer_loading %}
+            {{- '\n' ~ tool_to_json(tool) }}
+        {%- endif %}
+    {%- endfor %}
+    {{- "\n</tools>" }}
+
+    {{- '\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>' }}
+{%- endif %}
+
+
+{%- if system_message is defined %}
+    {{- '<|im_end|>\n' }}
+{%- else %}
+    {%- if tools is iterable and tools | length > 0 %}
+        {{- '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+
+{%- for message in loop_messages %}
+    {%- if message.role == "assistant" %}
+        {# Add reasoning content in to content field for unified processing below. #}
+        {%- if message.reasoning_content is defined and message.reasoning_content is string and message.reasoning_content | trim | length > 0 %}
+            {%- set content = "<think>\n" ~ message.reasoning_content ~ "\n</think>\n" ~ (message.content | default('', true)) %}
+        {%- else %}
+            {%- set content = message.content | default('', true) %}
+            {%- if content is string -%}
+                {# Allow downstream logic to to take care of broken thought, only handle coherent reasoning here. #}
+                {%- if '<think>' not in content and '</think>' not in content -%}
+                    {%- set content = "<think></think>" ~ content -%}
+                {%- endif -%}
+            {%- else -%}
+                {%- set content = content -%}
+            {%- endif -%}
+        {%- endif %}
+        {%- if message.tool_calls is defined and message.tool_calls is iterable and message.tool_calls | length > 0 %}
+            {# Assistant message has tool calls. #}
+            {{- '<|im_start|>assistant\n' }}
+                {%- set include_content = not (truncate_history_thinking and loop.index0 < ns.last_user_idx) %}
+                {%- if content is string and content | trim | length > 0 %}
+                    {%- if include_content %}
+                        {{- (content | trim) ~ '\n' -}}
+                    {%- else %}
+                        {%- set c = (content | string) %}
+                        {%- if '</think>' in c %}
+                            {# Keep only content after the last closing think. Also generation prompt causes this. #}
+                            {%- set c = c.split('</think>')[-1] %}
+                        {%- elif '<think>' in c %}
+                            {# If <think> was opened but never closed, drop the trailing think segment #}
+                            {%- set c = c.split('<think>')[0] %}
+                        {%- endif %}
+                        {%- set c = "<think></think>" ~ c | trim %}
+                        {%- if c | length > 0 %}
+                            {{- c ~ '\n' -}}
+                        {%- endif %}
+                    {%- endif %}
+                {%- else %}
+                    {{- "<think></think>" -}}
+                {%- endif %}
+                {%- for tool_call in message.tool_calls %}
+                    {%- if tool_call.function is defined %}
+                        {%- set tool_call = tool_call.function %}
+                    {%- endif %}
+                    {{- '<tool_call>\n<function=' ~ tool_call.name ~ '>\n' -}}
+                        {%- if tool_call.arguments is defined %}
+                            {%- for args_name, args_value in tool_call.arguments|items %}
+                                {{- '<parameter=' ~ args_name ~ '>\n' -}}
+                                    {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}
+                                {{- args_value ~ '\n</parameter>\n' -}}
+                            {%- endfor %}
+                        {%- endif %}
+                    {{- '</function>\n</tool_call>\n' -}}
+                {%- endfor %}
+                {{- '<|im_end|>\n' }}
+        {%- else %}
+            {# Assistant message doesn't have tool calls. #}
+            {%- if not (truncate_history_thinking and loop.index0 < ns.last_user_idx) %}
+                {{- '<|im_start|>assistant\n' ~ (content | default('', true) | string | trim) ~ '<|im_end|>\n' }}
+            {%- else %}
+                {%- set c = (content | default('', true) | string) %}
+                {%- if '<think>' in c and '</think>' in c %}
+                    {%- set c = "<think></think>" ~ c.split('</think>')[-1] %}
+                {%- endif %}
+                {%- set c = c | trim %}
+                {%- if c | length > 0 %}
+                    {{- '<|im_start|>assistant\n' ~ c ~ '<|im_end|>\n' }}
+                {%- else %}
+                    {{- '<|im_start|>assistant\n<|im_end|>\n' }}
+                {%- endif %}
+            {%- endif %}
+        {%- endif %}
+    {%- elif message.role == "user" or message.role == "system" %}
+        {{- '<|im_start|>' + message.role + '\n' }}
+        {%- set content = message.content | string %}
+        {%- if message.role == "user" and loop.index0 == ns.last_user_idx and low_effort %}
+            {{- content + '\n\n{reasoning effort: low}' }}
+        {%- else %}
+            {{- content }}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.previtem and loop.previtem.role != "tool" %}
+            {{- '<|im_start|>user\n' }}
+        {%- endif %}
+        {{- '<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>\n' }}
+        {%- if not loop.last and loop.nextitem.role != "tool" %}
+            {{- '<|im_end|>\n' }}
+        {%- elif loop.last %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- else %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endfor %}
+
+{%- if add_generation_prompt %}
+    {%- if enable_thinking %}
+        {{- '<|im_start|>assistant\n<think>\n' }}
+    {%- else %}
+        {{- '<|im_start|>assistant\n<think></think>' }}
+    {%- endif %}
+{%- endif %}
+
 INFO:gguf.gguf_writer:Writing the following files:
 INFO:gguf.gguf_writer:models/granite-4.2-3b/granite-4.2-3b-f16.gguf: n_tensors = 363, total_size = 7.3G
-Writing:   0%|          | 0.00/7.32G [00:00<?, ?byte/s]Writing:   7%|▋         | 514M/7.32G [00:00<00:10, 651Mbyte/s]Writing:  14%|█▍        | 1.03G/7.32G [00:01<00:09, 666Mbyte/s]Writing:  15%|█▌        | 1.11G/7.32G [00:01<00:09, 661Mbyte/s]Writing:  16%|█▌        | 1.18G/7.32G [00:01<00:09, 654Mbyte/s]Writing:  17%|█▋        | 1.27G/7.32G [00:01<00:09, 653Mbyte/s]Writing:  18%|█▊        | 1.34G/7.32G [00:02<00:09, 650Mbyte/s]Writing:  19%|█▉        | 1.43G/7.32G [00:02<00:09, 649Mbyte/s]Writing:  20%|██        | 1.50G/7.32G [00:02<00:09, 646Mbyte/s]Writing:  22%|██▏       | 1.58G/7.32G [00:02<00:08, 645Mbyte/s]Writing:  23%|██▎       | 1.65G/7.32G [00:02<00:08, 642Mbyte/s]Writing:  24%|██▍       | 1.74G/7.32G [00:02<00:08, 643Mbyte/s]Writing:  25%|██▍       | 1.81G/7.32G [00:02<00:08, 639Mbyte/s]Writing:  26%|██▌       | 1.90G/7.32G [00:02<00:08, 642Mbyte/s]Writing:  27%|██▋       | 1.97G/7.32G [00:03<00:08, 638Mbyte/s]Writing:  28%|██▊       | 2.06G/7.32G [00:03<00:08, 641Mbyte/s]Writing:  29%|██▉       | 2.13G/7.32G [00:03<00:08, 636Mbyte/s]Writing:  30%|███       | 2.21G/7.32G [00:03<00:07, 639Mbyte/s]Writing:  31%|███       | 2.28G/7.32G [00:03<00:07, 638Mbyte/s]Writing:  32%|███▏      | 2.37G/7.32G [00:03<00:07, 638Mbyte/s]Writing:  33%|███▎      | 2.44G/7.32G [00:03<00:07, 626Mbyte/s]Writing:  35%|███▍      | 2.53G/7.32G [00:03<00:07, 622Mbyte/s]Writing:  35%|███▌      | 2.60G/7.32G [00:04<00:07, 606Mbyte/s]Writing:  37%|███▋      | 2.68G/7.32G [00:04<00:07, 611Mbyte/s]Writing:  38%|███▊      | 2.76G/7.32G [00:04<00:07, 606Mbyte/s]Writing:  39%|███▉      | 2.84G/7.32G [00:04<00:07, 611Mbyte/s]Writing:  40%|███▉      | 2.91G/7.32G [00:04<00:07, 603Mbyte/s]Writing:  41%|████      | 3.00G/7.32G [00:04<00:07, 611Mbyte/s]Writing:  42%|████▏     | 3.07G/7.32G [00:04<00:06, 610Mbyte/s]Writing:  43%|████▎     | 3.16G/7.32G [00:04<00:06, 613Mbyte/s]Writing:  44%|████▍     | 3.23G/7.32G [00:05<00:06, 609Mbyte/s]Writing:  45%|████▌     | 3.31G/7.32G [00:05<00:06, 612Mbyte/s]Writing:  46%|████▌     | 3.38G/7.32G [00:05<00:06, 605Mbyte/s]Writing:  47%|████▋     | 3.47G/7.32G [00:05<00:06, 609Mbyte/s]Writing:  48%|████▊     | 3.54G/7.32G [00:05<00:06, 600Mbyte/s]Writing:  50%|████▉     | 3.63G/7.32G [00:05<00:06, 607Mbyte/s]Writing:  51%|█████     | 3.70G/7.32G [00:05<00:05, 604Mbyte/s]Writing:  52%|█████▏    | 3.79G/7.32G [00:05<00:05, 607Mbyte/s]Writing:  53%|█████▎    | 3.86G/7.32G [00:06<00:05, 604Mbyte/s]Writing:  54%|█████▍    | 3.94G/7.32G [00:06<00:05, 611Mbyte/s]Writing:  55%|█████▍    | 4.01G/7.32G [00:06<00:05, 610Mbyte/s]Writing:  56%|█████▌    | 4.10G/7.32G [00:06<00:05, 614Mbyte/s]Writing:  57%|█████▋    | 4.17G/7.32G [00:06<00:05, 609Mbyte/s]Writing:  58%|█████▊    | 4.26G/7.32G [00:06<00:05, 611Mbyte/s]Writing:  59%|█████▉    | 4.33G/7.32G [00:06<00:04, 609Mbyte/s]Writing:  60%|██████    | 4.41G/7.32G [00:07<00:04, 610Mbyte/s]Writing:  61%|██████▏   | 4.49G/7.32G [00:07<00:04, 605Mbyte/s]Writing:  62%|██████▏   | 4.57G/7.32G [00:07<00:04, 608Mbyte/s]Writing:  63%|██████▎   | 4.64G/7.32G [00:07<00:04, 603Mbyte/s]Writing:  65%|██████▍   | 4.73G/7.32G [00:07<00:04, 614Mbyte/s]Writing:  66%|██████▌   | 4.80G/7.32G [00:07<00:04, 620Mbyte/s]Writing:  67%|██████▋   | 4.89G/7.32G [00:07<00:03, 626Mbyte/s]Writing:  68%|██████▊   | 4.96G/7.32G [00:07<00:03, 627Mbyte/s]Writing:  69%|██████▉   | 5.04G/7.32G [00:08<00:03, 632Mbyte/s]Writing:  70%|██████▉   | 5.11G/7.32G [00:08<00:03, 633Mbyte/s]Writing:  71%|███████   | 5.20G/7.32G [00:08<00:03, 634Mbyte/s]Writing:  72%|███████▏  | 5.27G/7.32G [00:08<00:03, 634Mbyte/s]Writing:  73%|███████▎  | 5.36G/7.32G [00:08<00:03, 635Mbyte/s]Writing:  74%|███████▍  | 5.43G/7.32G [00:08<00:02, 635Mbyte/s]Writing:  75%|███████▌  | 5.52G/7.32G [00:08<00:02, 636Mbyte/s]Writing:  76%|███████▋  | 5.59G/7.32G [00:08<00:02, 636Mbyte/s]Writing:  78%|███████▊  | 5.67G/7.32G [00:09<00:02, 638Mbyte/s]Writing:  78%|███████▊  | 5.74G/7.32G [00:09<00:02, 637Mbyte/s]Writing:  80%|███████▉  | 5.83G/7.32G [00:09<00:02, 638Mbyte/s]Writing:  81%|████████  | 5.90G/7.32G [00:09<00:02, 637Mbyte/s]Writing:  82%|████████▏ | 5.99G/7.32G [00:09<00:02, 638Mbyte/s]Writing:  83%|████████▎ | 6.06G/7.32G [00:09<00:01, 638Mbyte/s]Writing:  84%|████████▍ | 6.15G/7.32G [00:09<00:01, 640Mbyte/s]Writing:  85%|████████▍ | 6.22G/7.32G [00:09<00:01, 638Mbyte/s]Writing:  86%|████████▌ | 6.30G/7.32G [00:10<00:01, 639Mbyte/s]Writing:  87%|████████▋ | 6.37G/7.32G [00:10<00:01, 635Mbyte/s]Writing:  88%|████████▊ | 6.46G/7.32G [00:10<00:01, 637Mbyte/s]Writing:  89%|████████▉ | 6.53G/7.32G [00:10<00:01, 634Mbyte/s]Writing:  90%|█████████ | 6.62G/7.32G [00:10<00:01, 637Mbyte/s]Writing:  91%|█████████▏| 6.69G/7.32G [00:10<00:00, 636Mbyte/s]Writing:  93%|█████████▎| 6.77G/7.32G [00:10<00:00, 638Mbyte/s]Writing:  94%|█████████▎| 6.85G/7.32G [00:10<00:00, 636Mbyte/s]Writing:  95%|█████████▍| 6.93G/7.32G [00:10<00:00, 638Mbyte/s]Writing:  96%|█████████▌| 7.00G/7.32G [00:11<00:00, 636Mbyte/s]Writing:  97%|█████████▋| 7.09G/7.32G [00:11<00:00, 638Mbyte/s]Writing:  98%|█████████▊| 7.16G/7.32G [00:11<00:00, 635Mbyte/s]Writing:  99%|█████████▉| 7.25G/7.32G [00:11<00:00, 638Mbyte/s]Writing: 100%|█████████▉| 7.32G/7.32G [00:11<00:00, 632Mbyte/s]Writing: 100%|██████████| 7.32G/7.32G [00:11<00:00, 630Mbyte/s]
+Writing:   0%|          | 0.00/7.32G [00:00<?, ?byte/s]Writing:   7%|▋         | 514M/7.32G [00:00<00:10, 650Mbyte/s]Writing:  14%|█▍        | 1.03G/7.32G [00:01<00:09, 661Mbyte/s]Writing:  15%|█▌        | 1.11G/7.32G [00:01<00:09, 658Mbyte/s]Writing:  16%|█▌        | 1.18G/7.32G [00:01<00:09, 654Mbyte/s]Writing:  17%|█▋        | 1.27G/7.32G [00:01<00:09, 655Mbyte/s]Writing:  18%|█▊        | 1.34G/7.32G [00:02<00:09, 652Mbyte/s]Writing:  19%|█▉        | 1.43G/7.32G [00:02<00:09, 652Mbyte/s]Writing:  20%|██        | 1.50G/7.32G [00:02<00:08, 647Mbyte/s]Writing:  22%|██▏       | 1.58G/7.32G [00:02<00:08, 649Mbyte/s]Writing:  23%|██▎       | 1.65G/7.32G [00:02<00:08, 642Mbyte/s]Writing:  24%|██▍       | 1.74G/7.32G [00:02<00:08, 647Mbyte/s]Writing:  25%|██▍       | 1.81G/7.32G [00:02<00:08, 641Mbyte/s]Writing:  26%|██▌       | 1.90G/7.32G [00:02<00:08, 648Mbyte/s]Writing:  27%|██▋       | 1.97G/7.32G [00:03<00:08, 644Mbyte/s]Writing:  28%|██▊       | 2.06G/7.32G [00:03<00:08, 650Mbyte/s]Writing:  29%|██▉       | 2.13G/7.32G [00:03<00:08, 642Mbyte/s]Writing:  30%|███       | 2.21G/7.32G [00:03<00:07, 647Mbyte/s]Writing:  31%|███       | 2.28G/7.32G [00:03<00:07, 643Mbyte/s]Writing:  32%|███▏      | 2.37G/7.32G [00:03<00:07, 649Mbyte/s]Writing:  33%|███▎      | 2.44G/7.32G [00:03<00:07, 645Mbyte/s]Writing:  35%|███▍      | 2.53G/7.32G [00:03<00:07, 649Mbyte/s]Writing:  35%|███▌      | 2.60G/7.32G [00:03<00:07, 646Mbyte/s]Writing:  37%|███▋      | 2.68G/7.32G [00:04<00:07, 652Mbyte/s]Writing:  38%|███▊      | 2.76G/7.32G [00:04<00:07, 646Mbyte/s]Writing:  39%|███▉      | 2.84G/7.32G [00:04<00:06, 649Mbyte/s]Writing:  40%|███▉      | 2.91G/7.32G [00:04<00:06, 643Mbyte/s]Writing:  41%|████      | 3.00G/7.32G [00:04<00:06, 649Mbyte/s]Writing:  42%|████▏     | 3.07G/7.32G [00:04<00:06, 647Mbyte/s]Writing:  43%|████▎     | 3.16G/7.32G [00:04<00:06, 651Mbyte/s]Writing:  44%|████▍     | 3.23G/7.32G [00:04<00:06, 647Mbyte/s]Writing:  45%|████▌     | 3.31G/7.32G [00:05<00:06, 650Mbyte/s]Writing:  46%|████▌     | 3.38G/7.32G [00:05<00:06, 646Mbyte/s]Writing:  47%|████▋     | 3.47G/7.32G [00:05<00:05, 650Mbyte/s]Writing:  48%|████▊     | 3.54G/7.32G [00:05<00:05, 646Mbyte/s]Writing:  50%|████▉     | 3.63G/7.32G [00:05<00:05, 650Mbyte/s]Writing:  51%|█████     | 3.70G/7.32G [00:05<00:05, 645Mbyte/s]Writing:  52%|█████▏    | 3.79G/7.32G [00:05<00:05, 650Mbyte/s]Writing:  53%|█████▎    | 3.86G/7.32G [00:05<00:05, 647Mbyte/s]Writing:  54%|█████▍    | 3.94G/7.32G [00:06<00:05, 651Mbyte/s]Writing:  55%|█████▍    | 4.01G/7.32G [00:06<00:05, 646Mbyte/s]Writing:  56%|█████▌    | 4.10G/7.32G [00:06<00:04, 651Mbyte/s]Writing:  57%|█████▋    | 4.17G/7.32G [00:06<00:04, 643Mbyte/s]Writing:  58%|█████▊    | 4.26G/7.32G [00:06<00:04, 649Mbyte/s]Writing:  59%|█████▉    | 4.33G/7.32G [00:06<00:04, 645Mbyte/s]Writing:  60%|██████    | 4.41G/7.32G [00:06<00:04, 651Mbyte/s]Writing:  61%|██████▏   | 4.49G/7.32G [00:06<00:04, 648Mbyte/s]Writing:  62%|██████▏   | 4.57G/7.32G [00:07<00:04, 650Mbyte/s]Writing:  63%|██████▎   | 4.64G/7.32G [00:07<00:04, 642Mbyte/s]Writing:  65%|██████▍   | 4.73G/7.32G [00:07<00:04, 647Mbyte/s]Writing:  66%|██████▌   | 4.80G/7.32G [00:07<00:03, 644Mbyte/s]Writing:  67%|██████▋   | 4.89G/7.32G [00:07<00:03, 650Mbyte/s]Writing:  68%|██████▊   | 4.96G/7.32G [00:07<00:03, 644Mbyte/s]Writing:  69%|██████▉   | 5.04G/7.32G [00:07<00:03, 650Mbyte/s]Writing:  70%|██████▉   | 5.11G/7.32G [00:07<00:03, 644Mbyte/s]Writing:  71%|███████   | 5.20G/7.32G [00:08<00:03, 649Mbyte/s]Writing:  72%|███████▏  | 5.27G/7.32G [00:08<00:03, 642Mbyte/s]Writing:  73%|███████▎  | 5.36G/7.32G [00:08<00:03, 648Mbyte/s]Writing:  74%|███████▍  | 5.43G/7.32G [00:08<00:02, 645Mbyte/s]Writing:  75%|███████▌  | 5.52G/7.32G [00:08<00:02, 650Mbyte/s]Writing:  76%|███████▋  | 5.59G/7.32G [00:08<00:02, 641Mbyte/s]Writing:  78%|███████▊  | 5.67G/7.32G [00:08<00:02, 647Mbyte/s]Writing:  78%|███████▊  | 5.74G/7.32G [00:08<00:02, 642Mbyte/s]Writing:  80%|███████▉  | 5.83G/7.32G [00:08<00:02, 648Mbyte/s]Writing:  81%|████████  | 5.90G/7.32G [00:09<00:02, 648Mbyte/s]Writing:  82%|████████▏ | 5.99G/7.32G [00:09<00:02, 651Mbyte/s]Writing:  83%|████████▎ | 6.06G/7.32G [00:09<00:01, 645Mbyte/s]Writing:  84%|████████▍ | 6.15G/7.32G [00:09<00:01, 651Mbyte/s]Writing:  85%|████████▍ | 6.22G/7.32G [00:09<00:01, 646Mbyte/s]Writing:  86%|████████▌ | 6.30G/7.32G [00:09<00:01, 650Mbyte/s]Writing:  87%|████████▋ | 6.37G/7.32G [00:09<00:01, 645Mbyte/s]Writing:  88%|████████▊ | 6.46G/7.32G [00:09<00:01, 650Mbyte/s]Writing:  89%|████████▉ | 6.53G/7.32G [00:10<00:01, 642Mbyte/s]Writing:  90%|█████████ | 6.62G/7.32G [00:10<00:01, 647Mbyte/s]Writing:  91%|█████████▏| 6.69G/7.32G [00:10<00:00, 644Mbyte/s]Writing:  93%|█████████▎| 6.77G/7.32G [00:10<00:00, 649Mbyte/s]Writing:  94%|█████████▎| 6.85G/7.32G [00:10<00:00, 648Mbyte/s]Writing:  95%|█████████▍| 6.93G/7.32G [00:10<00:00, 651Mbyte/s]Writing:  96%|█████████▌| 7.00G/7.32G [00:10<00:00, 649Mbyte/s]Writing:  97%|█████████▋| 7.09G/7.32G [00:10<00:00, 650Mbyte/s]Writing:  98%|█████████▊| 7.16G/7.32G [00:11<00:00, 646Mbyte/s]Writing:  99%|█████████▉| 7.25G/7.32G [00:11<00:00, 651Mbyte/s]Writing: 100%|█████████▉| 7.32G/7.32G [00:11<00:00, 642Mbyte/s]Writing: 100%|██████████| 7.32G/7.32G [00:11<00:00, 648Mbyte/s]
 INFO:hf-to-gguf:Model successfully exported to models/granite-4.2-3b/granite-4.2-3b-f16.gguf
