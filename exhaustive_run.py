@@ -723,6 +723,11 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
             s = exhaustive.score_under(hist, cut)
             rec[f"s{int(cut)}"] = s if s is not None else -1
             rec[f"t{int(cut)}"] = time_under(hist, cut)
+        cumulative = 0.0
+        rec["cum128"] = []
+        for level in range(rec["s128"] + 1):
+            cumulative += hist[level]["time_s"]
+            rec["cum128"].append(cumulative)
         rows.append(rec)
 
     def cand_str(r: dict[str, Any]) -> str:
@@ -734,10 +739,10 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         "## the score frontier (t=128s)",
         "",
         "for each score value, descending: the candidate that",
-        "reaches it the fastest (the smallest cumulative time -",
-        "the sum of its pass times, 128s PER LEVEL)",
+        "reaches that level fastest (the cumulative time through",
+        "that level - the sum of pass times up to it; 128s PER LEVEL)",
         "",
-        "| score | candidate | total time (s) |",
+        "| score | candidate | cumulative time (s) |",
         "|---|---|---|",
     ]
     max_s = max((r["s128"] for r in rows), default=-1)
@@ -746,8 +751,8 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         if not reach:
             lines.append(f"| {s} | - | - |")
             continue
-        fastest = min(reach, key=lambda r: (r["t128"], -r["s128"]))
-        lines.append(f"| {s} | {cand_str(fastest)} | {fastest['t128']:.1f} |")
+        fastest = min(reach, key=lambda r: (r["cum128"][s], -r["s128"]))
+        lines.append(f"| {s} | {cand_str(fastest)} | {fastest['cum128'][s]:.1f} |")
 
     lines += [
         "",
