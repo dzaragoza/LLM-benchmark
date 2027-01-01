@@ -69,7 +69,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Falcon-H1-3B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 5.6 |
 | Llama-3.2-3B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 5.4 |
 | Falcon3-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| granite-4.0-micro | - | (not measured) | - | - |
+| granite-4.0-micro | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.2 |
 | granite-4.1-3b | - | (not measured) | - | - |
 | granite-4.2-3b | - | (not measured) | - | - |
 | Phi-3-mini-4k-instruct | - | (not measured) | - | - |
