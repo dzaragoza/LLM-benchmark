@@ -237,196 +237,76 @@ INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-06
 INFO:hf-to-gguf:gguf: file type = 1
 INFO:hf-to-gguf:Set model quantization version
 INFO:hf-to-gguf:Set model tokenizer
-WARNING:gguf.vocab:Unknown separator token '<s>' in TemplateProcessing<pair>
-INFO:gguf.vocab:Adding 129794 merge(s).
-INFO:gguf.vocab:Setting special token type bos to 0
-INFO:gguf.vocab:Setting special token type eos to 1
-INFO:gguf.vocab:Setting special token type unk to 130074
-INFO:gguf.vocab:Setting special token type pad to 1
-INFO:gguf.vocab:Setting add_bos_token to False
-INFO:gguf.vocab:Setting add_sep_token to False
-INFO:gguf.vocab:Setting add_eos_token to False
-INFO:gguf.vocab:Setting chat_template to {{- bos_token }}{%- if tools %}
-    {%- set tool_definitions %}
-        {{- "# Tools\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
-        {%- for tool in tools %}
-            {{- "\n" }}
-            {{- tool | tojson(ensure_ascii=False) }}
-        {%- endfor %}
-        {{- '\n</tools>\n\nTool usage guidelines:\n- You may call zero or more functions. If no function calls are needed, just answer normally and do not include any <function ... </function>.\n- When calling a function, return an XML object within <function ... </function> using:\n<function name="function-name"><param name="param-name">param-value</param></function>\n- param-value may be multi-line. If it contains <, & or newline characters, wrap it in a CDATA block: <param name="param-name"><![CDATA[...multi-line value...]]></param>' }}
-    {%- endset %}
-    
-    {{- '<|im_start|>system\n' }}
-    {%- if messages[0].role == 'system' %}
-        {%- if '<tool_def_sep>' in messages[0].content %}
-            {{- messages[0].content.replace('<tool_def_sep>', tool_definitions) }}
-        {%- else %}
-            {{- messages[0].content + '\n\n' + tool_definitions }}
-        {%- endif %}
-    {%- else %}
-        {{- tool_definitions.lstrip() }}
-    {%- endif %}
-    {{- '<|im_end|>\n' }}
-{%- else %}
-    {%- if messages[0].role == 'system' %}
-        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
-    {%- endif %}
-{%- endif %}
-{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
-{%- for message in messages[::-1] %}
-    {%- set index = (messages|length - 1) - loop.index0 %}
-    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
-        {%- set ns.multi_step_tool = false %}
-        {%- set ns.last_query_index = index %}
-    {%- endif %}
-{%- endfor %}
-{%- for message in messages %}
-    {%- if message.content is string %}
-        {%- set content = message.content %}
-    {%- else %}
-        {%- set content = '' %}
-    {%- endif %}
-    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
-        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
-    {%- elif message.role == "assistant" %}
-        {%- set reasoning_content = '' %}
-        {%- if message.reasoning_content is string %}
-            {%- set reasoning_content = message.reasoning_content %}
-        {%- else %}
-            {%- if '</think>' in content %}
-                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
-                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
-            {%- endif %}
-        {%- endif %}
-        
-        {%- if message.tool_calls %}
-            {%- set content_parts = content.split('<tool_sep>') %}
-            {%- set processed_content = content_parts[0] %}
-            {%- set tool_calls_count = message.tool_calls|length %}
-            {%- set tool_sep_count = content_parts|length - 1 %}
-            {%- set min_count = [tool_calls_count, tool_sep_count]|min %}
-            
-            {%- for i in range(1, content_parts|length) %}
-                {%- set tool_index = i - 1 %}
-                {%- if tool_index < tool_calls_count %}
-                    {%- set tool_call = message.tool_calls[tool_index] %}
-                    {%- if tool_call.function %}
-                        {%- set tool_call = tool_call.function %}
-                    {%- endif %}
-                    {%- set single_tool_xml %}
-                        {{- '<function name="' ~ tool_call.name ~ '">' }}
-                        {%- if tool_call.arguments %}
-                            {%- set args_dict = tool_call.arguments %}
-                            {%- for param_name, param_value in args_dict.items() %}
-                                {{- '<param name="' ~ param_name ~ '">' }}
-                                {%- if param_value is string and ('<' in param_value or '&' in param_value or '\n' in param_value) %}
-                                    {{- '<![CDATA[' + param_value + ']]>' }}
-                                {%- else %}
-                                    {{- param_value }}
-                                {%- endif %}
-                                {{- '</param>' }}
-                            {%- endfor %}
-                        {%- endif %}
-                        {{- '</function>' }}
-                    {%- endset %}
-                    {%- set processed_content = processed_content + single_tool_xml + content_parts[i] %}
-                {%- else %}
-                    {%- set processed_content = processed_content + content_parts[i] %}
-                {%- endif %}
-            {%- endfor %}
-            
-            {%- if tool_calls_count > tool_sep_count %}
-                {%- for remaining_index in range(tool_sep_count, tool_calls_count) %}
-                    {%- set tool_call = message.tool_calls[remaining_index] %}
-                    {%- if tool_call.function %}
-                        {%- set tool_call = tool_call.function %}
-                    {%- endif %}
-                    {%- set remaining_tool_xml %}
-                        {{- '<function name="' ~ tool_call.name ~ '">' }}
-                        {%- if tool_call.arguments %}
-                            {%- set args_dict = tool_call.arguments %}
-                            {%- for param_name, param_value in args_dict.items() %}
-                                {{- '<param name="' ~ param_name ~ '">' }}
-                                {%- if param_value is string and ('<' in param_value or '&' in param_value or '\n' in param_value) %}
-                                    {{- '<![CDATA[' + param_value + ']]>' }}
-                                {%- else %}
-                                    {{- param_value }}
-                                {%- endif %}
-                                {{- '</param>' }}
-                            {%- endfor %}
-                        {%- endif %}
-                        {{- '</function>' }}
-                    {%- endset %}
-                    {%- set processed_content = processed_content + remaining_tool_xml %}
-                {%- endfor %}
-            {%- endif %}
-            
-            {%- set content = processed_content %}
-        {%- endif %}
-        
-        {%- if loop.index0 > ns.last_query_index %}
-            {%- if reasoning_content %}
-                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
-            {%- else %}
-                {{- '<|im_start|>' + message.role + '\n' + content }}
-            {%- endif %}
-        {%- else %}
-            {{- '<|im_start|>' + message.role + '\n' + content }}
-        {%- endif %}
-        
-        {%- if message.tool_calls and not has_tool_sep %}
-            {%- for tool_call in message.tool_calls %}
-                {%- if (loop.first and content) or (not loop.first) %}
-                    {{- '\n' }}
-                {%- endif %}
-                {%- if tool_call.function %}
-                    {%- set tool_call = tool_call.function %}
-                {%- endif %}
-                {{- '<function name="' ~ tool_call.name ~ '">' }}
-                {%- if tool_call.arguments %}
-                    {%- set args_dict = tool_call.arguments %}
-                    {%- for param_name, param_value in args_dict.items() %}
-                        {{- '<param name="' ~ param_name ~ '">' }}
-                        {%- if param_value is string and ('<' in param_value or '&' in param_value or '\n' in param_value) %}
-                            {{- '<![CDATA[' + param_value + ']]>' }}
-                        {%- else %}
-                            {{- param_value }}
-                        {%- endif %}
-                        {{- '</param>' }}
-                    {%- endfor %}
-                {%- endif %}
-                {{- '</function>' }}
-            {%- endfor %}
-        {%- endif %}
-        {{- '<|im_end|>\n' }}
-    {%- elif message.role == "tool" %}
-        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
-            {{- '<|im_start|>user' }}
-        {%- endif %}
-        {{- '\n<tool_response>\n' }}
-        {%- if message.content is string %}
-            {{- content }}
-        {%- else %}
-            {{- message.content | tojson(ensure_ascii=False) }}
-        {%- endif %}
-        {{- '\n</tool_response>' }}
-        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
-            {{- '<|im_end|>\n' }}
-        {%- endif %}
-    {%- endif %}
-{%- endfor %}
-{%- if add_generation_prompt %}
-    {{- '<|im_start|>assistant\n' }}
-    {%- if enable_thinking is defined %}
-        {%- if enable_thinking is false %}
-            {{- '<think>\n\n</think>\n\n' }}
-        {%- elif enable_thinking is true %}
-            {{- '<think>\n' }}
-        {%- endif %}
-    {%- endif %}
-{%- endif %}
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/llama.py", line 136, in set_vocab
+    self._set_vocab_sentencepiece()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 2004, in _set_vocab_sentencepiece
+    tokens, scores, toktypes = self._create_vocab_sentencepiece()
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 2021, in _create_vocab_sentencepiece
+    raise FileNotFoundError(f"File not found: {tokenizer_path}")
+FileNotFoundError: File not found: models/MiniCPM5-1B/safetensors-source/tokenizer.model
 
-INFO:gguf.gguf_writer:Writing the following files:
-INFO:gguf.gguf_writer:models/MiniCPM5-1B/MiniCPM5-1B-f16.gguf: n_tensors = 219, total_size = 2.2G
-Writing:   0%|          | 0.00/2.16G [00:00<?, ?byte/s]Writing:  19%|█▊        | 401M/2.16G [00:00<00:02, 672Mbyte/s]Writing:  37%|███▋      | 802M/2.16G [00:01<00:02, 618Mbyte/s]Writing:  40%|████      | 873M/2.16G [00:01<00:02, 624Mbyte/s]Writing:  44%|████▎     | 944M/2.16G [00:01<00:01, 634Mbyte/s]Writing:  47%|████▋     | 1.01G/2.16G [00:01<00:01, 644Mbyte/s]Writing:  50%|█████     | 1.08G/2.16G [00:01<00:01, 650Mbyte/s]Writing:  53%|█████▎    | 1.16G/2.16G [00:01<00:01, 660Mbyte/s]Writing:  57%|█████▋    | 1.23G/2.16G [00:01<00:01, 659Mbyte/s]Writing:  60%|██████    | 1.30G/2.16G [00:02<00:01, 663Mbyte/s]Writing:  63%|██████▎   | 1.37G/2.16G [00:02<00:01, 640Mbyte/s]Writing:  67%|██████▋   | 1.44G/2.16G [00:02<00:01, 644Mbyte/s]Writing:  70%|██████▉   | 1.51G/2.16G [00:02<00:01, 639Mbyte/s]Writing:  73%|███████▎  | 1.58G/2.16G [00:02<00:00, 653Mbyte/s]Writing:  76%|███████▋  | 1.65G/2.16G [00:02<00:00, 659Mbyte/s]Writing:  80%|███████▉  | 1.72G/2.16G [00:02<00:00, 668Mbyte/s]Writing:  83%|████████▎ | 1.79G/2.16G [00:02<00:00, 673Mbyte/s]Writing:  86%|████████▌ | 1.86G/2.16G [00:02<00:00, 668Mbyte/s]Writing:  89%|████████▉ | 1.93G/2.16G [00:02<00:00, 642Mbyte/s]Writing:  93%|█████████▎| 2.01G/2.16G [00:03<00:00, 632Mbyte/s]Writing:  96%|█████████▌| 2.08G/2.16G [00:03<00:00, 627Mbyte/s]Writing:  99%|█████████▉| 2.15G/2.16G [00:03<00:00, 623Mbyte/s]Writing: 100%|██████████| 2.16G/2.16G [00:03<00:00, 641Mbyte/s]
-INFO:hf-to-gguf:Model successfully exported to models/MiniCPM5-1B/MiniCPM5-1B-f16.gguf
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/llama.py", line 139, in set_vocab
+    self._set_vocab_llama_hf()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 2106, in _set_vocab_llama_hf
+    vocab = gguf.LlamaHfVocab(self.dir_model)
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/vocab.py", line 571, in __init__
+    raise FileNotFoundError('Cannot find Llama BPE tokenizer')
+FileNotFoundError: Cannot find Llama BPE tokenizer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 91, in main
+    runpy.run_path(str(converter), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 312, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 306, in main
+    model_instance.write()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1163, in write
+    self.prepare_metadata(vocab_only=False)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1360, in prepare_metadata
+    self.set_vocab()
+    ~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/llama.py", line 142, in set_vocab
+    self._set_vocab_gpt2()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1893, in _set_vocab_gpt2
+    special_vocab = gguf.SpecialVocab(self.dir_model, load_merges=True)
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/vocab.py", line 75, in __init__
+    self._load(Path(path))
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/vocab.py", line 119, in _load
+    self._try_load_from_tokenizer_json(path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 828, in checked_try_load
+    return original_try_load(self, path)
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/vocab.py", line 204, in _try_load_from_tokenizer_json
+    ''.join(
+    ~~~~~~~^
+        chr(ord(c) + 256) if c == ' ' else c
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        for c in part
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/vocab.py", line 204, in <genexpr>
+    ''.join(
+    
+KeyboardInterrupt
