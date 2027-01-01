@@ -63,7 +63,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM-2B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | AI21-Jamba2-3B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM3-3B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Qwen2.5-3B-Instruct | - | (not measured) | - | - |
+| Qwen2.5-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-2-3b-fc-r | - | (not measured) | - | - |
 | granite-3b-code-instruct-128k | - | (not measured) | - | - |
 | Falcon-H1-3B-Instruct | - | (not measured) | - | - |
