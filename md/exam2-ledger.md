@@ -8,6 +8,10 @@ the sum of its pass times, 128s PER LEVEL)
 
 | score | candidate | total time (s) |
 |---|---|---|
+| 6 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 425.7 |
+| 5 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 425.7 |
+| 4 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 425.7 |
+| 3 | Qwen3.5-4B Q4_0 k=q4_0 v=q4_0 | 425.7 |
 | 2 | Qwen3-4B-Instruct-2507 Q4_0 k=q4_0 v=q4_0 | 92.5 |
 | 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.8 |
 | 0 | OLMo-2-0425-1B-Instruct Q4_0 k=q4_0 v=q4_0 | 1.4 |
@@ -81,7 +85,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM3-4B | 1 | Q4_0 | k=q4_0 v=q4_0 | 11.6 |
 | Hunyuan-4B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3-4b-it | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.7 |
-| Qwen3.5-4B | - | (not measured) | - | - |
+| Qwen3.5-4B | 6 | Q4_0 | k=q4_0 v=q4_0 | 425.7 |
 | gemma-4-e2b-it | - | (not measured) | - | - |
 | gemma-3n-E2B-it | - | (not measured) | - | - |
 | Yi-1.5-6B-Chat | - | (not measured) | - | - |
