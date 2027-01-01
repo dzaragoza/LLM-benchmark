@@ -73,7 +73,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-1.8B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen1.5-1.8B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3-1.7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Qwen3.5-2B | - | (not measured) | - | - |
+| Qwen3.5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 2.9 |
 | gemma-2b-it | - | (not measured) | - | - |
 | MiniCPM5-2B | - | (not measured) | - | - |
 | MiniCPM5-2B-SFT | - | (not measured) | - | - |
