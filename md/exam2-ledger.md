@@ -8,6 +8,7 @@ that level - the sum of pass times up to it; 128s PER LEVEL)
 
 | score | candidate | cumulative time (s) |
 |---|---|---|
+| 2 | Qwen3-4B-Instruct-2507 Q4_0 k=q4_0 v=q4_0 | 92.5 |
 | 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.7 |
 | 0 | OLMo-2-0425-1B-Instruct Q4_0 k=q4_0 v=q4_0 | 1.4 |
 
@@ -106,7 +107,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen1.5-4B-Chat | 0 | Q4_0 | k=q4_0 v=q4_0 | 4.2 |
 | NVIDIA-Nemotron-3-Nano-4B-BF16 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3-4B | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.0 |
-| Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
+| Qwen3-4B-Instruct-2507 | 2 | Q4_0 | k=q4_0 v=q4_0 | 92.5 |
 | MiniCPM3-4B | - | (not measured) | - | - |
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
