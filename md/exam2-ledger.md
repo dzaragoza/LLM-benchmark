@@ -28,10 +28,10 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM2-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM4-0.5B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Falcon-H1-0.5B-Instruct | - | (not measured) | - | - |
-| Hunyuan-0.5B-Instruct | - | (not measured) | - | - |
-| LFM2-700M | - | (not measured) | - | - |
-| Qwen3-0.6B | - | (not measured) | - | - |
+| Falcon-H1-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Hunyuan-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| LFM2-700M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Qwen3-0.6B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3.5-0.8B | - | (not measured) | - | - |
 | gemma-3-1b-it | - | (not measured) | - | - |
 | xLAM-1b-fc-r | - | (not measured) | - | - |
