@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 2
+CONTRACT_VERSION = 3
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -29,6 +29,21 @@ SPECIAL_KEYS = {
     "mask": "tokenizer.ggml.mask_token_id",
 }
 ADD_KEYS = {typ: f"tokenizer.ggml.add_{typ}_token" for typ in SPECIAL_KEYS}
+FIM_KEYS = {
+    "prefix": "tokenizer.ggml.fim_pre_token_id",
+    "suffix": "tokenizer.ggml.fim_suf_token_id",
+    "middle": "tokenizer.ggml.fim_mid_token_id",
+    "fsep": "tokenizer.ggml.fim_sep_token_id",
+    "fim_pre": "tokenizer.ggml.fim_pre_token_id",
+    "fim_suf": "tokenizer.ggml.fim_suf_token_id",
+    "fim_mid": "tokenizer.ggml.fim_mid_token_id",
+    "fim_pad": "tokenizer.ggml.fim_pad_token_id",
+    "fim_rep": "tokenizer.ggml.fim_rep_token_id",
+    "fim_sep": "tokenizer.ggml.fim_sep_token_id",
+}
+TOKEN_KEYS = {**SPECIAL_KEYS, **FIM_KEYS}
+WRITER_TOKEN_KEYS = {typ: key for typ, key in TOKEN_KEYS.items() if typ != "cls"}
+WRITER_ADD_KEYS = {typ: ADD_KEYS[typ] for typ in ("bos", "eos", "sep")}
 DUPLICATE_RE = re.compile(r"Duplicated key name '([^']+)', overwriting it with new value")
 TEMPLATE_TOKEN_RE = re.compile(r"\b([a-z]+)_token\b")
 EOG_TOKEN_RE = re.compile(r"\bprint_info:\s+EOG token\s*=\s*(\d+)")
@@ -175,7 +190,7 @@ def _load_source(root: Path) -> _Source:
         sources.append(("config.json:text_config", text_config, False))
     specials: dict[str, _Special] = {}
     add_flags: dict[str, bool] = {}
-    for typ in SPECIAL_KEYS:
+    for typ in TOKEN_KEYS:
         candidates: list[_Special] = []
         for origin, config, include_token in sources:
             fields = [f"{typ}_token_id"]
@@ -219,6 +234,7 @@ def _load_source(root: Path) -> _Source:
                 )
                 primary = _Special(primary.ids, content, primary.origin)
             specials[typ] = primary
+    for typ in SPECIAL_KEYS:
         for _origin, config, _include_token in sources:
             flag = config.get(f"add_{typ}_token")
             if not isinstance(flag, bool):
@@ -254,7 +270,7 @@ def _metadata(path: str) -> dict[str, Any]:
         raise ContractViolationError(
             f"[contract:pre:convert.gguf_readable] VIOLATED: {path}: {exc}"
         ) from exc
-    wanted = set(SPECIAL_KEYS.values()) | set(ADD_KEYS.values()) | {
+    wanted = set(TOKEN_KEYS.values()) | set(ADD_KEYS.values()) | {
         "tokenizer.ggml.tokens",
         "tokenizer.ggml.token_type",
         "tokenizer.chat_template",
@@ -324,7 +340,7 @@ def _validate_metadata(
     template = metadata.get("tokenizer.chat_template")
     if isinstance(template, str):
         for typ in set(TEMPLATE_TOKEN_RE.findall(template)):
-            key = SPECIAL_KEYS.get(typ)
+            key = TOKEN_KEYS.get(typ)
             if key is not None:
                 _contract(
                     "post",
@@ -359,7 +375,7 @@ def _validate_metadata(
             "the source chat template was not embedded",
         )
     for typ, expected in source.specials.items():
-        key = SPECIAL_KEYS[typ]
+        key = TOKEN_KEYS[typ]
         _contract(
             "post",
             "convert.special_token_present",
@@ -407,6 +423,30 @@ def _validate_metadata(
             )
 
 
+LOG_SIGNAL_RE = re.compile(
+    r"(?:^|\s)(?:warning|error|critical):"
+    r"|\b[a-z_][a-z0-9_]*(?:error|warning):"
+    r"|\btraceback \(most recent call last\):",
+    re.IGNORECASE,
+)
+TRANSFORMERS_WARNING_RE = re.compile(
+    r"^\[transformers\].*\b(?:ignoring|warning|error)\b", re.IGNORECASE
+)
+LOG_BENIGN_LINES = (
+    "WARNING:hf-to-gguf:Trying to load config.json instead",
+    "WARNING:hf-to-gguf:Unknown RoPE type: default",
+    "WARNING:gguf.gguf_writer:Model fails split requirements, not splitting",
+)
+
+
+def _accuracy_log_line(line: str) -> bool:
+    """Return whether a log line can change model or tokenizer behavior."""
+    stripped = line.strip()
+    if stripped in LOG_BENIGN_LINES:
+        return False
+    return bool(LOG_SIGNAL_RE.search(stripped) or TRANSFORMERS_WARNING_RE.search(stripped))
+
+
 def _validate_log(path: str) -> None:
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
@@ -415,17 +455,29 @@ def _validate_log(path: str) -> None:
         raise ContractViolationError(
             f"[contract:pre:convert.log_readable] VIOLATED: {path}: {exc}"
         ) from exc
-    duplicates = []
+    tokenizer_duplicates = []
+    other_duplicates = []
     for line in lines:
         match = DUPLICATE_RE.search(line)
-        if match and match.group(1).startswith("tokenizer."):
-            duplicates.append(line.strip())
+        if not match:
+            continue
+        if match.group(1).startswith("tokenizer."):
+            tokenizer_duplicates.append(line.strip())
+        else:
+            other_duplicates.append(line.strip())
     _contract(
         "post",
         "convert.unique_tokenizer_metadata",
-        not duplicates,
+        not tokenizer_duplicates,
         f"the converter wrote duplicate tokenizer metadata in {path}; resolve each key "
-        "once instead of overwriting it\n" + "\n".join(duplicates[:5]),
+        "once instead of overwriting it\n" + "\n".join(tokenizer_duplicates[:5]),
+    )
+    _contract(
+        "post",
+        "convert.unique_metadata",
+        not other_duplicates,
+        f"the converter overwrote model metadata in {path}\n"
+        + "\n".join(other_duplicates[:5]),
     )
     broken = [
         line.strip()
@@ -437,6 +489,19 @@ def _validate_log(path: str) -> None:
         "convert.special_token_supported",
         not broken,
         "the converter could not represent special-token metadata\n" + "\n".join(broken[:5]),
+    )
+    excluded = set(broken) | set(tokenizer_duplicates) | set(other_duplicates)
+    accuracy = [
+        line.strip()
+        for line in lines
+        if line.strip() not in excluded and _accuracy_log_line(line)
+    ]
+    _contract(
+        "post",
+        "convert.accuracy_log",
+        not accuracy,
+        "the converter emitted accuracy-affecting warnings or errors\n"
+        + "\n".join(accuracy[:10]),
     )
 
 
@@ -452,7 +517,7 @@ def _writer_value_matches(value: Any, expected: Any) -> bool:
 
 
 def install_writer_contract(source_dir: str) -> None:
-    """Resolve duplicate tokenizer writes from source precedence inside the converter."""
+    """Reconcile converter metadata with the source before writing the GGUF."""
     import logging
 
     import gguf
@@ -461,7 +526,9 @@ def install_writer_contract(source_dir: str) -> None:
         return
     source = _load_source(Path(source_dir))
     expected: dict[str, Any] = {
-        SPECIAL_KEYS[typ]: special.ids for typ, special in source.specials.items()
+        WRITER_TOKEN_KEYS[typ]: special.ids
+        for typ, special in source.specials.items()
+        if typ in WRITER_TOKEN_KEYS
     }
     expected.update({ADD_KEYS[typ]: flag for typ, flag in source.add_flags.items()})
     if isinstance(source.template, str):
@@ -506,7 +573,120 @@ def install_writer_contract(source_dir: str) -> None:
             f"source contract requires {expected_value!r}"
         )
 
+    if isinstance(source.template, str):
+        template_text = source.template
+    elif isinstance(source.template, list):
+        template_text = "\n".join(
+            choice.get("template", "")
+            for choice in source.template
+            if isinstance(choice, dict) and isinstance(choice.get("template"), str)
+        )
+    else:
+        template_text = ""
+
+    def has_key(writer: Any, key: str) -> bool:
+        return any(key in kv for kv in writer.kv_data)
+
+    def add_missing_metadata(writer: Any) -> None:
+        for typ, special in source.specials.items():
+            if typ not in WRITER_TOKEN_KEYS:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.special_token_supported] VIOLATED: "
+                    f"{typ} from {special.origin} has no standard GGUF metadata key"
+                )
+            key = WRITER_TOKEN_KEYS[typ]
+            if has_key(writer, key):
+                continue
+            writer.add_uint32(key, special.ids[0])
+            logger.info("added missing %s from %s", key, special.origin)
+        for typ, flag in source.add_flags.items():
+            if typ not in WRITER_ADD_KEYS:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.add_special_token_supported] VIOLATED: "
+                    f"add_{typ}_token has no standard GGUF metadata key"
+                )
+            key = WRITER_ADD_KEYS[typ]
+            if has_key(writer, key):
+                continue
+            writer.add_bool(key, flag)
+            logger.info("added missing %s from source", key)
+        has_template = any(
+            key == "tokenizer.chat_template" or key.startswith("tokenizer.chat_template.")
+            for kv in writer.kv_data
+            for key in kv
+        )
+        if source.template is not None and not has_template:
+            writer.add_chat_template(source.template)
+            logger.info("added missing chat template from source")
+
+    original_add_to_gguf = gguf.SpecialVocab.add_to_gguf
+    original_write_header = gguf.GGUFWriter.write_header_to_file
+
+    def checked_add_to_gguf(self: Any, gw: Any, quiet: bool = False) -> None:
+        required: dict[str, int] = {}
+        for typ, special in source.specials.items():
+            if typ not in WRITER_TOKEN_KEYS:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.special_token_supported] VIOLATED: "
+                    f"{typ} from {special.origin} has no standard GGUF metadata key"
+                )
+            handler = getattr(gw, f"add_{typ}_token_id", None)
+            if handler is not None:
+                self.special_token_ids[typ] = special.ids[0]
+            else:
+                required[typ] = special.ids[0]
+                self.special_token_ids.pop(typ, None)
+        for typ, token_id in list(self.special_token_ids.items()):
+            if typ in source.specials:
+                continue
+            if getattr(gw, f"add_{typ}_token_id", None) is not None:
+                continue
+            content = _content_for_id(token_id, source.literals)
+            if content and content in template_text:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.special_token_supported] VIOLATED: "
+                    f"template uses {content!r} for unsupported token type {typ} with id {token_id}"
+                )
+            del self.special_token_ids[typ]
+            logger.info(
+                "dropping unsupported hardcoded special token type %s with id %d",
+                typ,
+                token_id,
+            )
+        required_add: dict[str, bool] = {}
+        for typ, flag in source.add_flags.items():
+            if typ not in WRITER_ADD_KEYS:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.add_special_token_supported] VIOLATED: "
+                    f"add_{typ}_token has no standard GGUF metadata key"
+                )
+            handler = getattr(gw, f"add_add_{typ}_token", None)
+            if handler is not None:
+                self.add_special_token[typ] = flag
+            else:
+                required_add[typ] = flag
+                self.add_special_token.pop(typ, None)
+        for typ in list(self.add_special_token):
+            if typ in source.add_flags:
+                continue
+            if getattr(gw, f"add_add_{typ}_token", None) is None:
+                raise ContractViolationError(
+                    f"[contract:pre:convert.add_special_token_supported] VIOLATED: "
+                    f"unsupported add_{typ}_token flag with value {self.add_special_token[typ]}"
+                )
+        original_add_to_gguf(self, gw, quiet)
+        for typ, token_id in required.items():
+            gw.add_uint32(WRITER_TOKEN_KEYS[typ], token_id)
+        for typ, flag in required_add.items():
+            gw.add_bool(WRITER_ADD_KEYS[typ], flag)
+
+    def checked_write_header(self: Any, path: Any = None) -> None:
+        add_missing_metadata(self)
+        original_write_header(self, path)
+
     gguf.GGUFWriter.add_key_value = checked_write
+    gguf.SpecialVocab.add_to_gguf = checked_add_to_gguf
+    gguf.GGUFWriter.write_header_to_file = checked_write_header
     gguf.GGUFWriter._source_contract_installed = True
 
 
