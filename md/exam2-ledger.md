@@ -8,8 +8,6 @@ that level - the sum of pass times up to it; 128s PER LEVEL)
 
 | score | candidate | cumulative time (s) |
 |---|---|---|
-| 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.7 |
-| 0 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 2.0 |
 
 ## the per-model best (t=128s)
 
@@ -20,36 +18,36 @@ LEVEL, so a multi-level pass can total well over 128s)
 
 | model | best score | quant | kv | total time (s) |
 |---|---|---|---|---|
-| Falcon-H1-Tiny-90M-Instruct | - | (not measured) | - | - |
-| Falcon-H1-Tiny-Multilingual-100M-Instruct | - | (not measured) | - | - |
+| Falcon-H1-Tiny-90M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Falcon-H1-Tiny-Multilingual-100M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| LFM2.5-230M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| gemma-3-270m-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| LFM2.5-230M | - | (not measured) | - | - |
+| gemma-3-270m-it | - | (not measured) | - | - |
 | granite-4.0-h-350m | - | (not measured) | - | - |
-| granite-4.0-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| LFM2.5-350M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| granite-4.0-350m | - | (not measured) | - | - |
+| LFM2.5-350M | - | (not measured) | - | - |
+| SmolLM-360M-Instruct | - | (not measured) | - | - |
 | smollm-360M-instruct-add-basics | - | (not measured) | - | - |
-| SmolLM2-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| MiniCPM4-0.5B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| SmolLM2-360M-Instruct | - | (not measured) | - | - |
+| MiniCPM4-0.5B | - | (not measured) | - | - |
 | Qwen2-0.5B-Instruct | - | (not measured) | - | - |
-| Qwen2.5-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Qwen2.5-0.5B-Instruct | - | (not measured) | - | - |
 | Qwen2.5-Coder-0.5B-Instruct | - | (not measured) | - | - |
-| Falcon-H1-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Hunyuan-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Falcon-H1-0.5B-Instruct | - | (not measured) | - | - |
+| Hunyuan-0.5B-Instruct | - | (not measured) | - | - |
 | Qwen1.5-0.5B-Chat | - | (not measured) | - | - |
-| LFM2-700M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Qwen3-0.6B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Qwen3.5-0.8B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| gemma-3-1b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| LFM2-700M | - | (not measured) | - | - |
+| Qwen3-0.6B | - | (not measured) | - | - |
+| Qwen3.5-0.8B | - | (not measured) | - | - |
+| gemma-3-1b-it | - | (not measured) | - | - |
 | MiniCPM5-1B | - | (not measured) | - | - |
 | MiniCPM5-1B-SFT | - | (not measured) | - | - |
 | LFM2.5-1.2B-Instruct | - | (not measured) | - | - |
 | Llama-3.2-1B-Instruct | - | (not measured) | - | - |
 | granite-3.0-1b-a400m-instruct | - | (not measured) | - | - |
 | granite-3.1-1b-a400m-instruct | - | (not measured) | - | - |
-| xLAM-1b-fc-r | 1 | Q4_0 | k=q4_0 v=q4_0 | 3.7 |
+| xLAM-1b-fc-r | - | (not measured) | - | - |
 | MiniCPM-S-1B-sft | - | (not measured) | - | - |
 | MiniCPM-1B-sft | - | (not measured) | - | - |
 | granite-4.0-h-1b | - | (not measured) | - | - |
