@@ -29,7 +29,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2.5-350M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | smollm-360M-instruct-add-basics | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM2-360M-Instruct | - | (not measured) | - | - |
+| SmolLM2-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM4-0.5B | - | (not measured) | - | - |
 | Qwen2-0.5B-Instruct | - | (not measured) | - | - |
 | Qwen2.5-0.5B-Instruct | - | (not measured) | - | - |
