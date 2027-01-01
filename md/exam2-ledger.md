@@ -28,7 +28,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LFM2.5-350M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| smollm-360M-instruct-add-basics | - | (not measured) | - | - |
+| smollm-360M-instruct-add-basics | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-360M-Instruct | - | (not measured) | - | - |
 | MiniCPM4-0.5B | - | (not measured) | - | - |
 | Qwen2-0.5B-Instruct | - | (not measured) | - | - |
