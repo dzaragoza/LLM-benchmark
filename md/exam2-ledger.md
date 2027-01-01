@@ -43,7 +43,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | OLMo-2-0425-1B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 1.4 |
 | Qwen2.5-1.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-2-1b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
+| Falcon-H1-1.5B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 3.1 |
 | Falcon3-1B-Instruct | - | (not measured) | - | - |
 | SmolLM-1.7B-Instruct | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct | - | (not measured) | - | - |
