@@ -33,7 +33,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | MiniCPM4-0.5B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Qwen2.5-Coder-0.5B-Instruct | - | (not measured) | - | - |
+| Qwen2.5-Coder-0.5B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-0.5B-Instruct | - | (not measured) | - | - |
 | Hunyuan-0.5B-Instruct | - | (not measured) | - | - |
 | Qwen1.5-0.5B-Chat | - | (not measured) | - | - |
