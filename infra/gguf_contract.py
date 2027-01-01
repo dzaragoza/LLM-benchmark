@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 3
+CONTRACT_VERSION = 4
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -71,6 +71,7 @@ class _Source:
     add_flags: dict[str, bool]
     template: Any
     literals: dict[str, int]
+    pair_separator: _Special | None = None
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -174,6 +175,50 @@ def _content_for_id(token_id: int, literals: dict[str, int]) -> str | None:
     return next((content for content, candidate in literals.items() if candidate == token_id), None)
 
 
+def _pair_separator(tokenizer: dict[str, Any], literals: dict[str, int]) -> _Special | None:
+    post_processor = tokenizer.get("post_processor")
+    if not isinstance(post_processor, dict) or post_processor.get("type") != "TemplateProcessing":
+        return None
+    pair = post_processor.get("pair")
+    if not isinstance(pair, list):
+        return None
+
+    def sequence_index(label: str) -> int | None:
+        for index, entry in enumerate(pair):
+            sequence = entry.get("Sequence") if isinstance(entry, dict) else None
+            if isinstance(sequence, dict) and sequence.get("id") == label:
+                return index
+        return None
+
+    start = sequence_index("A")
+    end = sequence_index("B")
+    if start is None or end is None or end <= start:
+        return None
+    ids: list[int] = []
+    content: str | None = None
+    for entry in pair[start + 1:end]:
+        special = entry.get("SpecialToken") if isinstance(entry, dict) else None
+        if not isinstance(special, dict):
+            continue
+        resolved = _as_ids(special.get("id"), literals)
+        if not resolved:
+            return None
+        for token_id in resolved:
+            if token_id not in ids:
+                ids.append(token_id)
+        if content is None:
+            content = _content(special.get("id")) or _content_for_id(resolved[0], literals)
+    if not ids:
+        return None
+    _contract(
+        "pre",
+        "convert.separator_token_supported",
+        len(ids) == 1,
+        f"TemplateProcessing<pair> needs separator IDs {ids}, but GGUF stores only one",
+    )
+    return _Special((ids[0],), content, "tokenizer.json:post_processor.pair")
+
+
 def _load_source(root: Path) -> _Source:
     tokenizer_config = _read_json(root / "tokenizer_config.json")
     generation_config = _read_json(root / "generation_config.json")
@@ -241,6 +286,25 @@ def _load_source(root: Path) -> _Source:
                 continue
             add_flags.setdefault(typ, flag)
             break
+    pair_separator = _pair_separator(tokenizer, literals)
+    if pair_separator is not None:
+        existing = specials.get("sep")
+        _contract(
+            "pre",
+            "convert.separator_token_precedence",
+            existing is None or existing.ids[0] == pair_separator.ids[0],
+            f"sep_token has ID {existing.ids if existing else None}, but the pair template uses "
+            f"{pair_separator.ids[0]}",
+        )
+        _contract(
+            "pre",
+            "convert.add_separator_token_precedence",
+            add_flags.get("sep", True) is True,
+            "tokenizer_config.json disables add_sep_token but the pair template requires it",
+        )
+        if existing is None:
+            specials["sep"] = pair_separator
+        add_flags["sep"] = True
     template = tokenizer_config.get("chat_template")
     if template is None:
         jinja = root / "chat_template.jinja"
@@ -254,7 +318,7 @@ def _load_source(root: Path) -> _Source:
         template is None or isinstance(template, (str, list)),
         f"unsupported chat template type in {root}",
     )
-    return _Source(specials, add_flags, template, literals)
+    return _Source(specials, add_flags, template, literals, pair_separator)
 
 
 def _metadata(path: str) -> dict[str, Any]:
@@ -519,8 +583,12 @@ def _writer_value_matches(value: Any, expected: Any) -> bool:
 def install_writer_contract(source_dir: str) -> None:
     """Reconcile converter metadata with the source before writing the GGUF."""
     import logging
+    from types import SimpleNamespace
 
     import gguf
+    import gguf.vocab as vocab_module
+    from conversion import ModelBase
+    import conversion.base as conversion_base
 
     if getattr(gguf.GGUFWriter, "_source_contract_installed", False):
         return
@@ -535,6 +603,53 @@ def install_writer_contract(source_dir: str) -> None:
         expected["tokenizer.chat_template"] = source.template
     original = gguf.GGUFWriter.add_key_value
     logger = logging.getLogger(__name__)
+    original_load_hparams = ModelBase.load_hparams
+
+    class RawConfig:
+        def __init__(self, values: dict[str, Any]) -> None:
+            self.values = values
+
+        def to_dict(self) -> dict[str, Any]:
+            return dict(self.values)
+
+    def checked_load_hparams(dir_model: Path, is_mistral_format: bool) -> dict[str, Any]:
+        if is_mistral_format:
+            return original_load_hparams(dir_model, is_mistral_format)
+        original_auto_config = conversion_base.AutoConfig
+
+        def from_pretrained(pretrained_model_name_or_path: Any, *args: Any, **kwargs: Any) -> Any:
+            try:
+                return original_auto_config.from_pretrained(
+                    pretrained_model_name_or_path, *args, **kwargs
+                )
+            except Exception as exc:
+                message = str(exc)
+                if (
+                    kwargs.get("trust_remote_code") is not False
+                    or "contains custom code which must be executed" not in message
+                ):
+                    raise
+                config_path = Path(pretrained_model_name_or_path) / "config.json"
+                if not config_path.is_file():
+                    raise
+                with config_path.open(encoding="utf-8") as fh:
+                    values = json.load(fh)
+                _contract(
+                    "pre",
+                    "convert.json_object",
+                    isinstance(values, dict),
+                    f"{config_path} is not an object",
+                )
+                logger.info("using config.json directly because AutoConfig requires custom code")
+                return RawConfig(values)
+
+        conversion_base.AutoConfig = SimpleNamespace(from_pretrained=from_pretrained)
+        try:
+            return original_load_hparams(dir_model, is_mistral_format)
+        finally:
+            conversion_base.AutoConfig = original_auto_config
+
+    ModelBase.load_hparams = staticmethod(checked_load_hparams)
 
     def checked_write(
         self: Any, key: str, val: Any, vtype: Any, sub_type: Any = None
@@ -619,8 +734,38 @@ def install_writer_contract(source_dir: str) -> None:
             writer.add_chat_template(source.template)
             logger.info("added missing chat template from source")
 
+    original_try_load = vocab_module.SpecialVocab._try_load_from_tokenizer_json
     original_add_to_gguf = gguf.SpecialVocab.add_to_gguf
     original_write_header = gguf.GGUFWriter.write_header_to_file
+
+    def checked_try_load(self: Any, path: Path) -> bool:
+        separator = source.pair_separator
+        if separator is None or separator.content is None:
+            return original_try_load(self, path)
+        original_json = vocab_module.json
+
+        def load_with_separator(fp: Any, *args: Any, **kwargs: Any) -> Any:
+            value = original_json.load(fp, *args, **kwargs)
+            if (
+                Path(str(getattr(fp, "name", ""))).name == "tokenizer_config.json"
+                and isinstance(value, dict)
+            ):
+                value = dict(value)
+                value.setdefault("sep_token", separator.content)
+                value.setdefault("add_sep_token", True)
+                logger.info(
+                    "using pair separator %r with ID %d from %s",
+                    separator.content,
+                    separator.ids[0],
+                    separator.origin,
+                )
+            return value
+
+        vocab_module.json = SimpleNamespace(load=load_with_separator)
+        try:
+            return original_try_load(self, path)
+        finally:
+            vocab_module.json = original_json
 
     def checked_add_to_gguf(self: Any, gw: Any, quiet: bool = False) -> None:
         required: dict[str, int] = {}
@@ -685,6 +830,7 @@ def install_writer_contract(source_dir: str) -> None:
         original_write_header(self, path)
 
     gguf.GGUFWriter.add_key_value = checked_write
+    gguf.SpecialVocab._try_load_from_tokenizer_json = checked_try_load
     gguf.SpecialVocab.add_to_gguf = checked_add_to_gguf
     gguf.GGUFWriter.write_header_to_file = checked_write_header
     gguf.GGUFWriter._source_contract_installed = True
