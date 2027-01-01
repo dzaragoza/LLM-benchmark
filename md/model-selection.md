@@ -25,16 +25,16 @@ is checked. Corrections welcome — this file is the single source of truth.
    able to convert and serve the checkpoint (this is what excludes e.g. the
    RWKV G1 series). The runtime version is fixed for cross-model
    comparability and is not changed to admit a model.
-6. **Required quant support.** Every roster model must convert and serve both
-   evaluated cells: `Q4_0` weights with `q4_0`/`q4_0` K/V and `Q5_0` weights
-   with `q5_0`/`q5_0` K/V. Legacy q4_0/q5_0 K/V requires an attention head
-   dimension divisible by 32. A model that cannot run a required cell is
-   excluded; the benchmark never substitutes another quant.
+6. **Required quant support.** Every roster model must convert and serve the
+   evaluated cell: `Q4_0` weights with `q4_0`/`q4_0` K/V. Legacy q4_0 K/V
+   requires an attention head dimension divisible by 32. A model that cannot
+   run the required cell is excluded; the benchmark never substitutes another
+   quant. Historical Q5 cells remain in state/results but are not scheduled.
    `granite-3b-code-instruct-128k` fails this rule because its head dimension
    is 80.
-7. **Within the parameter ceiling.** Currently ≤ 4.66B params (the ceiling
-   is the 64th smallest passing model, Qwen3.5-4B; it moves only when the
-   qualifying pool changes; every move is recorded).
+7. **Within the parameter ceiling.** Currently ≤ 7.737708544B params (the
+   ceiling is the 128th smallest passing model, internlm2-chat-7b; it moves
+   only when the qualifying pool changes; every move is recorded).
 8. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are
    eligible (several rostered models are gated).
@@ -44,8 +44,9 @@ is checked. Corrections welcome — this file is the single source of truth.
 
 ## Roster shape
 
-10. **Fixed size: 64 models**, the smallest-parameter models that pass criteria
-    1–9, sorted by params ascending. `md/models.md` is exactly this set;
+10. **Fixed size: 128 models**, the smallest-parameter models that pass criteria
+    1–9, sorted by params ascending with case-insensitive repo name as the
+    tie-break. `md/models.md` is exactly this set;
     `md/all_models.md` registers every considered model/variant/repo with its
     pass/fail verdict against these criteria.
 

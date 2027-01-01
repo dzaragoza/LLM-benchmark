@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Deterministic exam2 sweep with strict chain and elevator grading.
 
-Each roster model runs two matched cells: Q4_0/q4_0/q4_0 and
-Q5_0/q5_0/q5_0. State, answers, logs, and ledger are separate from exam1.
+Each roster model runs one matched cell: Q4_0/q4_0/q4_0. Historical Q5_0
+state and results are retained but not scheduled. State, answers, logs, and
+ledger are separate from exam1.
 Levels retain the flat 128s timer and resumable histories.
 """
 
@@ -34,7 +35,6 @@ from bench.exam2 import (
 
 QUANT_CELLS = [
     ("Q4_0", "q4_0", "q4_0"),
-    ("Q5_0", "q5_0", "q5_0"),
 ]
 LADDER = [rung for rung, _k, _v in QUANT_CELLS]
 
@@ -74,7 +74,7 @@ def kv_cells(rung: str) -> list[tuple[str, str]]:
 
 
 def the_pool() -> list[tuple[str, str]]:
-    """Return the 128 model/weight-quant pairs in deterministic roster order.
+    """Return the 128 model/Q4 pairs in deterministic roster order.
 
     Every pair has exactly one matched K/V cell. There is no size gate;
     launch failures remain honest candidate results."""
@@ -724,6 +724,8 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         fam, rung, k, v = parts
         if fam not in roster:
             continue
+        if (rung, k, v) not in QUANT_CELLS:
+            continue
         rec = {"fam": fam, "rung": rung, "k": k, "v": v}
         for cut in TIER_CUTS:
             s = exhaustive.score_under(hist, cut)
@@ -828,7 +830,7 @@ def _est_size_gib_of(r: dict[str, Any]) -> float | None:
 
 
 def main(on_progress: Any = None, walker_seed: int = 1) -> None:
-    """Run every roster model in both matched quant cells with flat 128s levels."""
+    """Run every roster model in its Q4 matched cell with flat 128s levels."""
     import socket
 
     _orig_getaddrinfo = socket.getaddrinfo
@@ -844,8 +846,8 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
     port = int(os.environ.get("EXHAUSTIVE_PORT", "8210"))
 
     print(
-        "[exam2] the deterministic sweep: 64 models, 128 matched cells "
-        "(Q4_0/q4_0/q4_0 and Q5_0/q5_0/q5_0), flat per-level timer 128s"
+        "[exam2] the deterministic sweep: 128 models, 128 matched cells "
+        "(Q4_0/q4_0/q4_0), flat per-level timer 128s"
     )
 
     st = exhaustive.load_state(EXHAUSTIVE_STATE_FILE)

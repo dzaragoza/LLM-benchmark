@@ -1571,10 +1571,12 @@ def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
     a wrong path corrupted the tree). ops apply in order against the
     parsed document, each a tuple:
 
-      ("set", path, value)        path = dotted keys ("_meta.roster_size")
-                                   or a list index ("rows.3.name"); creates
-                                   intermediate dicts as needed; the write
-                                   is REFUSED if the parent is not a dict
+      ("set", path, value)        path = dotted keys ("_meta.roster_size"),
+                                   a list index ("rows.3.name"), or a list of
+                                   keys (["LFM2.5-230M"]) when a key itself
+                                   contains a dot; creates intermediate dicts
+                                   as needed; the write is REFUSED if the
+                                   parent is not a dict
       ("delete", path)            refuse when the path does not exist
       ("append", path, value)      the path must be a list
       ("merge", path, dict)        the path must be a dict; refuse on key
@@ -1618,9 +1620,23 @@ def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
                 )
         return node
 
+    def keys_of(op: tuple, i: int) -> list[str]:
+        raw = op[1]
+        if isinstance(raw, str):
+            keys = raw.split(".")
+        elif isinstance(raw, Sequence):
+            keys = [str(k) for k in raw]
+        else:
+            raise CodeEditError(
+                f"{path}: op {i}: path must be a dotted string or a list of keys"
+            )
+        if not keys or any(not k for k in keys):
+            raise CodeEditError(f"{path}: op {i}: empty path component")
+        return keys
+
     for i, op in enumerate(ops):
         kind = op[0]
-        keys = op[1].split(".")
+        keys = keys_of(op, i)
         if kind == "set":
             parent = resolve(doc, keys[:-1], i, create=True)
             leaf = keys[-1]
@@ -1675,7 +1691,7 @@ def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
     except ValueError as e:
         raise CodeEditError(f"{path}: the edited document does not re-parse ({e})") from e
     for i, op in enumerate(ops):
-        keys = op[1].split(".")
+        keys = keys_of(op, i)
         node = recheck
         try:
             for k in keys:

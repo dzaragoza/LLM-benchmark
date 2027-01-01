@@ -26,7 +26,7 @@ the only accounting: 95 per epoch, every step costs one, teleport to
 the best on the epoch's end, a repeated teleport target doubles the
 budget (or ends the exhaustive at 128s).
 
-THE GRID: 64 models (rows, params-ascending) x 32 quants (cols,
+THE GRID: roster models (rows, params-ascending) x 15 quants (cols,
 bpw-ascending); (0,0) is the top-left corner.
 
 THE WALKER SEED: ONE seed for the whole run (the CLI --seed), for
@@ -59,9 +59,9 @@ from bench.roster import LADDER, dyadic_picks, roster_from_models_md
 EXHAUSTIVE_STATE_FILE = "state/exhaustive-state.json"
 
 # THE EPOCH DERIVES FROM THE GRID DIMENSIONS (the author's ruling):
-# the max movements = n_rows + n_cols - 1 (64 + 15 - 1 = 78 on the
-# safe grid); the max evaluations = n_rows + n_cols (the spawn cell +
-# the steps - 64 + 15 = 79). Computed once from the grid below.
+# the max movements = n_rows + n_cols - 1; the max evaluations =
+# n_rows + n_cols (the spawn cell + the steps). Computed once from the
+# grid below.
 _EPOCH_MOVEMENTS: int | None = None
 
 
@@ -266,7 +266,7 @@ def _rungs_by_bpw() -> list[str]:
 
 
 class Grid:
-    """the 64 x 32 grid: (row, col) <-> (fam, rung) <-> pool index."""
+    """the roster x quant grid: (row, col) <-> (fam, rung) <-> pool index."""
 
     def __init__(self) -> None:
         self.models = _models_sorted()

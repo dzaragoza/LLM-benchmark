@@ -49,7 +49,7 @@ WINDOW_DEFAULT = 262144  # every Qwen3.5 trains at 2**18
 def dyadic_picks() -> list[tuple[str, str]]:
     """THE FULL ROSTER (the author's ruling): every model in
     md/models.md, in the table's own order (param-ascending) -
-    64 picks on the current roster. Returns (fam, repo) pairs."""
+    128 picks on the current roster. Returns (fam, repo) pairs."""
     return roster_from_models_md()
 
 

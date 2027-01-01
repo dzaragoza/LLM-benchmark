@@ -3,16 +3,17 @@
 ## Current benchmark: exam2
 
 ```
+git pull
 python3 full_benchmark.py --task exam2
 ```
 
-- The full 64-model roster runs exactly two matched cells per model (128 total): `Q4_0/q4_0/q4_0` and `Q5_0/q5_0/q5_0` for weights/K/V.
+- The full 128-model roster runs exactly one matched cell per model (128 total): `Q4_0/q4_0/q4_0` for weights/K/V. Historical Q5 cells remain in state/results but are not scheduled.
 - Each cell runs chain following and elevator with strict answer grading and a flat 128 s timer per level. Flash Attention is disabled and rejected by the shared launcher.
 - Exam2 writes to `state/exam2-state.json`, `results/exam2/`, `results.txt` (console output, appended), and `md/exam2-ledger.md`; it does not overwrite exam1 artifacts.
 
 ---
 
-*Historical exam1 results from the exhaustive sweep (task `exhaustive`): its then-current 64-model roster, spanning **0.135B to 6.919B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
+*Historical exam1 results from the exhaustive sweep (task `exhaustive`): its then-current 64-model roster, spanning **0.135B to 6.919B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. `md/exhaustive.md` is filtered to the current 128-model roster; off-roster history remains in state/results. Per-candidate logs: `results/exhaustive/`.*
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 

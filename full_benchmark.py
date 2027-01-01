@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """full_benchmark.py -- the exam2 benchmark envelope.
 
-One command: python3 full_benchmark.py --task exam2. Each of the 64
-roster models runs Q4_0/q4_0/q4_0 and Q5_0/q5_0/q5_0: 128 matched
-cells. Exam2 uses separate state, results, and ledger paths from exam1;
+One command: python3 full_benchmark.py --task exam2. Each of the 128
+roster models runs Q4_0/q4_0/q4_0: 128 matched cells. Historical Q5_0
+cells remain in state/results but are not scheduled. Exam2 uses separate
+state, results, and ledger paths from exam1;
 console output appends to the shared results.txt.
 
 The envelope owns the requirements check, the git pull/push rail,
@@ -211,21 +212,20 @@ def preflight_selfcheck() -> None:
 
     assert R.QUANT_CELLS == [
         ("Q4_0", "q4_0", "q4_0"),
-        ("Q5_0", "q5_0", "q5_0"),
-    ], "exam2 must use exactly the two matched quant cells"
-    assert R.LADDER == ["Q4_0", "Q5_0"], "exam2 weight rungs are broken"
+    ], "exam2 must use exactly the Q4 matched quant cell"
+    assert R.LADDER == ["Q4_0"], "exam2 weight rungs are broken"
 
     # --- the roster: the full models.md table, param-ascending ---
     roster = dyadic_picks()
     assert roster and roster == roster_from_models_md(), (
         "the roster must be every model in md/models.md, in table order"
     )
-    assert roster[0][0] == "SmolLM2-135M-Instruct", "the roster's param-ascending order broken"
+    assert roster[0][0] == "Falcon-H1-Tiny-90M-Instruct", "the roster's param-ascending order broken"
 
     pool = R.the_pool()
     total = sum(len(R.kv_cells(rung)) for _fam, rung in pool)
-    assert len(roster) == 64, f"the roster must carry 64 models, got {len(roster)}"
-    assert len(pool) == len(roster) * len(R.LADDER), "exam2 must have two pool pairs per model"
+    assert len(roster) == 128, f"the roster must carry 128 models, got {len(roster)}"
+    assert len(pool) == len(roster) * len(R.LADDER), "exam2 must have one pool pair per model"
     assert total == 128, f"exam2 must have exactly 128 cells, got {total}"
     assert all(len(R.kv_cells(rung)) == 1 for rung in R.LADDER), (
         "each weight rung needs one matched K/V cell"
@@ -234,20 +234,26 @@ def preflight_selfcheck() -> None:
     assert R.PICK_BITS == 7, "the 128-pair pool must use seven pick bits"
     fams = {f for f, _fam in pool}
     roster_fams = {f for f, _repo in roster}
-    assert fams == roster_fams, "the grid must carry every roster model exactly twice"
+    assert fams == roster_fams, "the grid must carry every roster model exactly once"
     if os.path.isfile(R.EXHAUSTIVE_STATE_FILE):
         with open(R.EXHAUSTIVE_STATE_FILE, encoding="utf-8") as fh:
             st = json.load(fh)
         candidates = st.get("candidates", {})
         valid_cells = set(R.QUANT_CELLS)
+        historical_cells = {("Q5_0", "q5_0", "q5_0")}
         assert all(
             isinstance(key, str)
             and len(key.split("|")) == 4
-            and tuple(key.split("|")[1:]) in valid_cells
+            and tuple(key.split("|")[1:]) in valid_cells | historical_cells
             for key in candidates
-        ), "exam2 state contains a malformed cell or a quant outside the two matched cells"
-        roster_keys = [key for key in candidates if key.split("|", 1)[0] in roster_fams]
-        assert len(roster_keys) <= total, "the current-roster candidate set exceeds the grid"
+        ), "exam2 state contains a malformed cell or an unknown current/historical quant"
+        roster_keys = [
+            key
+            for key in candidates
+            if key.split("|", 1)[0] in roster_fams
+            and tuple(key.split("|")[1:]) in valid_cells
+        ]
+        assert len(roster_keys) <= total, "the current-roster Q4 candidate set exceeds the grid"
 
     # --- the disk: an f16 download needs headroom (the 8 GiB gate
     # plus working space); a nearly-full disk fails mid-run ---
@@ -493,7 +499,7 @@ def install_sigint_handler(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        description="exam2: 64 roster models, two matched cells each "
+        description="exam2: 128 roster models, one Q4 matched cell each "
         "(128 total), with a flat 128s timer per level"
     )
     ap.add_argument("--models-dir", default=MODELS_DIR_DEFAULT)

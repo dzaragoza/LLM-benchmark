@@ -26,92 +26,148 @@ GIB = 2**30
 
 # models.md roster -> source repo. measured: config pulled at fetch time.
 ROSTER = {
+    "Falcon-H1-Tiny-90M-Instruct": "tiiuae/Falcon-H1-Tiny-90M-Instruct",
+    "Falcon-H1-Tiny-Multilingual-100M-Instruct": "tiiuae/Falcon-H1-Tiny-Multilingual-100M-Instruct",
+    "SmolLM-135M-Instruct": "HuggingFaceTB/SmolLM-135M-Instruct",
+    "SmolLM2-135M-Instruct": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "LFM2.5-230M": "LiquidAI/LFM2.5-230M",
+    "gemma-3-270m-it": "google/gemma-3-270m-it",
+    "granite-4.0-h-350m": "ibm-granite/granite-4.0-h-350m",
+    "granite-4.0-350m": "ibm-granite/granite-4.0-350m",
+    "LFM2.5-350M": "LiquidAI/LFM2.5-350M",
+    "SmolLM-360M-Instruct": "HuggingFaceTB/SmolLM-360M-Instruct",
+    "smollm-360M-instruct-add-basics": "HuggingFaceTB/smollm-360M-instruct-add-basics",
+    "SmolLM2-360M-Instruct": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "MiniCPM4-0.5B": "openbmb/MiniCPM4-0.5B",
+    "Qwen2-0.5B-Instruct": "Qwen/Qwen2-0.5B-Instruct",
+    "Qwen2.5-0.5B-Instruct": "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen2.5-Coder-0.5B-Instruct": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "Falcon-H1-0.5B-Instruct": "tiiuae/Falcon-H1-0.5B-Instruct",
+    "Hunyuan-0.5B-Instruct": "tencent/Hunyuan-0.5B-Instruct",
+    "Qwen1.5-0.5B-Chat": "Qwen/Qwen1.5-0.5B-Chat",
+    "LFM2-700M": "LiquidAI/LFM2-700M",
+    "Qwen3-0.6B": "Qwen/Qwen3-0.6B",
     "Qwen3.5-0.8B": "Qwen/Qwen3.5-0.8B",
-    "Qwen3.5-2B": "Qwen/Qwen3.5-2B",
-    "Qwen3-2B": "Qwen/Qwen3-2B",
-    "Qwen3.5-4B": "Qwen/Qwen3.5-4B",
-    "AI21-Jamba2-3B": "ai21labs/AI21-Jamba2-3B",
-    "AI21-Jamba-Reasoning-3B": "ai21labs/AI21-Jamba-Reasoning-3B",
-    "RWKV7-World-2.9B": "RWKV/RWKV7-Goose-World3-2.9B-HF",
+    "gemma-3-1b-it": "google/gemma-3-1b-it",
+    "MiniCPM5-1B": "openbmb/MiniCPM5-1B",
+    "MiniCPM5-1B-SFT": "openbmb/MiniCPM5-1B-SFT",
+    "LFM2.5-1.2B-Instruct": "LiquidAI/LFM2.5-1.2B-Instruct",
+    "Llama-3.2-1B-Instruct": "meta-llama/Llama-3.2-1B-Instruct",
+    "granite-3.0-1b-a400m-instruct": "ibm-granite/granite-3.0-1b-a400m-instruct",
+    "granite-3.1-1b-a400m-instruct": "ibm-granite/granite-3.1-1b-a400m-instruct",
+    "xLAM-1b-fc-r": "Salesforce/xLAM-1b-fc-r",
+    "MiniCPM-S-1B-sft": "openbmb/MiniCPM-S-1B-sft",
+    "MiniCPM-1B-sft": "openbmb/MiniCPM-1B-sft-bf16",
+    "granite-4.0-h-1b": "ibm-granite/granite-4.0-h-1b",
+    "Yi-Coder-1.5B-Chat": "01-ai/Yi-Coder-1.5B-Chat",
+    "OLMo-2-0425-1B-Instruct": "allenai/OLMo-2-0425-1B-Instruct",
+    "Qwen2-1.5B-Instruct": "Qwen/Qwen2-1.5B-Instruct",
     "Qwen2.5-1.5B-Instruct": "Qwen/Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-Coder-1.5B-Instruct": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "xLAM-2-1b-fc-r": "Salesforce/xLAM-2-1b-fc-r",
+    "Falcon-H1-1.5B-Instruct": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "Falcon-H1-1.5B-Deep-Instruct": "tiiuae/Falcon-H1-1.5B-Deep-Instruct",
+    "granite-4.0-1b": "ibm-granite/granite-4.0-1b",
+    "stablelm-2-1_6b-chat": "stabilityai/stablelm-2-1_6b-chat",
+    "stablelm-2-zephyr-1_6b": "stabilityai/stablelm-2-zephyr-1_6b",
+    "Falcon3-1B-Instruct": "tiiuae/Falcon3-1B-Instruct",
+    "SmolLM-1.7B-Instruct": "HuggingFaceTB/SmolLM-1.7B-Instruct",
+    "SmolLM2-1.7B-Instruct": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "SmolLM2-1.7B-Instruct-16k": "HuggingFaceTB/SmolLM2-1.7B-Instruct-16k",
+    "qwen3-1.7b-gsm8k-sft": "HuggingFaceTB/qwen3-1.7b-gsm8k-sft",
+    "AceInstruct-1.5B": "nvidia/AceInstruct-1.5B",
+    "Hunyuan-1.8B-Instruct": "tencent/Hunyuan-1.8B-Instruct",
+    "Qwen1.5-1.8B-Chat": "Qwen/Qwen1.5-1.8B-Chat",
     "Qwen3-1.7B": "Qwen/Qwen3-1.7B",
-    "Qwen3-4B-Instruct-2507": "Qwen/Qwen3-4B-Instruct-2507",
-    "phi-1": "microsoft/phi-1",
-    "phi-2": "microsoft/phi-2",
-    "phi-4-mini-instruct": "microsoft/phi-4-mini-instruct",
-    "Phi-3.5-mini-instruct": "microsoft/Phi-3.5-mini-instruct",
-    "Phi-3-mini-4k-instruct": "microsoft/Phi-3-mini-4k-instruct",
-    "granite-3.0-2b-instruct": "ibm-granite/granite-3.0-2b-instruct",
+    "Qwen3.5-2B": "Qwen/Qwen3.5-2B",
+    "gemma-2b-it": "google/gemma-2b-it",
+    "MiniCPM5-2B": "openbmb/MiniCPM5-2B",
+    "MiniCPM5-2B-SFT": "openbmb/MiniCPM5-2B-SFT",
     "granite-3.1-2b-instruct": "ibm-granite/granite-3.1-2b-instruct",
     "granite-3.2-2b-instruct": "ibm-granite/granite-3.2-2b-instruct",
     "granite-3.3-2b-instruct": "ibm-granite/granite-3.3-2b-instruct",
-    "granite-4.0-350m": "ibm-granite/granite-4.0-350m",
-    "granite-4.0-h-350m": "ibm-granite/granite-4.0-h-350m",
-    "granite-4.0-1b": "ibm-granite/granite-4.0-1b",
-    "granite-4.0-micro": "ibm-granite/granite-4.0-micro",
+    "gemma-2-2b-it": "google/gemma-2-2b-it",
+    "granite-3.0-2b-instruct": "ibm-granite/granite-3.0-2b-instruct",
+    "LFM2.5-2.6B": "LiquidAI/LFM2.5-2.6B",
+    "MiniCPM-2B-sft": "openbmb/MiniCPM-2B-sft-bf16",
+    "AI21-Jamba2-3B": "ai21labs/AI21-Jamba2-3B",
+    "SmolLM3-3B": "HuggingFaceTB/SmolLM3-3B",
+    "Qwen2.5-3B-Instruct": "Qwen/Qwen2.5-3B-Instruct",
+    "Qwen2.5-Coder-3B-Instruct": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "xLAM-2-3b-fc-r": "Salesforce/xLAM-2-3b-fc-r",
+    "Falcon-H1-3B-Instruct": "tiiuae/Falcon-H1-3B-Instruct",
     "granite-4.0-h-micro": "ibm-granite/granite-4.0-h-micro",
-    "granite-4.0-h-1b": "ibm-granite/granite-4.0-h-1b",
+    "Llama-3.2-3B-Instruct": "meta-llama/Llama-3.2-3B-Instruct",
+    "Falcon3-3B-Instruct": "tiiuae/Falcon3-3B-Instruct",
+    "granite-3.1-3b-a800m-instruct": "ibm-granite/granite-3.1-3b-a800m-instruct",
+    "granite-3.0-3b-a800m-instruct": "ibm-granite/granite-3.0-3b-a800m-instruct",
+    "granite-4.0-micro": "ibm-granite/granite-4.0-micro",
     "granite-4.1-3b": "ibm-granite/granite-4.1-3b",
     "granite-4.2-3b": "ibm-granite/granite-4.2-3b",
-    "MiniCPM-1B-sft": "openbmb/MiniCPM-1B-sft-bf16",
-    "MiniCPM-2B-sft": "openbmb/MiniCPM-2B-sft-bf16",
-    "MiniCPM3-4B": "openbmb/MiniCPM3-4B",
-    "MiniCPM4-0.5B": "openbmb/MiniCPM4-0.5B",
-    "MiniCPM5-1B": "openbmb/MiniCPM5-1B",
-    "MiniCPM5-2B": "openbmb/MiniCPM5-2B",
-    "gemma-4-e2b-it": "google/gemma-4-e2b-it",
-    "gemma-3-1b-it": "google/gemma-3-1b-it",
-    "gemma-3-4b-it": "google/gemma-3-4b-it",
+    "Phi-tiny-MoE-instruct": "microsoft/Phi-tiny-MoE-instruct",
+    "Phi-3-mini-4k-instruct": "microsoft/Phi-3-mini-4k-instruct",
+    "Phi-3.5-mini-instruct": "microsoft/Phi-3.5-mini-instruct",
+    "phi-4-mini-instruct": "microsoft/Phi-4-mini-instruct",
     "Ministral-3-3B-Instruct-2512": "mistralai/Ministral-3-3B-Instruct-2512",
-    "Llama-3.2-1B-Instruct": "meta-llama/Llama-3.2-1B-Instruct",
-    "SmolLM3-3B": "HuggingFaceTB/SmolLM3-3B",
-    # addendum 265: the registry extends to 64 - same rules (instruct
-    # tunes only, one per family, config.json on the hub). The 2026
-    # landscape's remaining sub-5B instruct families, param-ascending:
-    "SmolLM2-1.7B-Instruct": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
-    "Qwen2.5-0.5B-Instruct": "Qwen/Qwen2.5-0.5B-Instruct",
-    "Qwen2.5-3B-Instruct": "Qwen/Qwen2.5-3B-Instruct",
-    "Llama-3.2-3B-Instruct": "meta-llama/Llama-3.2-3B-Instruct",
-    "gemma-2-2b-it": "google/gemma-2-2b-it",
-    "Phi-3-mini-128k-instruct": "microsoft/Phi-3-mini-128k-instruct",
-    "Qwen3.5-9B": "Qwen/Qwen3.5-9B",
-    "gemma-2-9b-it": "google/gemma-2-9b-it",
-    "Falcon3-10B-Instruct": "tiiuae/Falcon3-10B-Instruct",
+    "Qwen1.5-4B-Chat": "Qwen/Qwen1.5-4B-Chat",
+    "NVIDIA-Nemotron-3-Nano-4B-BF16": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "Qwen3-4B": "Qwen/Qwen3-4B",
+    "Qwen3-4B-Instruct-2507": "Qwen/Qwen3-4B-Instruct-2507",
+    "MiniCPM3-4B": "openbmb/MiniCPM3-4B",
+    "Hunyuan-4B-Instruct": "tencent/Hunyuan-4B-Instruct",
+    "gemma-3-4b-it": "google/gemma-3-4b-it",
+    "xgen-small-4B-instruct-r": "Salesforce/xgen-small-4B-instruct-r",
+    "Nemotron-H-4B-Instruct-128K": "nvidia/Nemotron-H-4B-Instruct-128K",
+    "Llama-3.1-Nemotron-Nano-4B-v1.1": "nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1",
+    "Qwen3.5-4B": "Qwen/Qwen3.5-4B",
+    "gemma-4-e2b-it": "google/gemma-4-E2B-it",
+    "gemma-3n-E2B-it": "google/gemma-3n-E2B-it",
     "Yi-1.5-6B-Chat": "01-ai/Yi-1.5-6B-Chat",
-    "Mistral-Nemo-Instruct-2407": "mistralai/Mistral-Nemo-Instruct-2407",
-    "gemma-4-e4b-it": "google/gemma-4-e4b-it",
-    "Ministral-3-8B-Instruct-2512": "mistralai/Ministral-3-8B-Instruct-2512",
-    "Yi-1.5-9B-Chat": "01-ai/Yi-1.5-9B-Chat",
-    "Qwen3-8B": "Qwen/Qwen3-8B",
-    "gemma-3-12b-it": "google/gemma-3-12b-it",
+    "Yi-6B-Chat": "01-ai/Yi-6B-Chat",
+    "granite-7b-instruct": "ibm-granite/granite-7b-instruct",
+    "OLMo-7B-0424-Instruct-hf": "allenai/OLMo-7B-0424-Instruct-hf",
+    "OLMo-7B-0424-SFT-hf": "allenai/OLMo-7B-0424-SFT-hf",
+    "OLMo-7B-0724-Instruct-hf": "allenai/OLMo-7B-0724-Instruct-hf",
+    "OLMo-7B-0724-SFT-hf": "allenai/OLMo-7B-0724-SFT-hf",
+    "OLMo-7B-Instruct-hf": "allenai/OLMo-7B-Instruct-hf",
+    "OLMo-7B-SFT-hf": "allenai/OLMo-7B-SFT-hf",
+    "xLAM-7b-fc-r": "Salesforce/xLAM-7b-fc-r",
+    "OLMoE-1B-7B-0125-Instruct": "allenai/OLMoE-1B-7B-0125-Instruct",
+    "OLMoE-1B-7B-0924-Instruct": "allenai/OLMoE-1B-7B-0924-Instruct",
+    "granite-4.0-h-tiny": "ibm-granite/granite-4.0-h-tiny",
+    "Mistral-7B-Instruct-v0.1": "mistralai/Mistral-7B-Instruct-v0.1",
+    "Mistral-7B-Instruct-v0.2": "mistralai/Mistral-7B-Instruct-v0.2",
+    "xLAM-7b-r": "Salesforce/xLAM-7b-r",
     "mistral-7b-instruct-v0.3": "mistralai/Mistral-7B-Instruct-v0.3",
-    "Falcon3-7B-Instruct": "tiiuae/Falcon3-7B-Instruct",
-    "Llama-3.1-8B-Instruct": "meta-llama/Llama-3.1-8B-Instruct",
-    "granite-3.3-8b-instruct": "ibm-granite/granite-3.3-8b-instruct",
-    "gemma-3-27b-it": "google/gemma-3-27b-it",
-    "Qwen2.5-7B-Instruct": "Qwen/Qwen2.5-7B-Instruct",
+    "CodeQwen1.5-7B-Chat": "Qwen/CodeQwen1.5-7B-Chat",
+    "Olmo-3-7B-Instruct": "allenai/Olmo-3-7B-Instruct",
+    "Olmo-3-7B-Instruct-SFT": "allenai/Olmo-3-7B-Instruct-SFT",
     "OLMo-2-1124-7B-Instruct": "allenai/OLMo-2-1124-7B-Instruct",
-    # addendum 271: the audit finds the missed siblings (the Qwen2.5-0.5B
-    # failure mode) - the two genuinely interesting ones
-    "Qwen3-0.6B": "Qwen/Qwen3-0.6B",
-    "SmolLM2-360M-Instruct": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "Falcon3-7B-Instruct": "tiiuae/Falcon3-7B-Instruct",
+    "Hunyuan-7B-Instruct": "tencent/Hunyuan-7B-Instruct",
+    "Falcon-H1-7B-Instruct": "tiiuae/Falcon-H1-7B-Instruct",
+    "HARC-Qwen2.5-7B-Instruct": "microsoft/HARC-Qwen2.5-7B-Instruct",
+    "AceInstruct-7B": "nvidia/AceInstruct-7B",
+    "Qwen2-7B-Instruct": "Qwen/Qwen2-7B-Instruct",
+    "Qwen2.5-7B-Instruct": "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen2.5-Coder-7B-Instruct": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "Phi-mini-MoE-instruct": "microsoft/Phi-mini-MoE-instruct",
+    "Qwen1.5-7B-Chat": "Qwen/Qwen1.5-7B-Chat",
+    "internlm2-chat-7b": "internlm/internlm2-chat-7b",
 }
-# The roster is CUT at gemma-4-e2b-it (5.12B) - the author's 80 GB
-# disk ruling (session 40, addendum 51): every family above it (from
-# Llama-3.1-8B up) cannot fit the f16 pipeline, whose transient peak
-# is source + gguf together, roughly 2x the steady-state size. The
-# models.md rows stay as the geometry record of what was cut.
-CUT_BELOW_DISK = "gemma-4-e2b-it"
 
-# gated repos the study cannot fetch; geometry from the author's pull / public cards.
-# kept explicit so `check` knows why a row has no hub extract.
-# Addendum 161: gemma-3-1b-it and Llama-3.2-1B-Instruct are NO LONGER
-# gated for this study - the author's HF token can access both (the
-# models are downloaded and measured); fetch pulls their config.json
-# directly, exactly like every non-gated family. gemma-3-4b-it stays
-# paper-sourced (out of the roster's weight class regardless).
+
+# HF-gated repos; public raw config.json requests returned 401.
+# Cached extracts or Q4 server logs supply geometry; gating is not a rejection.
 GATED = {
-    "gemma-3-4b-it": "author pull (addendum 22)",
+    "gemma-3-270m-it": "HF gated; cached config or Q4 server log supplies geometry",
+    "gemma-3-1b-it": "HF gated; cached config or Q4 server log supplies geometry",
+    "Llama-3.2-1B-Instruct": "HF gated; cached config or Q4 server log supplies geometry",
+    "gemma-2b-it": "HF gated; cached config or Q4 server log supplies geometry",
+    "gemma-2-2b-it": "HF gated; cached config or Q4 server log supplies geometry",
+    "Llama-3.2-3B-Instruct": "HF gated; cached config or Q4 server log supplies geometry",
+    "gemma-3-4b-it": "HF gated; cached config or Q4 server log supplies geometry",
+    "gemma-3n-E2B-it": "HF gated; cached config or Q4 server log supplies geometry",
 }
 
 
@@ -164,6 +220,7 @@ def params_sorted_roster() -> list[str]:
         key=lambda n: (
             params_b(n) is None,
             params_b(n) if params_b(n) is not None else 0.0,
+            ROSTER[n].lower(),
             n,
         ),
     )
@@ -187,6 +244,7 @@ FETCH_FIELDS = [
     "architectures",
     "model_type",
     "layer_types",
+    "hybrid_override_pattern",
 ]
 
 
@@ -252,7 +310,7 @@ def fetch():
             try:
                 pb, psrc = _params_b_from_hub(repo)
                 if pb:
-                    entry["params_b"] = round(pb, 4)
+                    entry["params_b"] = pb
                     entry["params_source"] = psrc
             except Exception:
                 pass
@@ -278,7 +336,7 @@ def fetch():
             try:
                 pb, psrc = _params_b_from_hub(repo)
                 if pb:
-                    entry["params_b"] = round(pb, 4)
+                    entry["params_b"] = pb
                     entry["params_source"] = psrc
             except Exception:
                 pass

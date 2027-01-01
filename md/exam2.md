@@ -1,6 +1,6 @@
 # exam2
 
-Status: the shared instructions, chain-following and elevator prompts, strict grader, and live runner integration are implemented. The initial Q4_0 results are recorded in the ledger; the new Q5_0 cells and restored models have not been dispatched.
+Status: the shared instructions, chain-following and elevator prompts, strict grader, and live runner integration are implemented. The current grid is 128 models × one Q4_0 cell each. Initial Q4_0 results are recorded in the ledger; historical Q5_0 cells remain in state/results but are not scheduled. Newly added models are unmeasured until the expanded run is dispatched.
 
 ## Differences from exam1
 
@@ -20,7 +20,7 @@ The one authorized local run of `tests/test_exam2.py` passed: 4 tests in 14.076s
 
 ## Runner integration
 
-`python3 full_benchmark.py --task exam2` runs the integrated exam2 sweep. The grid has exactly 128 cells: two matched cells per roster model, `Q4_0/q4_0/q4_0` and `Q5_0/q5_0/q5_0` for weights/K/V. There is no cross-product of weight and K/V rungs. Both chain following and elevator use the strict exam2 grader and the flat 128 s per-level timer. Flash Attention is disabled and rejected by the shared launcher.
+Run `git pull` first, then `python3 full_benchmark.py --task exam2`. The grid has exactly 128 cells: one `Q4_0/q4_0/q4_0` weights/K/V cell per roster model. There is no cross-product of weight and K/V rungs, and no new Q5 work is scheduled. Both chain following and elevator use the strict exam2 grader and the flat 128 s per-level timer. Flash Attention is disabled and rejected by the shared launcher.
 
 Exam2 state, answers, and ledger are separate from exam1; console output appends to the shared results.txt:
 
