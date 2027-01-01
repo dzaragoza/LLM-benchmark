@@ -133,3 +133,87 @@ The rounded prediction missed by two levels; the unrounded error is 1.995841,
 so it is within ±2 but not exact. The observed score is inside the empirical
 interval. One anchor cannot validate the predictor, but it is a real calibration
 point and shows overprediction for this model.
+
+## brainstorm
+
+This section is an exploratory analysis of the current 53 nonnegative labels
+(11 unmeasured roster models excluded), not a refit of sections 1–4. High means
+score >=5 (11 models, 20.8%); frontier means score >=8 (5 models, 9.4%). The
+target is the highest observed score. Traits come from roster/Hugging Face
+metadata and the new lineage annotations; quant, KV, timing, and memory are
+excluded. Current metadata and lineage can postdate older labels, so these are
+hypotheses, not prospective validation or causal estimates.
+
+### Percentile profile
+
+IQR is the middle 50% of the high-scoring group. Roster percentile shows where
+the high group's median sits among all scored models with that trait. Spearman
+r is a rank correlation: positive values mean larger trait values tend to come
+with higher scores. LOO ranges recompute r after removing each model in turn;
+they are sensitivity ranges, not confidence intervals.
+
+| trait | n | all median (IQR) | high median (IQR) | high median percentile | high rate bottom -> top quartile | Spearman r (LOO range) |
+|---|---:|---|---|---:|---|---|
+| parameters (B) | 53 | 1.71 (0.87–2.70) | 3.10 (2.57–3.40) | 86.8th | 0/14 -> 6/14 (0% -> 42.9%) | 0.607 (0.583–0.657) |
+| context window (tokens) | 53 | 65,536 (16,384–131,072) | 131,072 (84,480–131,072) | 86.8th | 2/14 -> 7/21 (14.3% -> 33.3%) | 0.317 (0.282–0.375) |
+| log2(params) × log2(window) | 53 | 10.83 (−3.52–22.80) | 27.69 (20.41–30.04) | 84.9th | 0/14 -> 8/16 (0% -> 50.0%) | 0.593 (0.568–0.655) |
+| parameters per layer (B/layer) | 47 | 0.0648 (0.0316–0.0857) | 0.0851 (0.0675–0.0980) | 70.2nd | 0/12 -> 4/13 (0% -> 30.8%) | 0.401 (0.361–0.470) |
+| layers | 47 | 28 (24–36) | 37.5 (32–40) | 78.7th | 0/18 -> 5/14 (0% -> 35.7%) | 0.419 (0.388–0.472) |
+
+Bottom and top quartiles use available cases and include ties. The interaction
+has arbitrary log units and is mostly a compact size/context summary: window
+alone is weaker, and short-context models also score highly. The parameter
+pattern persists across definitions of high: top-versus-bottom quartile rates
+are 57.1% versus 14.3% for score >=4, 42.9% versus 0% for score >=5, and 35.7%
+versus 0% for score >=8.
+
+### Frontier and threshold hypotheses
+
+- No scored model below 2B reached high; all 11 high scorers have at least
+  2.032B parameters. This is an observed boundary in this ledger, not a law.
+- All five frontier models have at least 3.149B parameters and a window of at
+  least 131,072 tokens. A rule of >=3B and >=131,072 selects eight models: all
+  five frontier models plus AI21-Jamba2-3B (0), Llama-3.2-3B-Instruct (2), and
+  granite-4.2-3b (1). Its same-data frontier precision is 5/8 = 62.5% and
+  recall is 5/5 = 100%, but the threshold was chosen after seeing labels and
+  only eight models satisfy it; this is not validated performance.
+- Leave-one-out top-quartile checks are modest: the parameter rule has recall
+  6/11 and precision 6/14; the interaction rule has recall 6/11 and precision
+  6/13. These traits enrich a candidate pool but do not reliably identify
+  individual high scorers.
+
+### Lineage and family observations
+
+- Documented distillation (`D: yes`) has a high-score rate of 3/12 = 25%,
+  versus 8/40 = 20% for `D: ND`; frontier rates are 1/12 = 8.3% versus 4/40 =
+  10%. One same-size/no-larger row is outside that comparison. `ND` means not
+  documented, not “not distilled,” so this is not evidence of no effect.
+- Post-training cannot be compared meaningfully in this roster: 51/53 scored
+  models are `PT: yes`. All high scorers are post-trained, but nearly all other
+  scored models are too. Pre and post distillation each have 1/5 high scorers;
+  pre+post has 1/2, which is too small to interpret.
+- Teacher-size correlation remains unreliable: only four measured models have
+  one unambiguous numeric larger teacher. Multiple or undisclosed teachers must
+  not be assigned invented sizes.
+- Granite is overrepresented among high scorers: 6/9 overall, 6/8 among 2–4B
+  models versus 4/15 for other owners combined, and 6/11 of the high group.
+  Within Granite, however, the parameter–score Spearman r is only 0.258, and
+  the earlier 52-label backtests did not show a reliable improvement from
+  richer metadata. Treat this as a family/recipe hypothesis, not an owner rule.
+- Release date, KV heads, GQA ratio, FFN ratio, and available code/tool flags
+  showed no useful positive pattern. Core architecture data are missing for
+  6/53 models and RoPE theta for 10/53; small flag subsets are not reliable.
+
+### Candidate traits for prospective tests
+
+1. Parameters — the strongest and most stable simple trait.
+2. Parameters × context window — useful enrichment, but not independent of size.
+3. Parameters per layer and layer count — secondary architectural hypotheses.
+4. Family/recipe indicators, especially Granite — test separately from size.
+5. Distillation stage and teacher size — retain as missing-aware hypotheses.
+
+Many traits were scanned, so the largest differences are especially vulnerable
+to chance and confounding. Freeze metadata and thresholds before new benchmark
+runs and evaluate them on genuinely unseen models; do not retune after seeing
+labels. The earlier 52-label backtests favored the simple parameter model over
+richer feature sets, so adding many traits now would risk overfitting.
