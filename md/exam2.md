@@ -1,6 +1,6 @@
 # exam2
 
-Status: the shared instructions, chain-following and elevator prompts, and strict grader are implemented. Runner integration awaits a separate specification. No exam2 run has been dispatched.
+Status: the shared instructions, chain-following and elevator prompts, strict grader, and live runner integration are implemented. No exam2 run has been dispatched.
 
 ## Differences from exam1
 
@@ -18,6 +18,16 @@ Status: the shared instructions, chain-following and elevator prompts, and stric
 
 The one authorized local run of `tests/test_exam2.py` passed: 4 tests in 14.076s. Coverage includes both worked examples; 25,856 chain and 25,856 elevator exams (levels 0-100 inclusive, all 256 instance keys per level); independent unique-solution solving; prompt head and row-order checks; and strict-grader accept/reject cases.
 
-## Next increment
+## Runner integration
 
-Wire exam2 into a separate runner, state file, and results directory. Do not mix exam2 artifacts with exam1 results.
+`python3 full_benchmark.py --task exam2` runs the integrated exam2 sweep. The grid has exactly 64 cells: one per roster model, with `Q4_0` model weights and `q4_0`/`q4_0` K/V cache quants. Both chain following and elevator use the strict exam2 grader and the flat 128 s per-level timer.
+
+Exam2 artifacts are separate from exam1:
+
+- Candidate state: `state/exam2-state.json`
+- Envelope state: `state/exam2-benchmark-state.json`
+- Answers and server logs: `results/exam2/`
+- Console log: `results/exam2-console.txt`
+- Ledger: `md/exam2-ledger.md`
+
+The exam1 implementation and historical artifacts remain intact. No benchmark has been started locally.

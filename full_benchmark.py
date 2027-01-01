@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""full_benchmark.py -- the ei's envelope (the v9.5 exam
-walk is retired; the ei is the benchmark).
+"""full_benchmark.py -- the exam2 benchmark envelope.
 
-One command: python full_benchmark.py --task exhaustive. The grid is
-v3: (model, model-quant) pairs - 64 models x 15 rungs = 960
-pairs; every pick is 16 bits of real entropy, ONE chance per pair,
-and the pick sweeps all 49 (k, v) cache-quant combinations in one
-acquisition (a fresh 8-bit exam seed each, a per-level timer of
-flat 128s per level (no size scaling)), results only.
+One command: python3 full_benchmark.py --task exam2. Each of the 64
+roster models runs once with Q4_0 model weights and q4_0/q4_0 K/V
+cache quants. Exam2 uses separate state, results, console log, and
+ledger paths from exam1.
 
-The envelope owns what the ei must never worry about: the
-requirements check, the git pull/push rail, the crash commit, the
-SIGINT clean shutdown, the artifact ledger, the log truncation.
+The envelope owns the requirements check, the git pull/push rail,
+the crash commit, the SIGINT clean shutdown, the artifact ledger,
+and the log truncation.
 
-Everything is IDEMPOTENT and RESUMABLE: the state file is rewritten
-after every pick; rerun the same command to resume."""
+Everything is IDEMPOTENT and RESUMABLE: state is rewritten after
+every candidate; rerun the same command to resume."""
 
 from __future__ import annotations
 
@@ -40,8 +37,8 @@ kill_stale_server = llama_server.kill_stale_server
 
 QUANTIZE_BIN = convert_quant.QUANTIZE_BIN
 MODELS_DIR_DEFAULT = "./models"
-STATE_FILE_DEFAULT = "./state/benchmark-state.json"
-RESULTS_FILE_DEFAULT = "./benchmark-results.json"
+STATE_FILE_DEFAULT = "./state/exam2-benchmark-state.json"
+RESULTS_FILE_DEFAULT = "./results/exam2-console.txt"
 SERVER_BIN = llama_server.find_server()
 
 # =========================================================== state
@@ -185,16 +182,18 @@ def preflight_selfcheck() -> None:
     )
     print(f"[preflight] the disk headroom: {free:.1f} GiB free")
 
-    import bench.exam as E
-    from bench.roster import LADDER, dyadic_picks, roster_from_models_md
+    import bench.exam2 as E
+    import exhaustive_run as R
+    from bench.roster import dyadic_picks, roster_from_models_md
 
-    # --- the grader: the flexible subsequence ---
     inst = {"path": ["abc", "def", "ghi"]}
     assert E.score_exam("ANSWER: abc, def, ghi", inst, "stop")
-    assert E.score_exam("ANSWER: x abc y def z ghi", inst, "stop")
+    assert E.score_exam("concise work\nANSWER: abc, def, ghi", inst, "stop")
+    assert not E.score_exam("ANSWER: x abc y def z ghi", inst, "stop")
+    assert not E.score_exam("ANSWER: abc,def,ghi", inst, "stop")
+    assert not E.score_exam("ANSWER: abc, def, ghi\nextra", inst, "stop")
     assert not E.score_exam("ANSWER: abc, ghi, def", inst, "stop")
     assert not E.score_exam("ANSWER: abc, def, ghi", inst, "length")
-    # graded AT the bell - a complete answer still passes
     assert E.score_exam("ANSWER: abc, def, ghi", inst, "time_limit")
     assert not E.score_exam("ANSWER: abc, def, gh", inst, "time_limit")
     assert not E.score_exam("I cannot solve this", inst, "stop")
@@ -210,19 +209,7 @@ def preflight_selfcheck() -> None:
     # --- the paper: the unknown-family branch ---
     assert E.bell_window({}, "no-such-family-xyz", "models") is None
 
-    # --- THE WALK CANARY (the author's ruling: cheap): the seed-1
-    # --- walk's first 20 picks on the canonical mock landscape -
-    # --- regenerated and compared against the frozen sequence. Any
-    # --- walk semantics change is a diff: the walk is the protocol's
-    # --- determinism carrier, and its behavior is pinned here.
-    # (THE WALK CANARY RETIRED: the exhaustive era replaced the walk;
-    # the frozen sequence pinned the walk's semantics - moot now)
-
-    # --- the roster ladder the pool is drawn from (the safe ladder:
-    # --- 15 classic K-quant rungs, F16 last - the imatrix rungs cut) ---
-    assert LADDER[-1] == "F16" and len(LADDER) == 15, (
-        "the ladder must be the full 15 rungs (the exhaustive era)"
-    )
+    assert R.LADDER == ["Q4_0"], "exam2 must use only the Q4_0 model quant"
 
     # --- the roster: the full models.md table, param-ascending ---
     roster = dyadic_picks()
@@ -231,34 +218,28 @@ def preflight_selfcheck() -> None:
     )
     assert roster[0][0] == "SmolLM2-135M-Instruct", "the roster's param-ascending order broken"
 
-    # --- the pool: the full v2 candidate census (the dry-run check,
-    # folded in): every family x every rung x every kv pair, the
-    # drawn-set coherent with the state file ---
-    import exhaustive_run as R
-
     pool = R.the_pool()
-    n_kv = len(R.KV_LADDER)
-    total = len(pool) * n_kv * n_kv
-    n_picks = len(dyadic_picks())
-    assert len(pool) == n_picks * len(LADDER), (
-        f"the pool must be {n_picks} x {len(LADDER)} = {n_picks * len(LADDER)} "
-        f"pairs, got {len(pool)} (the grid reshaped - update me when the truth changes)"
-    )
-    assert n_kv == 7, f"the KV ladder must be 7 quants, got {n_kv}"
-    assert R.PICK_BITS == 16, "the pick must be 16 bits in v3"
+    total = len(pool) * len(R.KV_LADDER) ** 2
+    assert len(roster) == 64, f"the roster must carry 64 models, got {len(roster)}"
+    assert len(pool) == len(roster), "exam2 must have exactly one pool pair per model"
+    assert total == 64, f"exam2 must have exactly 64 cells, got {total}"
+    assert R.KV_LADDER == ["q4_0"], "exam2 must use only q4_0 for K and V"
+    assert R.PICK_BITS == max(1, (len(pool) - 1).bit_length()), "the pick width must fit the pool"
+    assert R.PICK_BITS == 6, "the 64-model pool must use six pick bits"
     fams = {f for f, _ in pool}
-    assert len(fams) == len(dyadic_picks()), (
-        f"the grid must carry {len(dyadic_picks())} models, got {len(fams)}"
-    )
-    assert len(LADDER) == 15 and LADDER[-1] == "F16", (
-        "the LADDER must be the full 15 rungs (the exhaustive era)"
-    )
+    assert len(fams) == len(roster), "the grid must carry every roster model exactly once"
     if os.path.isfile(R.EXHAUSTIVE_STATE_FILE):
         with open(R.EXHAUSTIVE_STATE_FILE, encoding="utf-8") as fh:
             st = json.load(fh)
-        drawn = set(st.get("done", []))
-        assert len(drawn) <= total, "the drawn-set exceeds the pool - corrupt state"
-        rec_fams = {r.get("fam") for r in st.get("results", [])}
+        candidates = st.get("candidates", {})
+        assert len(candidates) <= total, "the candidate set exceeds the grid - corrupt state"
+        assert all(
+            isinstance(key, str)
+            and len(key.split("|")) == 4
+            and key.split("|")[1:] == ["Q4_0", "q4_0", "q4_0"]
+            for key in candidates
+        ), "exam2 state contains a malformed cell or a quant outside Q4_0/q4_0/q4_0"
+        rec_fams = {key.split("|", 1)[0] for key in candidates}
         assert rec_fams <= fams, "results name families outside the roster - corrupt state"
 
     # --- the disk: an f16 download needs headroom (the 8 GiB gate
@@ -339,13 +320,15 @@ def git_tail(args: argparse.Namespace) -> None:
     is uploaded wholesale, so all debug data is always available
     remotely."""
     stamp("committing artifacts to git (state, results, dumps, mem sidecars)")
-    paths = [args.state_file, args.results_file, "results.txt"]
+    import exhaustive_run as R
+
+    paths = [args.state_file, args.results_file]
     # the ledger is a first-class artifact: every commit carries
     # the latest regeneration (the progress pushes depend on it)
-    if os.path.isfile("md/exhaustive.md"):
-        paths += ["md/exhaustive.md"]
-    if os.path.isfile(EI_STATE := "state/exhaustive-state.json"):
-        paths += [EI_STATE]
+    if os.path.isfile(R.LEDGER_FILE):
+        paths += [R.LEDGER_FILE]
+    if os.path.isfile(R.EXHAUSTIVE_STATE_FILE):
+        paths += [R.EXHAUSTIVE_STATE_FILE]
     # the results tree wholesale: exam answers + logs, the historical
     # dumps and sidecars that predate the split. THE ARG-LIST FIX
     # (the author's report: [Errno 7] Argument list too long): the
@@ -460,7 +443,10 @@ def sigint_shutdown(_signum: int, _frame: Any, args: argparse.Namespace | None =
     # (the 119MB granite-3.1 lesson)
     import glob as _glob
 
-    for p in _glob.glob("results/exhaustive/**/exam-server-*.log", recursive=True):
+    import exhaustive_run as R
+
+    pattern = os.path.join(R.RESULTS_DIR, "**", "exam-server-*.log")
+    for p in _glob.glob(pattern, recursive=True):
         try:
             if os.path.getsize(p) > 20 * 2**20:
                 with open(p, encoding="utf-8", errors="replace") as fh:
@@ -501,35 +487,28 @@ def install_sigint_handler(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        description="the protocol ei: every candidate of the "
-        "960-pair pool (the full 64-model roster x LADDER) gets ONE "
-        "chance - a fresh 8-bit exam seed per candidate, a per-level "
-        "timer of flat 128s per level (no size scaling), results only"
+        description="exam2: 64 roster models, one Q4_0/q4_0/q4_0 cell "
+        "each, with a flat 128s timer per level"
     )
     ap.add_argument("--models-dir", default=MODELS_DIR_DEFAULT)
     ap.add_argument("--state-file", default=STATE_FILE_DEFAULT)
     ap.add_argument("--results-file", default=RESULTS_FILE_DEFAULT)
     ap.add_argument(
         "--task",
-        default="exhaustive",
-        choices=["exhaustive"],
-        help="the benchmark: the exhaustive sweep (exhaustive is deprecated)",
+        default="exam2",
+        choices=["exam2"],
+        help="run the exam2 benchmark",
     )
     ap.add_argument(
         "--clean",
         action="store_true",
-        help="delete the exhaustive state UP FRONT - a fresh pool, "
-        "every chance restored; era changes only",
+        help="delete the exam2 state up front and start fresh",
     )
     ap.add_argument(
         "--seed",
         type=int,
         default=1,
-        help="the walker seed: ONE seed for the whole run, all the "
-        "walkers (the v2 ruling). The same seed reproduces the same "
-        "walk exactly; different seeds explore the same landscape "
-        "by different paths (the exam histories are shared - the "
-        "exams are candidate-deterministic)",
+        help="retained for compatibility; exam2 uses deterministic roster order",
     )
     return ap
 
@@ -537,7 +516,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     """The crash-safe entry: the git tail ALWAYS runs - on a clean
     finish, on any exception (the traceback is stamped into
-    results.txt and committed as a CRASH artifact), and on SIGINT
+    the console log and committed as a CRASH artifact), and on SIGINT
     (the existing handler). A crashed run must still upload its
     state and results - the author's session-43 ruling: the git
     rail runs always, and the crash is REPORTED, not dropped on
@@ -563,7 +542,7 @@ def main() -> None:
                 tee_output.uninstall()
             except Exception as e:
                 stamp(f"results logging stop failed (ignored): {e}")
-            with open("results.txt", "a", encoding="utf-8") as f:
+            with open(args.results_file, "a", encoding="utf-8") as f:
                 f.write(f"\n===== CRASH {time.strftime('%Y-%m-%dT%H:%M:%S')} =====\n{tb}\n")
             try:
                 git_tail(args)
@@ -578,10 +557,10 @@ def _run(args: argparse.Namespace) -> None:
     install_sigint_handler(args)
     check_requirements()
     git_sync_check()
-    tee_output.install()
+    tee_output.install(args.results_file)
     # THE COMMIT ID IN THE LOG (the author's audit request): the
     # sync check runs before the tee, so its print never reached
-    # results.txt - the pulls were invisible in the log. The id
+    # the console log - the pulls were invisible in the log. The id
     # stamps here, INSIDE the tee, so every section carries the
     # running code's identity.
     _rc, _local, _err = git_ops.rev_parse("HEAD")
@@ -591,32 +570,19 @@ def _run(args: argparse.Namespace) -> None:
     preflight_selfcheck()
     state = load_state(args.state_file)
     stamp_disk(state, args.state_file)
-    if args.task == "exhaustive":
-        # protocol ei: the epitome of simplicity - every
-        # candidate of the 960-pair pool (the full 64-model roster
-        # x LADDER, ONE chance each), a fresh 8-bit
-        # exam per candidate, a per-level timer of min(pair gguf x
-        # flat 128s per level), results only.
-        # Runs INSIDE full_benchmark's envelope: the crash rail, the
-        # SIGINT saves, the artifact commits, the log truncation.
+    if args.task == "exam2":
         import exhaustive_run as R
 
         if args.clean and os.path.isfile(R.EXHAUSTIVE_STATE_FILE):
-            # simple: delete the state file - main() treats a
-            # missing file as a fresh pool, every chance restored
             os.remove(R.EXHAUSTIVE_STATE_FILE)
-            stamp("ei: state deleted (--clean) - a fresh pool")
+            stamp("exam2: state deleted (--clean) - a fresh grid")
 
         def push_progress(n: int) -> None:
-            # the watchability ruling, ei-shaped: after every
-            # pair the ledger + state + all 49 (k, v) answers commit
-            # and push - the full model-quant sweep lands as one
-            # unit, a multi-hour run is readable remotely as it goes
             tee_output.uninstall()
             try:
                 git_tail(args)
             finally:
-                tee_output.install()
+                tee_output.install(args.results_file)
 
         try:
             R.main(on_progress=push_progress, walker_seed=args.seed)
@@ -632,7 +598,7 @@ def _run(args: argparse.Namespace) -> None:
             except Exception as e:
                 stamp(f"git tail failed (ignored): {e}")
             finally:
-                tee_output.install()
+                tee_output.install(args.results_file)
         return
 
     tee_output.uninstall()

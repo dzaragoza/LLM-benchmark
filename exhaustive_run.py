@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""exhaustive_run.py - protocol exhaustive v2: walkers over exam histories.
+"""Deterministic exam2 sweep with strict chain and elevator grading.
 
-The STATE is the exam-history store (bench/exhaustive.py): per candidate
-(model, model_quant, k, v), a level-by-level record - pass times
-and timeout budgets. The walker derives its scores from the
-histories under its budget; the runner CONTINUES each candidate's
-exam from its frontier level when the walker requests work. The
-kv sweep amortization stays: the picked pair's quant file is
-acquired once, all 49 candidates examined under the current budget.
-
-The walker seed: ONE for the whole run (default 1), all walkers;
-the exam seeds are candidate-deterministic (the same candidate =
-the same exam instance, so re-runs continue the same exam).
+Each roster model runs once with model quant Q4_0 and K/V quants
+q4_0/q4_0. State, answers, logs, and ledger are separate from exam1.
+Levels retain the flat 128s timer and resumable histories.
 """
 
 from __future__ import annotations
@@ -30,7 +22,7 @@ import infra.llama_server as llama_server
 from bench import state_store as _state_store
 from bench import exhaustive
 from bench.contracts import warn_contract
-from bench.exam import (
+from bench.exam2 import (
     ask_exam,
     bell_window,
     build_chain,
@@ -39,7 +31,7 @@ from bench.exam import (
     elevator_prompt,
     score_exam,
 )
-from bench.roster import LADDER
+LADDER = ["Q4_0"]
 
 # --- the entropy source: real randomness, never pseudorandom -------------
 
@@ -69,37 +61,15 @@ def entropy_bits(n: int) -> int:
     return val
 
 
-# --- the pool, v3: (model, rung) pairs, kv-swept at pick time -------------
-# the 16-bit pick: 11 bits the model index (the pool index), 5 bits
-# the model rung (LADDER). One chance per PAIR; the pair's pick
-# sweeps every KV_LADDER x KV_LADDER combination (49 candidates).
-# THE FULL KV LADDER (the exhaustive era): the 7 kv quants - 49
-# combos per pair (the author's ruling)
-KV_LADDER = [
-    "f16",
-    "q8_0",
-    "q4_0",
-    "q4_1",
-    "iq4_nl",
-    "q5_0",
-    "q5_1",
-]
-# 6 model index + 10 rung; unused in the exhaustive sweep, kept for
-# the full 64-model grid's pick encoding
-PICK_BITS = 16
+KV_LADDER = ["q4_0"]
+PICK_BITS = 6
 
 
 def the_pool() -> list[tuple[str, str]]:
-    """The grid's pool: the FULL ROSTER (all 64 models of md/models.md)
-    x the ladder - 64 models x 15 rungs = 960 pairs, deterministic
-    order. One chance per pair; the pick sweeps all 49 kv
-    combinations, so the pool of CANDIDATES is 960 x 49 = 47,040.
+    """Return the 64 model/Q4_0 pairs in deterministic roster order.
 
-    NO SIZE GATE (the author's ruling, unchanged): every pair is
-    live. A candidate too large for the device dies at the
-    llama-server launch, its honest recorded verdict: server_failed
-    - the server auto-shrinks the context to fit when it can, and
-    fails outright when it cannot."""
+    Every pair has exactly one K/V cell: q4_0/q4_0. There is no size
+    gate; launch failures remain honest candidate results."""
     from bench.roster import dyadic_picks
 
     pool: list[tuple[str, str]] = []
@@ -198,12 +168,6 @@ def _least_likely_f16(
     fams = os.listdir(models_dir)
     if len(fams) <= 1:
         return None  # never delete the only directory on disk
-    # per family: how many of its (model, quant) pairs are still
-    # untried - the future need for its f16 (each untried pair,
-    # when picked, re-quantizes from the f16 and sweeps all its kv
-    # combinations in that one acquisition). A v3 done-key is the
-    # pool index of the pair: a swept pair's whole 49-combination
-    # space went with its one acquisition.
     remaining: dict[str, int] = {}
     for pair_key, (fam, _rung) in enumerate(pool):
         if str(pair_key) in done:
@@ -294,7 +258,9 @@ def disk_watchdog(
 
 # the ei's state file (module-level: full_benchmark's
 # --clean wipes it before main() runs)
-EXHAUSTIVE_STATE_FILE = "state/exhaustive-state.json"
+EXHAUSTIVE_STATE_FILE = "state/exam2-state.json"
+RESULTS_DIR = "results/exam2"
+LEDGER_FILE = "md/exam2-ledger.md"
 
 # the active family: a one-slot holder the watchdog reads
 _ACTIVE_FAMILY: list[str] = [""]
@@ -409,13 +375,8 @@ def run_pair(
     port: int,
     budget_s: float,
 ) -> None:
-    """One (model, model-quant) pair under the walker's budget: ONE
-    acquisition, then the 49 candidates' exam CONTINUATIONS - each
-    candidate whose history needs work under this budget resumes
-    its exam from its frontier level; settled candidates cost
-    nothing (the derivation reads the history). The pair's quant
-    file is deleted at the end (the gc owns the f16s)."""
-    from bench.exam import bell_window
+    """Run one Q4_0/q4_0/q4_0 candidate with resumable exam2 history."""
+    from bench.exam2 import bell_window
     from bench.roster import dyadic_picks
 
     warn_contract(
@@ -444,15 +405,12 @@ def run_pair(
         if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), budget_s)
     ]
     if not work_early:
-        print(f"[exhaustive] {fam} {rung}: no work under {budget_s:g}s - nothing to do")
+        print(f"[exam2] {fam} {rung}: no work under {budget_s:g}s - nothing to do")
         _ACTIVE_FAMILY[0] = ""
         return
 
     gguf = _acquire(fam, rung, models_dir)
     if not gguf:
-        # the acquire failed: mark the launch failure on all 49
-        # candidates (the walker sees a failed cell - settled,
-        # scoreless, not worth re-acquiring under any budget)
         for k in KV_LADDER:
             for v in KV_LADDER:
                 key = exhaustive.cand_key(fam, rung, k, v)
@@ -496,7 +454,7 @@ def run_pair(
     work = work_list(budget_s)
     n_settled = len(KV_LADDER) ** 2 - len(work)
     print(
-        f"[exhaustive] {len(work)} candidates need work under {budget_s:g}s "
+        f"[exam2] {len(work)} candidates need work under {budget_s:g}s "
         f"({n_settled} settled from history)"
     )
 
@@ -520,11 +478,11 @@ def run_pair(
             if budget_s < 128.0 and exhaustive._cell_pass_count(hist) > 0:
                 print()
                 print(
-                    f"[exhaustive] a score found in the prospect (k={k} v={v}) - "
+                    f"[exam2] a score found in the prospect (k={k} v={v}) - "
                     f"ABORTING the prospect, DIG at t=128s starts immediately"
                 )
                 dig_work = work_list(128.0)
-                print(f"[exhaustive] the dig: {len(dig_work)} candidates need work under 128s")
+                print(f"[exam2] the dig: {len(dig_work)} candidates need work under 128s")
                 for k2, v2, key2, hist2 in dig_work:
                     _run_combo(fam, rung, k2, v2, gguf, ctx, models_dir, port, 128.0, hist2, state)
                     candidates[key2] = hist2
@@ -535,12 +493,6 @@ def run_pair(
         else:
             print()
     finally:
-        # THE QUANT KEEP RULE (the author's ruling): the intermediate
-        # quants (q4_0, q8_0) STAY on disk after the sweep - the
-        # small model count makes keeping them viable (no re-quantize
-        # on the next visit or the replay). The gc's behavior is
-        # UNCHANGED (the stranded-quant sweep and the f16 eviction
-        # still apply on the disk trigger).
         _ACTIVE_FAMILY[0] = ""
     return
 
@@ -558,7 +510,7 @@ def _run_combo(
     history: dict[Any, Any],
     state: dict[str, Any] | None = None,
 ) -> dict[Any, Any]:
-    """One candidate's exam CONTINUATION under the walker's budget.
+    """One candidate's exam continuation under the requested budget.
     The candidate's history is the record: the exam resumes at the
     frontier level (the first unmeasured level, or the level whose
     timeout was under a smaller budget); passes and timeouts update
@@ -568,7 +520,7 @@ def _run_combo(
     exam_seed = exhaustive.EXAM_SEED  # the repetition counter: always 1 (one exam per candidate)
     instance_key = exhaustive.exam_instance_key(fam, rung, k_quant, v_quant)
     kv_tag = f"{rung}-k{k_quant}-v{v_quant}"
-    answers_dir = os.path.join("results", "exhaustive", fam)
+    answers_dir = os.path.join(RESULTS_DIR, fam)
     os.makedirs(answers_dir, exist_ok=True)
     answers_path = os.path.join(answers_dir, f"{kv_tag}.jsonl")
     log_path = os.path.join(answers_dir, f"exam-server-{kv_tag}.log")
@@ -730,7 +682,7 @@ def _run_combo(
 
 
 def write_ledger(st: dict[str, Any] | None = None) -> None:
-    """THE EXHAUSTIVE LEDGER (md/exhaustive.md), the author's spec:
+    """THE EXAM2 LEDGER (md/exam2-ledger.md), the author's spec:
     - at the top: the top scoring candidate in each time tier
       (<=32s, <=64s, <=128s)
     - per model: the highest score at t=128s, with the quant
@@ -738,7 +690,7 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
     Simple as possible: collect the data, make predictions after.
     """
     if st is None:
-        st = exhaustive.load_state()
+        st = exhaustive.load_state(EXHAUSTIVE_STATE_FILE)
     cands = st.get("candidates", {})
     from bench.roster import dyadic_picks
     from bench.exhaustive import _param_of
@@ -780,7 +732,7 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
         return f"{r['fam']} {r['rung']} k={r['k']} v={r['v']}"
 
     lines = [
-        "# exhaustive.md - the exhaustive ledger",
+        "# exam2-ledger.md - the exam2 ledger",
         "",
         "## the score frontier (t=128s)",
         "",
@@ -823,14 +775,12 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
             f"k={best['k']} v={best['v']} | {best['t128']:.1f} |"
         )
 
-    with open("md/exhaustive.md", "w", encoding="utf-8") as fh:
+    with open(LEDGER_FILE, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
 def _delete_quant(famdir: str, rung: str) -> None:
-    """THE FILE RULE (the author's exhaustive ruling): the model
-    quant file dies after its 49-kv run completes (the F16 rung IS
-    the f16 - never deleted here). A missing file is a no-op."""
+    """Delete a completed model quant; F16 sources are handled separately."""
     import infra.hf_download as hf_download
 
     if rung == "F16":
@@ -842,9 +792,7 @@ def _delete_quant(famdir: str, rung: str) -> None:
 
 
 def _delete_f16(famdir: str) -> None:
-    """THE MODEL'S F16 dies after ALL its quants + the F16 rung are
-    done (the author's rule) - the family's disk footprint reaches
-    zero; the next model's download has the full budget."""
+    """Delete the source F16 after the model's single exam2 cell."""
     import glob
 
     for p in glob.glob(os.path.join(famdir, "*-f16.gguf")):
@@ -872,19 +820,7 @@ def _est_size_gib_of(r: dict[str, Any]) -> float | None:
 
 
 def main(on_progress: Any = None, walker_seed: int = 1) -> None:
-    """THE EXHAUSTIVE COLLECTION (the author's ruling): the search
-    degenerated into exhaustive anyway - hours spent predicting
-    erratically; collect the data first, predict after.
-
-    For each model (parameter size ascending), for each model quant
-    (bits-per-weight ascending), all 49 kv combos measured with the
-    flat per-level timer (128s every level, no size scaling), else
-    128s). The histories accumulate exactly as before (the same
-    candidates, the same exams); the state is the same schema. The
-    FILE LIFECYCLE (the author's ruling): the model quant file is
-    deleted after its 49-kv run completes; the model's f16 is
-    deleted after all its quants + the F16 rung are done. No gc.
-    """
+    """Run every roster model once with Q4_0/q4_0/q4_0 and flat 128s levels."""
     import socket
 
     _orig_getaddrinfo = socket.getaddrinfo
@@ -900,17 +836,17 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
     port = int(os.environ.get("EXHAUSTIVE_PORT", "8210"))
 
     print(
-        "[exhaustive] the deterministic sweep: models ascending, "
-        "quants ascending, 49 kv, flat per-level timer 128s"
+        "[exam2] the deterministic sweep: 64 models, "
+        "Q4_0/q4_0/q4_0, flat per-level timer 128s"
     )
 
-    st = exhaustive.load_state()
+    st = exhaustive.load_state(EXHAUSTIVE_STATE_FILE)
     candidates = st.setdefault("candidates", {})
 
     def save() -> None:
         _state_store.save_state(EXHAUSTIVE_STATE_FILE, st)
 
-    from bench.roster import LADDER as RUNG_LADDER
+    RUNG_LADDER = LADDER
     from bench.roster import dyadic_picks
     from bench.exhaustive import _param_of
 
@@ -933,7 +869,7 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
         famdir = os.path.join(models_dir, fam)
         for rung in RUNG_LADDER:
             n_done += 1
-            print(f" [exhaustive] {fam} {rung} (pair {n_done} of {n_total})", end="", flush=True)
+            print(f" [exam2] {fam} {rung} (pair {n_done} of {n_total})", end="", flush=True)
             # skip: every candidate settled at 128 already?
             work = [
                 (k, v)
@@ -942,7 +878,7 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
                 if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), 128.0)
             ]
             if not work:
-                print(f"[exhaustive] {fam} {rung}: all 49 settled from history - skip")
+                print(f"[exam2] {fam} {rung}: candidate settled from history - skip")
                 _delete_quant(famdir, rung)
                 # NO COMMIT on a skip: on_progress is the commit/push
                 # hook - a pair where no candidate ran must not commit
@@ -978,7 +914,6 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
             progress()
             if on_progress is not None:
                 on_progress(n_done)
-        # the f16 dies after all the quants + the F16 rung
         _delete_f16(famdir)
     print(f"\n{n_total}")
-    print("[exhaustive] the sweep is complete")
+    print("[exam2] the sweep is complete")

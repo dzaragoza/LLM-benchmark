@@ -1,6 +1,18 @@
 # Pick your model
 
-*Results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 6.061B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
+## Current benchmark: exam2
+
+```
+python3 full_benchmark.py --task exam2
+```
+
+- The full 64-model roster runs exactly one cell per model: `Q4_0` weights with `q4_0` K and `q4_0` V cache quants.
+- Each cell runs chain following and elevator with strict answer grading and a flat 128 s timer per level.
+- Exam2 writes to `state/exam2-state.json`, `results/exam2/`, `results/exam2-console.txt`, and `md/exam2-ledger.md`; it does not overwrite exam1 artifacts.
+
+---
+
+*Historical exam1 results from the exhaustive sweep (task `exhaustive`): the 64-model roster of `md/models.md`, spanning **0.135B to 6.061B parameters** across ~20 model families* — every model x 15 weight-quant rungs x 49 KV-cache pairs = 47,040 candidates, each run against the chain exam with a flat 128 s per level. The score is the highest exam level passed. Full ledger: `md/exhaustive.md`, per-candidate logs: `results/exhaustive/`.*
 
 Pick the **largest context size that fits your machine**. Bigger context means the model can work with longer documents without losing track of what was said at the beginning.
 
@@ -15,7 +27,7 @@ So the same model line gets a different VRAM ceiling per OS; the tiers below are
 
 **All results were measured on commodity hardware — no accelerator, no tensor cores.** The test system is a **Lenovo ThinkCentre M75q Gen 2 Tiny (model 11JNCTO1WWNL3)**, per Lenovo PSREF: AMD Ryzen™ 7 PRO 5755GE (8C/16T, 3.2–4.6 GHz, 16 MB L3), **64 GB DDR4-3200 SODIMM** (2×32 GB, dual channel), and **integrated AMD Radeon™ Graphics (RADV RENOIR) with 32 GiB shared VRAM — an iGPU with no dedicated tensor/tensor-core support**, running llama.cpp build 11669 via Vulkan. Every number on this page was produced by that off-the-shelf mini PC; the tiers below use its reported memory. On a dedicated GPU read the VRAM line, on an iGPU the system RAM.
 
-## The winner
+## The exam1 winner
 
 - **Model**: Ministral-3-3B-Instruct-2512 — Q4_K_S weights, q5_0 K cache, q4_1 V cache
 - **Context**: 262,144 tokens (256k)
@@ -28,9 +40,9 @@ Run it yourself:
 llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1
 ```
 
-## Memory tiers (dyadic, from llama-server's reported memory)
+## Exam1 memory tiers (dyadic, from llama-server's reported memory)
 
-Tiers are powers of two, starting at 0.5 GiB. The winner of each tier is the **highest-scoring cell of the current 64-model roster whose own reported memory fits the tier** — memory read from llama-server's `-lv 4` census of that exact quant/KV/context cell, not the f16 size — ties broken by the lower total pass time, as in `md/exhaustive.md`. Run the tier winner with:
+Tiers are powers of two, starting at 0.5 GiB. The winner of each tier is the **highest-scoring exam1 cell of the 64-model roster whose own reported memory fits the tier** — memory read from llama-server's `-lv 4` census of that exact quant/KV/context cell, not the f16 size — ties broken by the lower total pass time, as in `md/exhaustive.md`. Run the tier winner with:
 
 | tier | winner | level | cell | reported memory | total time | command |
 |---|---|---|---|---|---|---|
@@ -41,7 +53,9 @@ Tiers are powers of two, starting at 0.5 GiB. The winner of each tier is the **h
 | **8 GiB** | gemma-4-e2b-it | 9 | Q4_1, k=f16 v=q4_1, 128k ctx | 2.17 GiB | 380.3 s | `llama-server -m gemma-4-e2b-it-Q4_1.gguf --cache-type-k f16 --cache-type-v q4_1 -fa on --parallel 1` |
 | **16 GiB** | **Ministral-3-3B-Instruct-2512** | **12** | Q4_K_S, k=q5_0 v=q4_1, 256k ctx | 10.75 GiB | 879.9 s | `llama-server -m Ministral-3-3B-Instruct-2512-Q4_K_S.gguf --cache-type-k q5_0 --cache-type-v q4_1 -fa on --parallel 1` |
 
-## How we ranked the field
+## How we ranked the exam1 field
+
+The retired exam1 command was:
 
 ```
 python3 full_benchmark.py --task exhaustive
