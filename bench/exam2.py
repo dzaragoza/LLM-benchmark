@@ -20,13 +20,13 @@ Every input is well-formed: it has exactly one valid solution and uses every row
 
 CHAIN_INSTRUCTIONS = """Task 1: chain following
 Each pair (A, B) means that B immediately follows A.
-Your goal is to find the head and list every token in chain order. The head is not given in the task.
+Your goal is to find the head and list every token in chain order.
 The head is the only token that appears as a first item but never as a second item. Follow each pair until you reach the token that never appears as a first item."""
 
 ELEVATOR_INSTRUCTIONS = """Task 2: elevator
 Each row shows a floor number, a token, and a signed jump.
 From a floor, add the jump to the floor number to find the next floor. A jump of 0 marks the tail.
-Your goal is to find the head floor and list every token in visit order. The head floor is not given in the task.
+Your goal is to find the head floor and list every token in visit order.
 The head floor is the only floor not reached by another floor's nonzero jump. Follow the jumps until you reach the row whose jump is 0."""
 
 ANSWER_INSTRUCTIONS = """You may show concise work before the answer. Your final line must match the example format exactly: the text ANSWER: followed by one space, then the tokens in order with one comma and one space between them. Do not add brackets, extra words, or trailing punctuation, and do not write anything after the final line."""
