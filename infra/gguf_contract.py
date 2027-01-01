@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 4
+CONTRACT_VERSION = 5
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -72,6 +72,7 @@ class _Source:
     template: Any
     literals: dict[str, int]
     pair_separator: _Special | None = None
+    bpe_cleanup: bool = False
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -318,7 +319,13 @@ def _load_source(root: Path) -> _Source:
         template is None or isinstance(template, (str, list)),
         f"unsupported chat template type in {root}",
     )
-    return _Source(specials, add_flags, template, literals, pair_separator)
+    tokenizer_model = tokenizer.get("model")
+    bpe_cleanup = (
+        isinstance(tokenizer_model, dict)
+        and tokenizer_model.get("type") == "BPE"
+        and tokenizer_config.get("clean_up_tokenization_spaces") is True
+    )
+    return _Source(specials, add_flags, template, literals, pair_separator, bpe_cleanup)
 
 
 def _metadata(path: str) -> dict[str, Any]:
@@ -588,6 +595,7 @@ def install_writer_contract(source_dir: str) -> None:
     import gguf
     import gguf.vocab as vocab_module
     from conversion import ModelBase
+    from transformers import AutoTokenizer
     import conversion.base as conversion_base
 
     if getattr(gguf.GGUFWriter, "_source_contract_installed", False):
@@ -604,6 +612,20 @@ def install_writer_contract(source_dir: str) -> None:
     original = gguf.GGUFWriter.add_key_value
     logger = logging.getLogger(__name__)
     original_load_hparams = ModelBase.load_hparams
+    original_tokenizer_load = AutoTokenizer.from_pretrained
+
+    def checked_tokenizer_load(
+        cls: Any, pretrained_model_name_or_path: Any, *args: Any, **kwargs: Any
+    ) -> Any:
+        if (
+            source.bpe_cleanup
+            and Path(pretrained_model_name_or_path).resolve() == Path(source_dir).resolve()
+        ):
+            kwargs["clean_up_tokenization_spaces"] = False
+            logger.info("disabled destructive clean_up_tokenization_spaces for BPE tokenizer")
+        return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
+
+    AutoTokenizer.from_pretrained = classmethod(checked_tokenizer_load)
 
     class RawConfig:
         def __init__(self, values: dict[str, Any]) -> None:
