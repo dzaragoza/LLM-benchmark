@@ -101,7 +101,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-tiny-MoE-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Phi-3-mini-4k-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Phi-3.5-mini-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| phi-4-mini-instruct | - | (not measured) | - | - |
+| phi-4-mini-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Ministral-3-3B-Instruct-2512 | - | (not measured) | - | - |
 | Qwen1.5-4B-Chat | - | (not measured) | - | - |
 | NVIDIA-Nemotron-3-Nano-4B-BF16 | - | (not measured) | - | - |
