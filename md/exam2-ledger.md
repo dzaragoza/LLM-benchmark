@@ -108,7 +108,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | NVIDIA-Nemotron-3-Nano-4B-BF16 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3-4B | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.0 |
 | Qwen3-4B-Instruct-2507 | 2 | Q4_0 | k=q4_0 v=q4_0 | 92.5 |
-| MiniCPM3-4B | - | (not measured) | - | - |
+| MiniCPM3-4B | 1 | Q4_0 | k=q4_0 v=q4_0 | 11.5 |
 | Hunyuan-4B-Instruct | - | (not measured) | - | - |
 | gemma-3-4b-it | - | (not measured) | - | - |
 | xgen-small-4B-instruct-r | - | (not measured) | - | - |
