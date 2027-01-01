@@ -69,7 +69,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct-16k | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | qwen3-1.7b-gsm8k-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| AceInstruct-1.5B | - | (not measured) | - | - |
+| AceInstruct-1.5B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Hunyuan-1.8B-Instruct | - | (not measured) | - | - |
 | Qwen1.5-1.8B-Chat | - | (not measured) | - | - |
 | Qwen3-1.7B | - | (not measured) | - | - |
