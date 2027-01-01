@@ -50,8 +50,8 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.0-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.1-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-1b-fc-r | 1 | Q4_0 | k=q4_0 v=q4_0 | 3.7 |
-| MiniCPM-S-1B-sft | - | (not measured) | - | - |
-| MiniCPM-1B-sft | - | (not measured) | - | - |
+| MiniCPM-S-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| MiniCPM-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-h-1b | - | (not measured) | - | - |
 | Yi-Coder-1.5B-Chat | - | (not measured) | - | - |
 | OLMo-2-0425-1B-Instruct | - | (not measured) | - | - |
