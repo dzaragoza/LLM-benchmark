@@ -148,7 +148,7 @@ def preflight_gc() -> None:
                 os.remove(p)
                 print(f"[preflight] gc: removed stranded {os.path.basename(p)}")
             continue
-        # 2. the least-likely f16 eviction (the imatrix stays behind)
+        # 2. the least-likely f16 eviction
         victim = R._least_likely_f16("models", set(), R._GC_DONE_SET, R._GC_POOL)
         if not victim:
             break  # the sources exhausted: the assert will fire with the reason
@@ -314,8 +314,8 @@ def git_tail(args: argparse.Namespace) -> None:
     the .gitignore.
 
     The rule (the author's v8 ruling): models/ holds ONLY re-
-    downloadable or re-creatable data (quants, safetensors sources,
-    the imatrix); every benchmark OUTPUT - exam answers, server and
+    downloadable or re-creatable data (quants and safetensors
+    sources); every benchmark OUTPUT - exam answers, server and
     quantize logs, dumps, sidecars - lives in the results/ tree and
     is uploaded wholesale, so all debug data is always available
     remotely."""
@@ -335,7 +335,7 @@ def git_tail(args: argparse.Namespace) -> None:
     # tree holds 30k+ files and the glob overflowed exec's argv -
     # add the DIRECTORIES (git recurses) instead of every file.
     paths += ["results"]
-    # tool failure logs from models/ (quantize/convert/imatrix) are
+    # tool failure logs from models/ (quantize/convert) are
     # BENCHMARK DEBUG DATA: they explain why a rung could not be
     # created - uploaded, never left stranded on the machine.
     # The gc's eliminations DELETE these logs from models/ - the
@@ -344,7 +344,6 @@ def git_tail(args: argparse.Namespace) -> None:
     # on an existing-file list never stages a deletion)
     paths += glob.glob("models/*/quantize-*.log")
     paths += glob.glob("models/*/convert-f16.log")
-    paths += glob.glob("models/*/imatrix.log")
     deleted = git_ops.ls_files_deleted("models/")
     if deleted:
         rc, err = git_ops.add(deleted)

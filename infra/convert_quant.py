@@ -29,118 +29,6 @@ QUANTIZE_BIN = os.path.join(
 )
 CONVERTER = "./infra/run_converter.py"
 
-IMATRIX_BIN = os.path.join(
-    ".", "llama-b13865", "llama-imatrix.exe" if os.name == "nt" else "llama-imatrix"
-)
-
-# types the b13865 quantizer refuses without an importance matrix
-# (llama-quantize: "this quantization requires an importance matrix")
-IMATRIX_RUNGS = {
-    "IQ1_S",
-    "IQ1_M",
-    "TQ1_0",
-    "TQ2_0",
-    "IQ2_XXS",
-    "IQ2_XS",
-    "IQ2_S",
-    "IQ2_M",
-    "Q2_K_S",
-    "IQ3_XXS",
-    "IQ3_XS",
-    "IQ3_S",
-    "IQ3_M",
-    "IQ4_NL",
-    "IQ4_XS",
-    "Q1_0",
-    "Q2_0",
-}
-
-# calibration text for the imatrix: the full arena English sample
-# (arena/english_sample.json) flattened to plain text by
-# build_imatrix_corpus.py (all 5000 conversations, every turn)
-IMATRIX_CORPUS = "./data/imatrix-corpus.txt"
-
-
-def _device_lost(log: str) -> bool:
-    """the vulkan device-lost signature in a tool's log (the RADV
-    OOM path: 'Not enough memory for command submission' ->
-    'device lost on Vulkan0'). Used by the imatrix retry - a
-    transient driver failure deserves one retry, a persistent tool
-    failure does not."""
-    try:
-        with open(log, errors="replace") as fh:
-            return "device lost" in fh.read()
-    except OSError:
-        return False
-
-
-def ensure_imatrix(fam: str, famdir: str, f16: str) -> str | None:
-    """Build the family's importance matrix once (from the f16, with the
-    repo corpus as calibration text) and return its path. llama-imatrix
-    writes <f16>.imatrix next to the model; reused on reruns."""
-    out = f16 + ".imatrix"
-    if os.path.isfile(out):
-        return out
-    txt = os.path.join(famdir, "imatrix-calib.txt")
-    # every quantized tensor needs imatrix data or llama-quantize bails
-    # out ("Missing importance matrix ... in a very low-bit
-    # quantization"); the full arena corpus (10 MB, built once by
-    # build_imatrix_corpus.py) exercises every tensor
-    if not os.path.isfile(IMATRIX_CORPUS):
-        import subprocess
-
-        print("  [2] building the imatrix calibration corpus from the arena sample")
-        r = subprocess.run([sys.executable, "build_imatrix_corpus.py"], cwd=".")
-        if r.returncode != 0 or not os.path.isfile(IMATRIX_CORPUS):
-            fail(
-                2,
-                "imatrix",
-                "could not build the calibration corpus (build_imatrix_corpus.py failed)",
-                GUIDE[2],
-            )
-    # THE CALIB IS IDEMPOTENT: if txt exists (a hardlink of the
-    # corpus from a previous attempt, or a copy), reuse it - the
-    # content is identical, the inode does not matter. The retry
-    # path previously fell into shutil.copyfile's SameFileError
-    # (the existing calib IS a link of the corpus, same inode),
-    # build_crashing every subsequent IQ rung of the family forever
-    # (the 2,597-record flood in the state).
-    if not os.path.isfile(txt):
-        try:
-            os.link(IMATRIX_CORPUS, txt)
-        except OSError:
-            import shutil
-
-            shutil.copyfile(IMATRIX_CORPUS, txt)
-    log = os.path.join(famdir, "imatrix.log")
-    print(
-        f"  [2] computing importance matrix from {os.path.basename(f16)} "
-        "(output hidden; shown on error)"
-    )
-
-    # THE GENTLE IMATRIX (the vulkan guard): the default submission
-    # (batch 2048 x 4 seqs) trips RADV's 'Not enough memory for
-    # command submission' -> device lost -> the machine can crash.
-    # A quarter of the batch (512) keeps the command buffers small -
-    # the imatrix quality is a per-tensor statistic, insensitive to
-    # the batch shape.
-    def imatrix_cmd() -> list[str]:
-        return [IMATRIX_BIN, "-m", f16, "-f", txt, "-o", out, "--no-ppl", "--batch-size", "512"]
-
-    rc = run_quiet(imatrix_cmd(), log, 2, "imatrix", "llama-imatrix run")
-    if rc != 0 and _device_lost(log):
-        # THE DEVICE-LOST RETRY: a transient driver OOM (the common
-        # case on the iGPU) - one gentle retry after the device
-        # settles; a persistent failure fails as before
-        print("  [2] imatrix: device lost (a transient driver OOM) - retrying once")
-        if os.path.isfile(out):
-            os.remove(out)  # a partial imatrix is never trusted
-        rc = run_quiet(imatrix_cmd(), log, 2, "imatrix", "llama-imatrix run (retry)")
-    if rc != 0 or not os.path.isfile(out):
-        fail(2, "imatrix", f"llama-imatrix failed (full log: {log})", GUIDE[2])
-    return out
-
-
 GUIDE = {
     2: [
         "converter deps: pip install -r requirements.txt "
@@ -187,47 +75,6 @@ def run_quiet(cmd: list[str], log_path: str, phase: int, rung: str, what: str) -
             print("(log unreadable)")
         print("--- end of tool output ---")
     return r.returncode
-
-
-def _missing_imatrix_tensors(log: str) -> list[str]:
-    """Tensor names from a failed llama-quantize log that bail out with
-    'Missing importance matrix for tensor X' - tensors no forward pass
-    ever exercises (hybrid SSM/attention layers; the imatrix collector
-    only records executed multiplications), so no corpus can cover
-    them."""
-    names: list[str] = []
-    try:
-        with open(log, encoding="utf-8") as f:
-            for line in f:
-                if "Missing importance matrix for tensor" in line:
-                    name = (
-                        line.split("Missing importance matrix for tensor", 1)[1].strip().split()[0]
-                    )
-                    if name and name not in names:
-                        names.append(name)
-    except OSError:
-        pass
-    return names
-
-
-def _add_overrides(famdir: str, overrides: str, names: list[str]) -> list[str]:
-    """Persist Q8_0 overrides for the imatrix-less tensors (one per line,
-    'name=q8_0'). Existing entries are kept - the file accumulates across
-    rungs and reruns (every very-low-bit rung hits the same dead tensors,
-    so the first failure teaches the rest)."""
-    known = set()
-    if os.path.isfile(overrides):
-        with open(overrides, encoding="utf-8") as f:
-            known = {ln.split("=", 1)[0].strip() for ln in f if "=" in ln}
-    added: list[str] = []
-    with open(overrides, "a", encoding="utf-8") as f:
-        for n in sorted(names):
-            base = n.rsplit(".", 1)[0]  # strip the trailing '.weight'
-            if base not in known:
-                f.write(f"{base}=q8_0\n")
-                known.add(base)
-                added.append(base)
-    return added
 
 
 def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = False) -> str | None:
@@ -351,43 +198,9 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
         return f16
     out = os.path.join(famdir, f"{fam}-{rung}.gguf")
     log = os.path.join(famdir, f"quantize-{rung}.log")
-    overrides = os.path.join(famdir, "imatrix-overrides.txt")
-
-    def build_cmd() -> list[str]:
-        cmd: list[str] = [QUANTIZE_BIN]
-        if rung.upper() in IMATRIX_RUNGS:
-            imx = ensure_imatrix(fam, famdir, f16)
-            if imx:
-                cmd += ["--imatrix", imx]
-                print(f"  [2] using importance matrix {os.path.basename(imx)}")
-        if os.path.isfile(overrides):
-            cmd += ["--tensor-type-file", overrides]
-            print(f"  [2] using tensor overrides {os.path.basename(overrides)}")
-        return cmd + [f16, out, rung]
-
+    cmd = [QUANTIZE_BIN, f16, out, rung]
     print(f"  [2] quantizing {os.path.basename(f16)} -> {rung} (output hidden; shown on error)")
-    rc = run_quiet(build_cmd(), log, 2, rung, "llama-quantize run")
-    # the retry LOOP: each failed attempt surfaces the NEXT dead tensor
-    # (llama-quantize bails on the first missing one it meets); the
-    # overrides file accumulates them and the next attempt gets further,
-    # until a pass adds nothing new and the run either succeeds or fails
-    # for a real reason. A whole hybrid layer can be dead (attn_q/k/v/
-    # output, ffn_gate/up/down - a dozen-plus tensors), and each attempt
-    # dies cheap at the first check, so the bound only needs to exceed
-    # the tensor count of one layer; 64 is comfortably that
-    for _ in range(64):
-        if rc == 0:
-            break
-        missing = _missing_imatrix_tensors(log)
-        if not missing:
-            break
-        added = _add_overrides(famdir, overrides, missing)
-        if not added:
-            break
-        print(f"  [2] retrying {rung}: the imatrix can never cover these")
-        print("      (hybrid-architecture tensors that no forward pass exercises);")
-        print(f"      they quantize to Q8_0 instead: {', '.join(added)}")
-        rc = run_quiet(build_cmd(), log, 2, rung, "llama-quantize run")
+    rc = run_quiet(cmd, log, 2, rung, "llama-quantize run")
     if rc != 0 or not os.path.isfile(out):
         # a failed llama-quantize leaves a TRUNCATED partial output that
         # the next run's local_rung would trust as ready (the 9-corrupt-

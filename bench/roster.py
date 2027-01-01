@@ -20,12 +20,6 @@ import infra.hf_download as hf_download
 # candidates surface. F16 last: the f16 master is the quantization
 # source for every quant of its family, so it is examined (and
 # deleted by the gc) last.
-# THE SAFE LADDER (the author's safety ruling): every imatrix-
-# dependent rung is cut - the imatrix computation is the sole source
-# of the vulkan device-lost crashes (20 of the 22 recorded events,
-# the RADV command-buffer OOM), and no quant is worth a kernel panic.
-# The classic K-quant rungs (Q2_K .. F16) need no importance matrix.
-# The grid reshapes accordingly: 64 models x 15 rungs = 960 pairs.
 # BF16 is cut (the author's ruling: f16 is basically the same thing)
 # THE FULL SAFE LADDER (the exhaustive era): the 15 rungs,
 # bits-per-weight ascending - the exhaustive collection sweeps them

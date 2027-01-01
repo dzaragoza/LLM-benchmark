@@ -110,7 +110,7 @@ def _stranded_quants(models_dir: str, exclude: set[str]) -> list[str]:
     the NEWEST, when more than one lingers. The file rule deletes a
     quant after its run - so two or more means an abruptly-stopped
     run stranded the extras. Never the excluded (active) family;
-    never the f16 or the imatrix (not quant rungs). Returns the
+    never the f16 (not a quant rung). Returns the
     paths to remove, newest-kept."""
     from bench.roster import LADDER
 
@@ -148,8 +148,7 @@ def _least_likely_f16(
     """The f16 LEAST LIKELY to be needed again (the author's
     ruling: the state knows the future - a family with few untried
     rungs will rarely need its f16 again; ties broken by oldest
-    mtime). The imatrix stays behind (small, very expensive);
-    ONLY the f16 is ever deleted. Never the excluded (active)
+    mtime). ONLY the f16 is ever deleted. Never the excluded (active)
     families. Returns its path, or None when nothing is
     collectable.
 
@@ -204,11 +203,10 @@ def disk_watchdog(
        QUANT gguf lingers (an abruptly-stopped run's leftovers -
        the file rule deletes a quant after its run, so two means a
        crash/interrupt stranded one), keep only the NEWEST and
-       delete the rest - never the active family's, never the f16
-       (the f16 and imatrix are not targets of this sweep).
+       delete the rest - never the active family's or the f16.
     2. the least-likely f16 eviction if space is STILL needed: the
        f16 of the family with the fewest untried rungs (never the
-       active candidate's) - the imatrix stays behind."""
+       active candidate's)."""
     while not stop.is_set():
         try:
             if _free_gib() <= GC_THRESHOLD_GIB:
@@ -235,9 +233,8 @@ def disk_watchdog(
                     _GC_POOL,
                 )
                 if victim:
-                    # ONLY the f16 goes (the author's ruling): the
-                    # imatrix stays behind (small, very expensive to
-                    # recompute), the family dir stays
+                    # ONLY the f16 goes (the author's ruling):
+                    # the family dir stays
                     before = _free_gib()
                     os.remove(victim)
                     # log the free space BEFORE the removal (the
