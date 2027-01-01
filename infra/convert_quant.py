@@ -83,9 +83,7 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
     st_dir = os.path.join(famdir, "safetensors-source")
     convert_log = os.path.join(famdir, "convert-f16.log")
 
-    def validate(
-        path: str, name: str, require_smoke: bool, reference: str | None = None
-    ) -> None:
+    def validate(path: str, name: str, require_smoke: bool, reference: str | None = None) -> None:
         gguf_contract.validate_gguf(
             path,
             source_dir=st_dir if os.path.isdir(st_dir) else None,
@@ -99,9 +97,7 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
     if p:
         if not dry_run:
             f16 = hf_download.resolve_f16_local(famdir)
-            f16_ready = bool(
-                f16 and gguf_contract.marker_valid(f16, require_smoke=True)
-            )
+            f16_ready = bool(f16 and gguf_contract.marker_valid(f16, require_smoke=True))
             require_smoke = rung.lower() == "f16" or not f16_ready
             validate(p, rung, require_smoke)
         return p

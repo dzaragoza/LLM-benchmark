@@ -227,7 +227,9 @@ def preflight_selfcheck() -> None:
     assert len(roster) == 64, f"the roster must carry 64 models, got {len(roster)}"
     assert len(pool) == len(roster) * len(R.LADDER), "exam2 must have two pool pairs per model"
     assert total == 128, f"exam2 must have exactly 128 cells, got {total}"
-    assert all(len(R.kv_cells(rung)) == 1 for rung in R.LADDER), "each weight rung needs one matched K/V cell"
+    assert all(len(R.kv_cells(rung)) == 1 for rung in R.LADDER), (
+        "each weight rung needs one matched K/V cell"
+    )
     assert R.PICK_BITS == max(1, (len(pool) - 1).bit_length()), "the pick width must fit the pool"
     assert R.PICK_BITS == 7, "the 128-pair pool must use seven pick bits"
     fams = {f for f, _fam in pool}

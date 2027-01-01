@@ -105,11 +105,7 @@ def _elevator_solution(exam):
     _require(len(path) == len(rows), "elevator does not visit every floor exactly once")
     for index, floor in enumerate(floor_path):
         _token, jump = by_floor[floor]
-        expected = (
-            0
-            if index == len(floor_path) - 1
-            else floor_path[index + 1] - floor
-        )
+        expected = 0 if index == len(floor_path) - 1 else floor_path[index + 1] - floor
         _require(jump == expected, f"wrong jump at floor {floor}")
     return path, head, tail
 
@@ -145,9 +141,7 @@ class Exam2Validation(unittest.TestCase):
             exam2.ELEVATOR_DEMO,
         )
         for floor, token, jump in elevator["rows"]:
-            self.assertIn(
-                f"  {floor}. {token}  {jump:+d}", exam2.ELEVATOR_DEMO
-            )
+            self.assertIn(f"  {floor}. {token}  {jump:+d}", exam2.ELEVATOR_DEMO)
 
         for exam, demo in (
             (chain, exam2.CHAIN_DEMO),
@@ -204,13 +198,10 @@ class Exam2Validation(unittest.TestCase):
                 self.assertIn("chain following and elevator", prompt, label)
                 self.assertIn("time limit", prompt, label)
                 self.assertIn("concise", prompt, label)
-                self.assertNotIn(
-                    "The head floor is not given in the task.", prompt, label
-                )
+                self.assertNotIn("The head floor is not given in the task.", prompt, label)
                 self.assertEqual(1, prompt.count(exam2.ELEVATOR_DEMO), label)
                 rows = "\n".join(
-                    f"  {floor}. {token}  {jump:+d}"
-                    for floor, token, jump in sorted(exam["rows"])
+                    f"  {floor}. {token}  {jump:+d}" for floor, token, jump in sorted(exam["rows"])
                 )
                 expected = f"{rows}\n\n{exam2.ANSWER_INSTRUCTIONS}"
                 self.assertEqual(expected, _task_suffix(prompt), label)

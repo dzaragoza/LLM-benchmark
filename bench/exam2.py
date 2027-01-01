@@ -86,7 +86,7 @@ def _validate_chain(exam: dict[str, Any]) -> None:
     warn_contract(
         "post",
         "exam2.chain_path",
-        sorted(rows) == sorted(zip(path, path[1:])),
+        sorted(rows) == sorted(zip(path, path[1:], strict=False)),
         "the rows do not form the expected path exactly once",
     )
 
@@ -114,8 +114,8 @@ def _render_chain_demo(exam: dict[str, Any]) -> str:
     return f"""Worked example:
 {rows}
 The head is {path[0]}: it appears as a first item but never as a second item.
-Following the pairs gives {' -> '.join(path)}. The tail is {path[-1]} because it never appears as a first item.
-ANSWER: {', '.join(path)}"""
+Following the pairs gives {" -> ".join(path)}. The tail is {path[-1]} because it never appears as a first item.
+ANSWER: {", ".join(path)}"""
 
 
 _validate_chain(CHAIN_DEMO_EXAM)
@@ -126,9 +126,7 @@ def _validate_shared_prompt(prompt: str) -> None:
     warn_contract(
         "post",
         "exam2.shared_instructions",
-        "chain following and elevator" in prompt
-        and "time limit" in prompt
-        and "concise" in prompt,
+        "chain following and elevator" in prompt and "time limit" in prompt and "concise" in prompt,
         "the prompt must announce both tasks, the time limit, and concise work",
     )
 
@@ -201,9 +199,7 @@ def _validate_elevator(exam: dict[str, Any]) -> None:
     warn_contract(
         "post",
         "exam2.elevator_rows",
-        len(floors) == len(rows)
-        and floors == set(range(1, len(rows) + 1))
-        and tokens == set(path),
+        len(floors) == len(rows) and floors == set(range(1, len(rows) + 1)) and tokens == set(path),
         "elevator floors must be unique and consecutive, with one row per path token",
     )
     token_floors = {token: floor for floor, token, _jump in rows}
@@ -261,8 +257,7 @@ ELEVATOR_DEMO_EXAM: dict[str, Any] = {
 
 def _render_elevator_demo(exam: dict[str, Any]) -> str:
     rows = "\n".join(
-        f"  {floor}. {token}  {jump:+d}"
-        for floor, token, jump in sorted(exam["rows"])
+        f"  {floor}. {token}  {jump:+d}" for floor, token, jump in sorted(exam["rows"])
     )
     path = exam["path"]
     head_floor = _elevator_head_floor(exam)
@@ -271,8 +266,8 @@ def _render_elevator_demo(exam: dict[str, Any]) -> str:
     return f"""Worked example:
 {rows}
 The head is floor {head_floor} ({path[0]}): it is the only floor not reached by another floor's nonzero jump.
-Following the jumps gives {' -> '.join(path)}. Floor {tail_floor} ({path[-1]}) has jump 0, so it is the tail.
-ANSWER: {', '.join(path)}"""
+Following the jumps gives {" -> ".join(path)}. Floor {tail_floor} ({path[-1]}) has jump 0, so it is the tail.
+ANSWER: {", ".join(path)}"""
 
 
 _validate_elevator(ELEVATOR_DEMO_EXAM)
@@ -282,9 +277,7 @@ ELEVATOR_DEMO = _render_elevator_demo(ELEVATOR_DEMO_EXAM)
 def elevator_prompt(exam: dict[str, Any]) -> str:
     _validate_elevator(exam)
     ordered_rows = sorted(exam["rows"])
-    rows = "\n".join(
-        f"  {floor}. {token}  {jump:+d}" for floor, token, jump in ordered_rows
-    )
+    rows = "\n".join(f"  {floor}. {token}  {jump:+d}" for floor, token, jump in ordered_rows)
     prompt = f"""{SHARED_INSTRUCTIONS}
 
 {ELEVATOR_INSTRUCTIONS}

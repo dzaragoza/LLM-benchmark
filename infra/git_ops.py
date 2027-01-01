@@ -23,7 +23,9 @@ def _run(args: list[str], text: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(args, capture_output=True, text=text)
 
 
-def run(args: list[str], check: bool = False, timeout: float | None = None) -> subprocess.CompletedProcess:
+def run(
+    args: list[str], check: bool = False, timeout: float | None = None
+) -> subprocess.CompletedProcess:
     """Public seam for git invocations the named wrappers do not
     cover (e.g. status --porcelain, rev-parse with a timeout). Every
     git call in the repo goes through this module - the bottom layer

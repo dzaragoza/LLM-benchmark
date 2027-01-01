@@ -197,7 +197,7 @@ def _pair_separator(tokenizer: dict[str, Any], literals: dict[str, int]) -> _Spe
         return None
     ids: list[int] = []
     content: str | None = None
-    for entry in pair[start + 1:end]:
+    for entry in pair[start + 1 : end]:
         special = entry.get("SpecialToken") if isinstance(entry, dict) else None
         if not isinstance(special, dict):
             continue
@@ -341,17 +341,19 @@ def _metadata(path: str) -> dict[str, Any]:
         raise ContractViolationError(
             f"[contract:pre:convert.gguf_readable] VIOLATED: {path}: {exc}"
         ) from exc
-    wanted = set(TOKEN_KEYS.values()) | set(ADD_KEYS.values()) | {
-        "tokenizer.ggml.tokens",
-        "tokenizer.ggml.token_type",
-        "tokenizer.chat_template",
-    }
+    wanted = (
+        set(TOKEN_KEYS.values())
+        | set(ADD_KEYS.values())
+        | {
+            "tokenizer.ggml.tokens",
+            "tokenizer.ggml.token_type",
+            "tokenizer.chat_template",
+        }
+    )
     for name in reader.fields:
         if name.startswith("tokenizer.chat_template"):
             wanted.add(name)
-        if name.startswith("tokenizer.ggml.") and (
-            name.endswith("_token_id") or ".add_" in name
-        ):
+        if name.startswith("tokenizer.ggml.") and (name.endswith("_token_id") or ".add_" in name):
             wanted.add(name)
     result: dict[str, Any] = {}
     for name in wanted:
@@ -547,8 +549,7 @@ def _validate_log(path: str) -> None:
         "post",
         "convert.unique_metadata",
         not other_duplicates,
-        f"the converter overwrote model metadata in {path}\n"
-        + "\n".join(other_duplicates[:5]),
+        f"the converter overwrote model metadata in {path}\n" + "\n".join(other_duplicates[:5]),
     )
     broken = [
         line.strip()
@@ -563,16 +564,13 @@ def _validate_log(path: str) -> None:
     )
     excluded = set(broken) | set(tokenizer_duplicates) | set(other_duplicates)
     accuracy = [
-        line.strip()
-        for line in lines
-        if line.strip() not in excluded and _accuracy_log_line(line)
+        line.strip() for line in lines if line.strip() not in excluded and _accuracy_log_line(line)
     ]
     _contract(
         "post",
         "convert.accuracy_log",
         not accuracy,
-        "the converter emitted accuracy-affecting warnings or errors\n"
-        + "\n".join(accuracy[:10]),
+        "the converter emitted accuracy-affecting warnings or errors\n" + "\n".join(accuracy[:10]),
     )
 
 
@@ -611,8 +609,7 @@ def install_tied_embedding_contract() -> None:
             f"tie_word_embeddings must be boolean, got {tied!r}",
         )
         has_token_embedding = any(
-            self.tensor_map.get_name(name, try_suffixes=(".weight", ".bias"))
-            == "token_embd.weight"
+            self.tensor_map.get_name(name, try_suffixes=(".weight", ".bias")) == "token_embd.weight"
             for name in self.model_tensors
         )
         setattr(self, pending_attr, tied and not has_token_embedding)
@@ -640,11 +637,11 @@ def install_writer_contract(source_dir: str) -> None:
     import logging
     from types import SimpleNamespace
 
+    import conversion.base as conversion_base
     import gguf
     import gguf.vocab as vocab_module
     from conversion import ModelBase
     from transformers import AutoTokenizer
-    import conversion.base as conversion_base
 
     if getattr(gguf.GGUFWriter, "_source_contract_installed", False):
         return
@@ -721,9 +718,7 @@ def install_writer_contract(source_dir: str) -> None:
 
     ModelBase.load_hparams = staticmethod(checked_load_hparams)
 
-    def checked_write(
-        self: Any, key: str, val: Any, vtype: Any, sub_type: Any = None
-    ) -> None:
+    def checked_write(self: Any, key: str, val: Any, vtype: Any, sub_type: Any = None) -> None:
         existing = next((kv[key] for kv in self.kv_data if key in kv), None)
         if existing is None or not key.startswith("tokenizer."):
             original(self, key, val, vtype, sub_type)
@@ -747,9 +742,7 @@ def install_writer_contract(source_dir: str) -> None:
             )
             return
         if new_matches:
-            self.kv_data[0][key] = gguf.GGUFValue(
-                value=val, type=vtype, sub_type=sub_type
-            )
+            self.kv_data[0][key] = gguf.GGUFValue(value=val, type=vtype, sub_type=sub_type)
             logger.info("resolved duplicate %s using source-contract value %r", key, val)
             return
         raise ContractViolationError(
@@ -816,9 +809,8 @@ def install_writer_contract(source_dir: str) -> None:
 
         def load_with_separator(fp: Any, *args: Any, **kwargs: Any) -> Any:
             value = original_json.load(fp, *args, **kwargs)
-            if (
-                Path(str(getattr(fp, "name", ""))).name == "tokenizer_config.json"
-                and isinstance(value, dict)
+            if Path(str(getattr(fp, "name", ""))).name == "tokenizer_config.json" and isinstance(
+                value, dict
             ):
                 value = dict(value)
                 value.setdefault("sep_token", separator.content)
@@ -912,9 +904,7 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _smoke_stop(
-    gguf_path: str, log_path: str, expected_eog_ids: frozenset[int]
-) -> None:
+def _smoke_stop(gguf_path: str, log_path: str, expected_eog_ids: frozenset[int]) -> None:
     port = _free_port()
     proc = None
     try:

@@ -22,8 +22,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import infra.llama_server as llama_server
 import exhaustive_run as R
+import infra.llama_server as llama_server
 from bench.exam import bell_window
 from bench.roster import roster_from_models_md
 

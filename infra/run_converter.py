@@ -71,7 +71,9 @@ def _check_converter_arguments(args: list[str]) -> None:
 
 def main() -> None:
     if len(sys.argv) < 4 or sys.argv[1] != "--contract-source":
-        raise SystemExit("usage: run_converter.py --contract-source SOURCE_DIR MODEL [CONVERTER_ARGS]")
+        raise SystemExit(
+            "usage: run_converter.py --contract-source SOURCE_DIR MODEL [CONVERTER_ARGS]"
+        )
     source_dir = sys.argv[2]
     del sys.argv[1:3]
     sys.path.insert(0, str(ROOT))

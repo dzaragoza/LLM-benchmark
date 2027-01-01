@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import infra.hf_download as hf_download
 import infra.llama_server as llama_server
-from bench import state_store as _state_store
 from bench import exhaustive
+from bench import state_store as _state_store
 from bench.contracts import warn_contract
 from bench.exam2 import (
     ask_exam,
@@ -31,6 +31,7 @@ from bench.exam2 import (
     elevator_prompt,
     score_exam,
 )
+
 QUANT_CELLS = [
     ("Q4_0", "q4_0", "q4_0"),
     ("Q5_0", "q5_0", "q5_0"),
@@ -405,7 +406,9 @@ def run_pair(
     work_early = [
         (k, v)
         for k, v in kv_cells(rung)
-        if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), budget_s)
+        if exhaustive.needs_rerun(
+            candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), budget_s
+        )
     ]
     if not work_early:
         print(f"[exam2] {fam} {rung}: no work under {budget_s:g}s - nothing to do")
@@ -692,8 +695,8 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
     if st is None:
         st = exhaustive.load_state(EXHAUSTIVE_STATE_FILE)
     cands = st.get("candidates", {})
-    from bench.roster import dyadic_picks
     from bench.exhaustive import _param_of
+    from bench.roster import dyadic_picks
 
     models = [fam for fam, _repo in dyadic_picks()]
     roster = set(models)
@@ -852,8 +855,8 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
         _state_store.save_state(EXHAUSTIVE_STATE_FILE, st)
 
     RUNG_LADDER = LADDER
-    from bench.roster import dyadic_picks
     from bench.exhaustive import _param_of
+    from bench.roster import dyadic_picks
 
     models = [fam for fam, _repo in dyadic_picks()]
     models.sort(key=_param_of)
@@ -879,7 +882,9 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
             work = [
                 (k, v)
                 for k, v in kv_cells(rung)
-                if exhaustive.needs_rerun(candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), 128.0)
+                if exhaustive.needs_rerun(
+                    candidates.get(exhaustive.cand_key(fam, rung, k, v), {}), 128.0
+                )
             ]
             if not work:
                 print(f"[exam2] {fam} {rung}: candidate settled from history - skip")

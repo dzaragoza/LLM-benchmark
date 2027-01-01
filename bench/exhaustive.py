@@ -490,7 +490,8 @@ def _validate_state(st: dict[str, Any], where: str) -> None:
         jsonschema.validate(st, STATE_SCHEMA)
     except jsonschema.ValidationError as e:
         raise ValueError(
-            f"the exhaustive state fails its schema ({where}): {e.message} at {list(e.absolute_path)}"
+            f"the exhaustive state fails its schema ({where}): {e.message} "
+            f"at {list(e.absolute_path)}"
         ) from e
 
 
