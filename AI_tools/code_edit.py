@@ -864,7 +864,10 @@ def _check_markdown(src: str, out: str, path: str) -> None:
     pre-existing violations stay flagged for pre-commit."""
     if _file_type(path) != "prose" or not path.endswith((".md", ".markdown")):
         return
-    import md_check
+    if __package__:
+        from . import md_check
+    else:
+        import md_check
 
     before = {p.split(": ", 1)[-1] for p in md_check.check_text(path, src)}
     new = [q for q in md_check.check_text(path, out) if q.split(": ", 1)[-1] not in before]
