@@ -80,7 +80,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen3-4B-Instruct-2507 | 2 | Q4_0 | k=q4_0 v=q4_0 | 92.5 |
 | MiniCPM3-4B | 1 | Q4_0 | k=q4_0 v=q4_0 | 11.6 |
 | Hunyuan-4B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| gemma-3-4b-it | - | (not measured) | - | - |
+| gemma-3-4b-it | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.7 |
 | Qwen3.5-4B | - | (not measured) | - | - |
 | gemma-4-e2b-it | - | (not measured) | - | - |
 | gemma-3n-E2B-it | - | (not measured) | - | - |
