@@ -1,0 +1,84 @@
+# exam2-ledger.md - the exam2 ledger
+
+## the score frontier (t=128s)
+
+for each score value, descending: the candidate that
+reaches it the fastest (the smallest cumulative time -
+the sum of its pass times, 128s PER LEVEL)
+
+| score | candidate | total time (s) |
+|---|---|---|
+
+## the per-model best (t=128s)
+
+per model (parameter size ascending): the highest score at
+t=128s and the quant that achieved it; ties break by the
+cumulative time (the sum of the pass times - 128s is PER
+LEVEL, so a multi-level pass can total well over 128s)
+
+| model | best score | quant | kv | total time (s) |
+|---|---|---|---|---|
+| SmolLM2-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| LFM2.5-230M | - | (not measured) | - | - |
+| gemma-3-270m-it | - | (not measured) | - | - |
+| granite-4.0-350m | - | (not measured) | - | - |
+| LFM2.5-350M | - | (not measured) | - | - |
+| SmolLM-360M-Instruct | - | (not measured) | - | - |
+| SmolLM2-360M-Instruct | - | (not measured) | - | - |
+| MiniCPM4-0.5B | - | (not measured) | - | - |
+| Qwen2.5-0.5B-Instruct | - | (not measured) | - | - |
+| Falcon-H1-0.5B-Instruct | - | (not measured) | - | - |
+| Hunyuan-0.5B-Instruct | - | (not measured) | - | - |
+| LFM2-700M | - | (not measured) | - | - |
+| Qwen3-0.6B | - | (not measured) | - | - |
+| Qwen3.5-0.8B | - | (not measured) | - | - |
+| gemma-3-1b-it | - | (not measured) | - | - |
+| xLAM-1b-fc-r | - | (not measured) | - | - |
+| MiniCPM5-1B | - | (not measured) | - | - |
+| LFM2.5-1.2B-Instruct | - | (not measured) | - | - |
+| Llama-3.2-1B-Instruct | - | (not measured) | - | - |
+| MiniCPM-1B-sft | - | (not measured) | - | - |
+| OLMo-2-0425-1B-Instruct | - | (not measured) | - | - |
+| Qwen2.5-1.5B-Instruct | - | (not measured) | - | - |
+| xLAM-2-1b-fc-r | - | (not measured) | - | - |
+| Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
+| Falcon3-1B-Instruct | - | (not measured) | - | - |
+| SmolLM-1.7B-Instruct | - | (not measured) | - | - |
+| SmolLM2-1.7B-Instruct | - | (not measured) | - | - |
+| Hunyuan-1.8B-Instruct | - | (not measured) | - | - |
+| Qwen1.5-1.8B-Chat | - | (not measured) | - | - |
+| Qwen3-1.7B | - | (not measured) | - | - |
+| Qwen3.5-2B | - | (not measured) | - | - |
+| Qwen3-2B | - | (not measured) | - | - |
+| gemma-2b-it | - | (not measured) | - | - |
+| MiniCPM5-2B | - | (not measured) | - | - |
+| granite-3.1-2b-instruct | - | (not measured) | - | - |
+| granite-3.2-2b-instruct | - | (not measured) | - | - |
+| granite-3.3-2b-instruct | - | (not measured) | - | - |
+| gemma-2-2b-it | - | (not measured) | - | - |
+| granite-3.0-2b-instruct | - | (not measured) | - | - |
+| LFM2.5-2.6B | - | (not measured) | - | - |
+| MiniCPM-2B-sft | - | (not measured) | - | - |
+| AI21-Jamba2-3B | - | (not measured) | - | - |
+| SmolLM3-3B | - | (not measured) | - | - |
+| Qwen2.5-3B-Instruct | - | (not measured) | - | - |
+| xLAM-2-3b-fc-r | - | (not measured) | - | - |
+| granite-3b-code-instruct-128k | - | (not measured) | - | - |
+| Falcon-H1-3B-Instruct | - | (not measured) | - | - |
+| Llama-3.2-3B-Instruct | - | (not measured) | - | - |
+| Falcon3-3B-Instruct | - | (not measured) | - | - |
+| granite-4.0-micro | - | (not measured) | - | - |
+| granite-4.1-3b | - | (not measured) | - | - |
+| granite-4.2-3b | - | (not measured) | - | - |
+| Phi-3-mini-4k-instruct | - | (not measured) | - | - |
+| Phi-3.5-mini-instruct | - | (not measured) | - | - |
+| phi-4-mini-instruct | - | (not measured) | - | - |
+| Ministral-3-3B-Instruct-2512 | - | (not measured) | - | - |
+| Qwen3-4B-Instruct-2507 | - | (not measured) | - | - |
+| MiniCPM3-4B | - | (not measured) | - | - |
+| Hunyuan-4B-Instruct | - | (not measured) | - | - |
+| gemma-3-4b-it | - | (not measured) | - | - |
+| Qwen3.5-4B | - | (not measured) | - | - |
+| gemma-4-e2b-it | - | (not measured) | - | - |
+| gemma-3n-E2B-it | - | (not measured) | - | - |
+| Yi-1.5-6B-Chat | - | (not measured) | - | - |
