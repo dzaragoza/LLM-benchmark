@@ -3,8 +3,8 @@
 
 One command: python3 full_benchmark.py --task exam2. Each of the 64
 roster models runs once with Q4_0 model weights and q4_0/q4_0 K/V
-cache quants. Exam2 uses separate state, results, console log, and
-ledger paths from exam1.
+cache quants. Exam2 uses separate state, results, and ledger paths
+from exam1; console output appends to the shared results.txt.
 
 The envelope owns the requirements check, the git pull/push rail,
 the crash commit, the SIGINT clean shutdown, the artifact ledger,
@@ -38,7 +38,7 @@ kill_stale_server = llama_server.kill_stale_server
 QUANTIZE_BIN = convert_quant.QUANTIZE_BIN
 MODELS_DIR_DEFAULT = "./models"
 STATE_FILE_DEFAULT = "./state/exam2-benchmark-state.json"
-RESULTS_FILE_DEFAULT = "./results/exam2-console.txt"
+RESULTS_FILE_DEFAULT = "./results.txt"
 SERVER_BIN = llama_server.find_server()
 
 # =========================================================== state

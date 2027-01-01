@@ -8,7 +8,7 @@ python3 full_benchmark.py --task exam2
 
 - The full 64-model roster runs exactly one cell per model: `Q4_0` weights with `q4_0` K and `q4_0` V cache quants.
 - Each cell runs chain following and elevator with strict answer grading and a flat 128 s timer per level.
-- Exam2 writes to `state/exam2-state.json`, `results/exam2/`, `results/exam2-console.txt`, and `md/exam2-ledger.md`; it does not overwrite exam1 artifacts.
+- Exam2 writes to `state/exam2-state.json`, `results/exam2/`, `results.txt` (console output, appended), and `md/exam2-ledger.md`; it does not overwrite exam1 artifacts.
 
 ---
 
