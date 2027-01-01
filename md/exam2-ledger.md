@@ -64,7 +64,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-4.0-1b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | stablelm-2-1_6b-chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | stablelm-2-zephyr-1_6b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Falcon3-1B-Instruct | - | (not measured) | - | - |
+| Falcon3-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-1.7B-Instruct | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct | - | (not measured) | - | - |
 | SmolLM2-1.7B-Instruct-16k | - | (not measured) | - | - |
