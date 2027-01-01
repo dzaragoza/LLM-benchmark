@@ -350,7 +350,102 @@ INFO:gguf.vocab:Adding 280147 merge(s).
 INFO:gguf.vocab:Setting special token type eos to 128012
 INFO:gguf.vocab:Setting special token type pad to 128012
 INFO:gguf.vocab:Setting special token type bos to 128000
+INFO:gguf.vocab:Setting chat_template to {# ───── defaults ───── #}
+{%- if enable_thinking is not defined -%}
+{%- set enable_thinking = true -%}
+{%- endif -%}
+
+{# ───── reasoning mode ───── #}
+{%- if enable_thinking -%}
+  {%- set reasoning_mode = "/think" -%}
+{%- else -%}
+  {%- set reasoning_mode = "/no_think" -%}
+{%- endif -%}
+
+{# ───── header (system message) ───── #}
+{{- "<|im_start|>system\n" -}}
+
+{%- if messages[0].role == "system" -%}
+  {%- set system_message = messages[0].content -%}
+  {%- if "/no_think" in system_message -%}
+    {%- set reasoning_mode = "/no_think" -%}
+  {%- elif "/think" in system_message -%}
+    {%- set reasoning_mode = "/think" -%}
+  {%- endif -%}
+  {%- set custom_instructions = system_message.replace("/no_think", "").replace("/think", "").rstrip() -%}
+{%- endif -%}
+
+{%- if "/system_override" in system_message -%}
+  {{- custom_instructions.replace("/system_override", "").rstrip() -}}
+  {{- "<|im_end|>\n" -}}
+{%- else -%}
+  {{- "## Metadata\n\n" -}}
+  {{- "Knowledge Cutoff Date: June 2025\n" -}}
+  {%- set today = strftime_now("%d %B %Y") -%}
+  {{- "Today Date: " ~ today ~ "\n" -}}
+  {{- "Reasoning Mode: " + reasoning_mode + "\n\n" -}}
+  
+  {{- "## Custom Instructions\n\n" -}}
+  {%- if custom_instructions -%}
+    {{- custom_instructions + "\n\n" -}}
+  {%- elif reasoning_mode == "/think" -%}
+    {{- "You are a helpful AI assistant named SmolLM, trained by Hugging Face. Your role as an assistant involves thoroughly exploring questions through a systematic thinking process before providing the final precise and accurate solutions. This requires engaging in a comprehensive cycle of analysis, summarizing, exploration, reassessment, reflection, backtracking, and iteration to develop well-considered thinking process. Please structure your response into two main sections: Thought and Solution using the specified format: <think> Thought section </think> Solution section. In the Thought section, detail your reasoning process in steps. Each step should include detailed considerations such as analysing questions, summarizing relevant findings, brainstorming new ideas, verifying the accuracy of the current steps, refining any errors, and revisiting previous steps. In the Solution section, based on various attempts, explorations, and reflections from the Thought section, systematically present the final solution that you deem correct. The Solution section should be logical, accurate, and concise and detail necessary steps needed to reach the conclusion.\n\n" -}}
+  {%- else -%}
+    {{- "You are a helpful AI assistant named SmolLM, trained by Hugging Face.\n\n" -}}
+  {%- endif -%}
+
+  {%- if xml_tools or python_tools or tools -%}
+    {{- "### Tools\n\n" -}}
+    {%- if xml_tools or tools -%}
+      {%- if tools -%}
+        {%- set xml_tools = tools -%}
+      {%- endif -%}
+      {%- set ns = namespace(xml_tool_string="You may call one or more functions to assist with the user query.\nYou are provided with function signatures within <tools></tools> XML tags:\n\n<tools>\n") -%}
+      {%- for tool in xml_tools[:] -%} {# The slicing makes sure that xml_tools is a list #}
+        {%- set ns.xml_tool_string = ns.xml_tool_string ~ (tool | string) ~ "\n" -%}
+      {%- endfor -%}
+      {%- set xml_tool_string = ns.xml_tool_string + "</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>" -%}
+      {{- xml_tool_string -}}
+    {%- endif -%}
+    {%- if python_tools -%}
+      {%- set ns = namespace(python_tool_string="When you send a message containing Python code between '<code>' and '</code>' tags, it will be executed in a stateful Jupyter notebook environment, and you will then be given the output to continued reasoning in an agentic loop.\n\nYou can use the following tools in your python code like regular functions:\n<tools>\n") -%}
+      {%- for tool in python_tools[:] -%} {# The slicing makes sure that python_tools is a list #}
+        {%- set ns.python_tool_string = ns.python_tool_string ~ (tool | string) ~ "\n" -%}
+      {%- endfor -%}
+      {%- set python_tool_string = ns.python_tool_string + "</tools>\n\nThe state persists between code executions: so variables that you define in one step are still available thereafter." -%}
+      {{- python_tool_string -}}
+    {%- endif -%}
+    {{- "\n\n" -}}
+    {{- "<|im_end|>\n" -}}
+  {%- endif -%}
+{%- endif -%}
+{# ───── main loop ───── #}
+{%- for message in messages -%}
+    {%- set content = message.content if message.content is string else "" -%}
+    {%- if message.role == "user" -%}
+        {{ "<|im_start|>" + message.role + "\n"  + content + "<|im_end|>\n" }}
+    {%- elif message.role == "assistant" -%}
+        {%- if reasoning_mode == "/think" -%}
+            {{ "<|im_start|>assistant\n" }}
+        {%- else -%}
+            {{ "<|im_start|>assistant\n" + "<think>\n\n</think>\n" }}
+        {%- endif -%}
+        {% generation %}
+        {{- content.lstrip("\n") + "<|im_end|>\n" -}}
+        {% endgeneration %}
+    {%- elif message.role == "tool" -%}
+    {{ "<|im_start|>" + "user\n"  + content + "<|im_end|>\n" }}
+    {%- endif -%}
+{%- endfor -%}
+{# ───── generation prompt ───── #}
+{%- if add_generation_prompt -%}
+    {%- if reasoning_mode == "/think" -%}
+        {{ "<|im_start|>assistant\n" }}
+    {%- else -%}
+        {{ "<|im_start|>assistant\n" + "<think>\n\n</think>\n"  }}
+    {%- endif -%}
+{%- endif -%}
 INFO:gguf.gguf_writer:Writing the following files:
 INFO:gguf.gguf_writer:models/SmolLM3-3B/SmolLM3-3B-f16.gguf: n_tensors = 326, total_size = 6.2G
-Writing:   0%|          | 0.00/6.15G [00:00<?, ?byte/s]Writing:   9%|▊         | 525M/6.15G [00:00<00:08, 667Mbyte/s]Writing:  10%|█         | 616M/6.15G [00:00<00:08, 663Mbyte/s]Writing:  11%|█         | 682M/6.15G [00:01<00:08, 655Mbyte/s]Writing:  13%|█▎        | 772M/6.15G [00:01<00:08, 659Mbyte/s]Writing:  14%|█▎        | 838M/6.15G [00:01<00:08, 655Mbyte/s]Writing:  15%|█▌        | 928M/6.15G [00:01<00:07, 660Mbyte/s]Writing:  16%|█▌        | 994M/6.15G [00:01<00:07, 658Mbyte/s]Writing:  18%|█▊        | 1.08G/6.15G [00:01<00:07, 662Mbyte/s]Writing:  19%|█▊        | 1.15G/6.15G [00:01<00:07, 658Mbyte/s]Writing:  20%|██        | 1.24G/6.15G [00:01<00:07, 662Mbyte/s]Writing:  21%|██        | 1.31G/6.15G [00:01<00:07, 659Mbyte/s]Writing:  23%|██▎       | 1.40G/6.15G [00:02<00:07, 663Mbyte/s]Writing:  25%|██▍       | 1.51G/6.15G [00:02<00:07, 663Mbyte/s]Writing:  26%|██▌       | 1.60G/6.15G [00:02<00:06, 664Mbyte/s]Writing:  28%|██▊       | 1.71G/6.15G [00:02<00:06, 663Mbyte/s]Writing:  30%|██▉       | 1.82G/6.15G [00:02<00:06, 662Mbyte/s]Writing:  31%|███       | 1.91G/6.15G [00:02<00:06, 663Mbyte/s]Writing:  33%|███▎      | 2.02G/6.15G [00:03<00:06, 663Mbyte/s]Writing:  35%|███▍      | 2.13G/6.15G [00:03<00:06, 662Mbyte/s]Writing:  36%|███▌      | 2.22G/6.15G [00:03<00:05, 662Mbyte/s]Writing:  38%|███▊      | 2.33G/6.15G [00:03<00:05, 660Mbyte/s]Writing:  39%|███▉      | 2.40G/6.15G [00:03<00:05, 659Mbyte/s]Writing:  40%|████      | 2.49G/6.15G [00:03<00:05, 661Mbyte/s]Writing:  42%|████▏     | 2.60G/6.15G [00:03<00:05, 662Mbyte/s]Writing:  44%|████▍     | 2.69G/6.15G [00:04<00:05, 663Mbyte/s]Writing:  46%|████▌     | 2.80G/6.15G [00:04<00:05, 662Mbyte/s]Writing:  47%|████▋     | 2.91G/6.15G [00:04<00:04, 662Mbyte/s]Writing:  49%|████▉     | 3.00G/6.15G [00:04<00:04, 664Mbyte/s]Writing:  51%|█████     | 3.12G/6.15G [00:04<00:04, 660Mbyte/s]Writing:  52%|█████▏    | 3.18G/6.15G [00:04<00:04, 658Mbyte/s]Writing:  53%|█████▎    | 3.27G/6.15G [00:04<00:04, 662Mbyte/s]Writing:  55%|█████▌    | 3.38G/6.15G [00:05<00:04, 662Mbyte/s]Writing:  56%|█████▋    | 3.47G/6.15G [00:05<00:04, 664Mbyte/s]Writing:  58%|█████▊    | 3.58G/6.15G [00:05<00:03, 662Mbyte/s]Writing:  60%|██████    | 3.70G/6.15G [00:05<00:03, 661Mbyte/s]Writing:  62%|██████▏   | 3.79G/6.15G [00:05<00:03, 662Mbyte/s]Writing:  63%|██████▎   | 3.85G/6.15G [00:05<00:03, 658Mbyte/s]Writing:  64%|██████▍   | 3.96G/6.15G [00:05<00:03, 660Mbyte/s]Writing:  66%|██████▌   | 4.03G/6.15G [00:06<00:03, 659Mbyte/s]Writing:  67%|██████▋   | 4.12G/6.15G [00:06<00:03, 663Mbyte/s]Writing:  69%|██████▉   | 4.23G/6.15G [00:06<00:02, 661Mbyte/s]Writing:  70%|███████   | 4.32G/6.15G [00:06<00:02, 662Mbyte/s]Writing:  72%|███████▏  | 4.43G/6.15G [00:06<00:02, 662Mbyte/s]Writing:  74%|███████▍  | 4.54G/6.15G [00:06<00:02, 662Mbyte/s]Writing:  75%|███████▌  | 4.63G/6.15G [00:07<00:02, 662Mbyte/s]Writing:  77%|███████▋  | 4.74G/6.15G [00:07<00:02, 662Mbyte/s]Writing:  79%|███████▉  | 4.86G/6.15G [00:07<00:01, 662Mbyte/s]Writing:  80%|████████  | 4.95G/6.15G [00:07<00:01, 663Mbyte/s]Writing:  82%|████████▏ | 5.06G/6.15G [00:07<00:01, 661Mbyte/s]Writing:  84%|████████▎ | 5.15G/6.15G [00:07<00:01, 661Mbyte/s]Writing:  85%|████████▌ | 5.26G/6.15G [00:07<00:01, 661Mbyte/s]Writing:  87%|████████▋ | 5.35G/6.15G [00:08<00:01, 662Mbyte/s]Writing:  89%|████████▉ | 5.46G/6.15G [00:08<00:01, 654Mbyte/s]Writing:  90%|████████▉ | 5.53G/6.15G [00:08<00:00, 651Mbyte/s]Writing:  91%|█████████▏| 5.62G/6.15G [00:08<00:00, 621Mbyte/s]Writing:  92%|█████████▏| 5.68G/6.15G [00:08<00:00, 600Mbyte/s]Writing:  94%|█████████▍| 5.77G/6.15G [00:08<00:00, 553Mbyte/s]Writing:  95%|█████████▍| 5.84G/6.15G [00:08<00:00, 545Mbyte/s]Writing:  96%|█████████▋| 5.93G/6.15G [00:09<00:00, 534Mbyte/s]Writing:  97%|█████████▋| 5.98G/6.15G [00:09<00:00, 512Mbyte/s]Writing:  98%|█████████▊| 6.04G/6.15G [00:09<00:00, 511Mbyte/s]Writing: 100%|█████████▉| 6.13G/6.15G [00:09<00:00, 500Mbyte/s]Writing: 100%|██████████| 6.15G/6.15G [00:09<00:00, 640Mbyte/s]
+Writing:   0%|          | 0.00/6.15G [00:00<?, ?byte/s]Writing:   9%|▊         | 525M/6.15G [00:00<00:08, 677Mbyte/s]Writing:  10%|█         | 616M/6.15G [00:00<00:08, 668Mbyte/s]Writing:  11%|█         | 682M/6.15G [00:01<00:08, 659Mbyte/s]Writing:  13%|█▎        | 772M/6.15G [00:01<00:08, 663Mbyte/s]Writing:  14%|█▍        | 883M/6.15G [00:01<00:07, 666Mbyte/s]Writing:  16%|█▌        | 973M/6.15G [00:01<00:07, 668Mbyte/s]Writing:  18%|█▊        | 1.08G/6.15G [00:01<00:07, 669Mbyte/s]Writing:  19%|█▉        | 1.20G/6.15G [00:01<00:07, 667Mbyte/s]Writing:  21%|██        | 1.29G/6.15G [00:01<00:07, 669Mbyte/s]Writing:  23%|██▎       | 1.40G/6.15G [00:02<00:07, 669Mbyte/s]Writing:  25%|██▍       | 1.51G/6.15G [00:02<00:06, 668Mbyte/s]Writing:  26%|██▌       | 1.60G/6.15G [00:02<00:06, 671Mbyte/s]Writing:  28%|██▊       | 1.71G/6.15G [00:02<00:06, 668Mbyte/s]Writing:  30%|██▉       | 1.82G/6.15G [00:02<00:06, 668Mbyte/s]Writing:  31%|███       | 1.91G/6.15G [00:02<00:06, 671Mbyte/s]Writing:  33%|███▎      | 2.02G/6.15G [00:03<00:06, 668Mbyte/s]Writing:  35%|███▍      | 2.13G/6.15G [00:03<00:06, 666Mbyte/s]Writing:  36%|███▌      | 2.22G/6.15G [00:03<00:05, 668Mbyte/s]Writing:  38%|███▊      | 2.33G/6.15G [00:03<00:05, 669Mbyte/s]Writing:  40%|███▉      | 2.45G/6.15G [00:03<00:05, 669Mbyte/s]Writing:  41%|████      | 2.54G/6.15G [00:03<00:05, 671Mbyte/s]Writing:  43%|████▎     | 2.65G/6.15G [00:03<00:05, 668Mbyte/s]Writing:  45%|████▍     | 2.76G/6.15G [00:04<00:05, 667Mbyte/s]Writing:  46%|████▋     | 2.85G/6.15G [00:04<00:04, 669Mbyte/s]Writing:  48%|████▊     | 2.96G/6.15G [00:04<00:04, 669Mbyte/s]Writing:  50%|████▉     | 3.07G/6.15G [00:04<00:04, 668Mbyte/s]Writing:  51%|█████▏    | 3.16G/6.15G [00:04<00:04, 669Mbyte/s]Writing:  53%|█████▎    | 3.27G/6.15G [00:04<00:04, 669Mbyte/s]Writing:  55%|█████▌    | 3.38G/6.15G [00:05<00:04, 668Mbyte/s]Writing:  56%|█████▋    | 3.47G/6.15G [00:05<00:04, 669Mbyte/s]Writing:  58%|█████▊    | 3.58G/6.15G [00:05<00:03, 668Mbyte/s]Writing:  60%|██████    | 3.70G/6.15G [00:05<00:03, 668Mbyte/s]Writing:  62%|██████▏   | 3.79G/6.15G [00:05<00:03, 669Mbyte/s]Writing:  63%|██████▎   | 3.85G/6.15G [00:05<00:03, 666Mbyte/s]Writing:  64%|██████▍   | 3.96G/6.15G [00:05<00:03, 669Mbyte/s]Writing:  66%|██████▌   | 4.07G/6.15G [00:06<00:03, 665Mbyte/s]Writing:  68%|██████▊   | 4.16G/6.15G [00:06<00:02, 667Mbyte/s]Writing:  70%|██████▉   | 4.28G/6.15G [00:06<00:02, 666Mbyte/s]Writing:  71%|███████▏  | 4.39G/6.15G [00:06<00:02, 665Mbyte/s]Writing:  73%|███████▎  | 4.48G/6.15G [00:06<00:02, 668Mbyte/s]Writing:  75%|███████▍  | 4.59G/6.15G [00:06<00:02, 666Mbyte/s]Writing:  76%|███████▋  | 4.70G/6.15G [00:07<00:02, 667Mbyte/s]Writing:  78%|███████▊  | 4.79G/6.15G [00:07<00:02, 668Mbyte/s]Writing:  80%|███████▉  | 4.90G/6.15G [00:07<00:01, 669Mbyte/s]Writing:  81%|████████▏ | 5.01G/6.15G [00:07<00:01, 667Mbyte/s]Writing:  83%|████████▎ | 5.10G/6.15G [00:07<00:01, 669Mbyte/s]Writing:  84%|████████▍ | 5.19G/6.15G [00:07<00:01, 671Mbyte/s]Writing:  86%|████████▌ | 5.30G/6.15G [00:07<00:01, 670Mbyte/s]Writing:  88%|████████▊ | 5.41G/6.15G [00:08<00:01, 668Mbyte/s]Writing:  89%|████████▉ | 5.50G/6.15G [00:08<00:00, 669Mbyte/s]Writing:  91%|█████████▏| 5.62G/6.15G [00:08<00:00, 668Mbyte/s]Writing:  93%|█████████▎| 5.73G/6.15G [00:08<00:00, 668Mbyte/s]Writing:  95%|█████████▍| 5.82G/6.15G [00:08<00:00, 670Mbyte/s]Writing:  96%|█████████▋| 5.93G/6.15G [00:08<00:00, 667Mbyte/s]Writing:  98%|█████████▊| 6.04G/6.15G [00:09<00:00, 668Mbyte/s]Writing: 100%|█████████▉| 6.13G/6.15G [00:09<00:00, 670Mbyte/s]Writing: 100%|██████████| 6.15G/6.15G [00:09<00:00, 668Mbyte/s]
 INFO:hf-to-gguf:Model successfully exported to models/SmolLM3-3B/SmolLM3-3B-f16.gguf
