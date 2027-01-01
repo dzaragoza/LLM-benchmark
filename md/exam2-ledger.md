@@ -9,7 +9,7 @@ the sum of its pass times, 128s PER LEVEL)
 | score | candidate | total time (s) |
 |---|---|---|
 | 1 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.8 |
-| 0 | xLAM-1b-fc-r Q4_0 k=q4_0 v=q4_0 | 3.8 |
+| 0 | OLMo-2-0425-1B-Instruct Q4_0 k=q4_0 v=q4_0 | 1.4 |
 
 ## the per-model best (t=128s)
 
@@ -40,7 +40,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LFM2.5-1.2B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.2-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| OLMo-2-0425-1B-Instruct | - | (not measured) | - | - |
+| OLMo-2-0425-1B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 1.4 |
 | Qwen2.5-1.5B-Instruct | - | (not measured) | - | - |
 | xLAM-2-1b-fc-r | - | (not measured) | - | - |
 | Falcon-H1-1.5B-Instruct | - | (not measured) | - | - |
