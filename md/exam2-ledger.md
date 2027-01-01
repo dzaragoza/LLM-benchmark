@@ -66,7 +66,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | stablelm-2-zephyr-1_6b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon3-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM2-1.7B-Instruct | - | (not measured) | - | - |
+| SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct-16k | - | (not measured) | - | - |
 | qwen3-1.7b-gsm8k-sft | - | (not measured) | - | - |
 | AceInstruct-1.5B | - | (not measured) | - | - |
