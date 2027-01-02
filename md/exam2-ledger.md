@@ -199,7 +199,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Nous-Hermes-2-Mistral-7B-DPO | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | openchat-3.5-0106 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | openchat-3.5-1210 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Hermes-2-Pro-Mistral-7B | - | (not measured) | - | - |
+| Hermes-2-Pro-Mistral-7B | 0 | Q4_0 | k=q4_0 v=q4_0 | 23.0 |
 | mistral-7b-instruct-v0.3 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | CodeQwen1.5-7B-Chat | 0 | Q4_0 | k=q4_0 v=q4_0 | 18.7 |
 | Olmo-3-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
