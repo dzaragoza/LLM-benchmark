@@ -27,7 +27,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 |---|---|---|---|---|
 | Falcon-H1-Tiny-90M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-Tiny-90M-Instruct-Curriculum | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO | - | (not measured) | - | - |
+| Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-Tiny-90M-Instruct-pre-DPO | - | (not measured) | - | - |
 | Falcon-H1-Tiny-Tool-Calling-90M | - | (not measured) | - | - |
 | Falcon-H1-Tiny-Multilingual-100M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
