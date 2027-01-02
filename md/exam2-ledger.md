@@ -132,7 +132,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Falcon3-3B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.1-3b-a800m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | tiny-aya-earth | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| tiny-aya-fire | - | (not measured) | - | - |
+| tiny-aya-fire | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | tiny-aya-global | - | (not measured) | - | - |
 | tiny-aya-water | - | (not measured) | - | - |
 | tiny-aya-en-thinker | - | (not measured) | - | - |
