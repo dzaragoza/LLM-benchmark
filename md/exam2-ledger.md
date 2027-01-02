@@ -69,7 +69,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | deepseek-coder-1.3b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-1b-fc-r | 1 | Q4_0 | k=q4_0 v=q4_0 | 3.7 |
 | MiniCPM-S-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| BitCPM4-1B | - | (not measured) | - | - |
+| BitCPM4-1B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-h-1b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-Coder-1.5B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
