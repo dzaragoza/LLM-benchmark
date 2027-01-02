@@ -4,6 +4,7 @@ kept checked-in so audits are a git diff, not 50 hub fetches.
 
 Usage:
   python3 etc/registry_data.py fetch        # re-pull configs -> etc/registry_data.json
+  python3 etc/registry_data.py fetch-unverified  # audit unverified configs -> etc/geometry_unverified.json
   python3 etc/registry_data.py check        # verify md/models.md rows against the store
   python3 etc/registry_data.py geometry ID  # print derived geometry for one model
 
@@ -18,6 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "etc" / "registry_data.json"
+UNVERIFIED_STORE = ROOT / "etc" / "geometry_unverified.json"
+UNVERIFIED_VERDICT = "NO - geometry unverified"
 
 CEILING_DEPTH = 262144
 KV_QUANT_F16 = 1.0
@@ -506,6 +509,87 @@ def fetch():
     )
 
 
+def unverified_repos() -> list[tuple[str, str]]:
+    """Return (name, repo) pairs carrying the geometry-unverified verdict."""
+    rows = []
+    path = ROOT / "md" / "all_models.md"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or UNVERIFIED_VERDICT not in line:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 6:
+            raise ValueError(f"malformed geometry-unverified row: {line}")
+        name, repo = cells[1], cells[2]
+        if not name or not repo or "/" not in repo:
+            raise ValueError(f"invalid geometry-unverified repo: {line}")
+        rows.append((name, repo))
+    if not rows:
+        raise ValueError(f"no {UNVERIFIED_VERDICT} rows found")
+    return rows
+
+
+def fetch_unverified() -> None:
+    """Fetch and derive geometry for candidates without changing the roster store."""
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError as exc:
+        raise RuntimeError(
+            "fetch-unverified requires huggingface_hub; activate the study venv"
+        ) from exc
+
+    records = []
+    for name, repo in unverified_repos():
+        record = {"name": name, "repo": repo}
+        try:
+            config_path = hf_hub_download(repo, "config.json")
+            with open(config_path, encoding="utf-8") as fh:
+                raw = json.load(fh)
+            config, trail = unwrap(raw)
+            derived = geometry(config)
+            complete = derived is not None and derived.get("window") is not None
+            record.update({
+                "status": "ok" if complete else "incomplete",
+                "source": "hub config.json" + (f" ({'/'.join(trail)})" if trail else ""),
+                "extract": {key: config.get(key) for key in FETCH_FIELDS},
+                "geometry": derived,
+            })
+        except Exception as exc:
+            record.update({
+                "status": "error",
+                "source": f"FETCH ERROR {type(exc).__name__}",
+                "extract": None,
+                "geometry": None,
+            })
+        records.append(record)
+        if record["status"] == "ok":
+            print(
+                f"OK {repo} window={record['geometry']['window']} "
+                f"head_dim={record['geometry']['head_dim']}"
+            )
+        else:
+            print(f"{record['status'].upper()} {repo} {record['source']}")
+
+    counts = {
+        status: sum(record["status"] == status for record in records)
+        for status in ("ok", "incomplete", "error")
+    }
+    out = {
+        "_meta": {
+            "verdict": UNVERIFIED_VERDICT,
+            "count": len(records),
+            "ok": counts["ok"],
+            "incomplete": counts["incomplete"],
+            "error": counts["error"],
+        },
+        "models": records,
+    }
+    UNVERIFIED_STORE.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(
+        f"store written: {UNVERIFIED_STORE.relative_to(ROOT)} "
+        f"({counts['ok']} ok, {counts['incomplete']} incomplete, {counts['error']} errors)"
+    )
+
+
 def check():
     store = json.loads(STORE.read_text())
     models_md = (ROOT / "md" / "models.md").read_text()
@@ -547,6 +631,8 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "fetch":
         fetch()
+    elif cmd == "fetch-unverified":
+        fetch_unverified()
     elif cmd == "geometry":
         return show(sys.argv[2]) if len(sys.argv) > 2 else 1
     elif cmd == "check":
