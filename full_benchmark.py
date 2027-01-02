@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """full_benchmark.py -- the exam2 benchmark envelope.
 
-One command: python3 full_benchmark.py --task exam2. Each of the 128
-roster models runs Q4_0/q4_0/q4_0: 128 matched cells. Historical Q5_0
+One command: python3 full_benchmark.py --task exam2. Each of the 256
+roster models runs Q4_0/q4_0/q4_0: 256 matched cells. Historical Q5_0
 cells remain in state/results but are not scheduled. Exam2 uses separate
 state, results, and ledger paths from exam1;
 console output appends to the shared results.txt.
@@ -224,14 +224,14 @@ def preflight_selfcheck() -> None:
 
     pool = R.the_pool()
     total = sum(len(R.kv_cells(rung)) for _fam, rung in pool)
-    assert len(roster) == 128, f"the roster must carry 128 models, got {len(roster)}"
+    assert len(roster) == 256, f"the roster must carry 256 models, got {len(roster)}"
     assert len(pool) == len(roster) * len(R.LADDER), "exam2 must have one pool pair per model"
-    assert total == 128, f"exam2 must have exactly 128 cells, got {total}"
+    assert total == 256, f"exam2 must have exactly 256 cells, got {total}"
     assert all(len(R.kv_cells(rung)) == 1 for rung in R.LADDER), (
         "each weight rung needs one matched K/V cell"
     )
     assert R.PICK_BITS == max(1, (len(pool) - 1).bit_length()), "the pick width must fit the pool"
-    assert R.PICK_BITS == 7, "the 128-pair pool must use seven pick bits"
+    assert R.PICK_BITS == 8, "the 256-pair pool must use eight pick bits"
     fams = {f for f, _fam in pool}
     roster_fams = {f for f, _repo in roster}
     assert fams == roster_fams, "the grid must carry every roster model exactly once"
@@ -499,8 +499,8 @@ def install_sigint_handler(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        description="exam2: 128 roster models, one Q4 matched cell each "
-        "(128 total), with a flat 128s timer per level"
+        description="exam2: 256 roster models, one Q4 matched cell each "
+        "(256 total), with a flat 128s timer per level"
     )
     ap.add_argument("--models-dir", default=MODELS_DIR_DEFAULT)
     ap.add_argument("--state-file", default=STATE_FILE_DEFAULT)

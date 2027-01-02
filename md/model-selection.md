@@ -32,8 +32,8 @@ is checked. Corrections welcome — this file is the single source of truth.
    quant. Historical Q5 cells remain in state/results but are not scheduled.
    `granite-3b-code-instruct-128k` fails this rule because its head dimension
    is 80.
-7. **Within the parameter ceiling.** Currently ≤ 7.737708544B params (the
-   ceiling is the 128th smallest passing model, internlm2-chat-7b; it moves
+7. **Within the parameter ceiling.** Currently ≤ 15.957889024B params (the
+   ceiling is the 256th smallest passing model, starcoder2-15b-instruct-v0.1; it moves
    only when the qualifying pool changes; every move is recorded).
 8. **Gated is NOT a rejection.** A gated license just means signing in /
    accepting the license on HF from your own account. Gated models are
@@ -44,7 +44,7 @@ is checked. Corrections welcome — this file is the single source of truth.
 
 ## Roster shape
 
-10. **Fixed size: 128 models**, the smallest-parameter models that pass criteria
+10. **Fixed size: 256 models**, the smallest-parameter models that pass criteria
     1–9, sorted by params ascending with case-insensitive repo name as the
     tie-break. `md/models.md` is exactly this set;
     `md/all_models.md` registers every considered model/variant/repo with its

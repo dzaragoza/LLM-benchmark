@@ -66,7 +66,7 @@ def entropy_bits(n: int) -> int:
     return val
 
 
-PICK_BITS = 7
+PICK_BITS = 8
 
 
 def kv_cells(rung: str) -> list[tuple[str, str]]:
@@ -74,7 +74,7 @@ def kv_cells(rung: str) -> list[tuple[str, str]]:
 
 
 def the_pool() -> list[tuple[str, str]]:
-    """Return the 128 model/Q4 pairs in deterministic roster order.
+    """Return the 256 model/Q4 pairs in deterministic roster order.
 
     Every pair has exactly one matched K/V cell. There is no size gate;
     launch failures remain honest candidate results."""
@@ -846,7 +846,7 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
     port = int(os.environ.get("EXHAUSTIVE_PORT", "8210"))
 
     print(
-        "[exam2] the deterministic sweep: 128 models, 128 matched cells "
+        "[exam2] the deterministic sweep: 256 models, 256 matched cells "
         "(Q4_0/q4_0/q4_0), flat per-level timer 128s"
     )
 
