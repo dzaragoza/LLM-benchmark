@@ -4,7 +4,8 @@ kept checked-in so audits are a git diff, not 50 hub fetches.
 
 Usage:
   python3 etc/registry_data.py fetch        # re-pull configs -> etc/registry_data.json
-  python3 etc/registry_data.py fetch-unverified  # audit unverified configs -> etc/geometry_unverified.json
+  python3 etc/registry_data.py fetch-unverified
+      # audit unverified configs -> etc/geometry_unverified.json
   python3 etc/registry_data.py check        # verify md/models.md rows against the store
   python3 etc/registry_data.py geometry ID  # print derived geometry for one model
 
@@ -16,11 +17,22 @@ cite the store; the store never edits models.md.
 import json
 import sys
 from pathlib import Path
+from typing import Any, Literal
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "etc" / "registry_data.json"
 UNVERIFIED_STORE = ROOT / "etc" / "geometry_unverified.json"
 UNVERIFIED_VERDICT = "NO - geometry unverified"
+
+
+class ContractViolationError(AssertionError):
+    """A violated registry data contract."""
+
+
+def _contract(kind: Literal["pre", "post", "invariant"], name: str, ok: bool, detail: str) -> None:
+    if not ok:
+        raise ContractViolationError(f"[contract:{kind}:{name}] VIOLATED: {detail}")
+
 
 CEILING_DEPTH = 262144
 KV_QUANT_F16 = 1.0
@@ -31,7 +43,9 @@ GIB = 2**30
 ROSTER = {
     "Falcon-H1-Tiny-90M-Instruct": "tiiuae/Falcon-H1-Tiny-90M-Instruct",
     "Falcon-H1-Tiny-90M-Instruct-Curriculum": "tiiuae/Falcon-H1-Tiny-90M-Instruct-Curriculum",
-    "Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO": "tiiuae/Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO",
+    "Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO": (
+        "tiiuae/Falcon-H1-Tiny-90M-Instruct-Curriculum-pre-DPO"
+    ),
     "Falcon-H1-Tiny-90M-Instruct-pre-DPO": "tiiuae/Falcon-H1-Tiny-90M-Instruct-pre-DPO",
     "Falcon-H1-Tiny-Tool-Calling-90M": "tiiuae/Falcon-H1-Tiny-Tool-Calling-90M",
     "Falcon-H1-Tiny-Multilingual-100M-Instruct": "tiiuae/Falcon-H1-Tiny-Multilingual-100M-Instruct",
@@ -86,13 +100,25 @@ ROSTER = {
     "stablelm-2-1_6b-chat": "stabilityai/stablelm-2-1_6b-chat",
     "stablelm-2-zephyr-1_6b": "stabilityai/stablelm-2-zephyr-1_6b",
     "Falcon3-1B-Instruct": "tiiuae/Falcon3-1B-Instruct",
-    "SmolLM2-1.7B-magpie-ultra-v0.1-attribution": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-attribution",
-    "SmolLM2-1.7B-magpie-ultra-v0.1-attribution-lowest": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-attribution-lowest",
-    "SmolLM2-1.7B-magpie-ultra-v0.1-classification": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-classification",
+    "SmolLM2-1.7B-magpie-ultra-v0.1-attribution": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-attribution"
+    ),
+    "SmolLM2-1.7B-magpie-ultra-v0.1-attribution-lowest": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-attribution-lowest"
+    ),
+    "SmolLM2-1.7B-magpie-ultra-v0.1-classification": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-classification"
+    ),
     "SmolLM2-1.7B-magpie-ultra-v0.1-random": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v0.1-random",
-    "SmolLM2-1.7B-magpie-ultra-v1.0-attribution": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-attribution",
-    "SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest",
-    "SmolLM2-1.7B-magpie-ultra-v1.0-classification": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-classification",
+    "SmolLM2-1.7B-magpie-ultra-v1.0-attribution": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-attribution"
+    ),
+    "SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest"
+    ),
+    "SmolLM2-1.7B-magpie-ultra-v1.0-classification": (
+        "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-classification"
+    ),
     "SmolLM2-1.7B-magpie-ultra-v1.0-random": "EleutherAI/SmolLM2-1.7B-magpie-ultra-v1.0-random",
     "SmolLM-1.7B-Instruct": "HuggingFaceTB/SmolLM-1.7B-Instruct",
     "SmolLM2-1.7B-Instruct": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
@@ -277,9 +303,15 @@ ROSTER = {
     "tiny-aya-l2-thinker": "CohereLabs/tiny-aya-l2-thinker",
     "phi-3-mini-128k-instruct": "microsoft/Phi-3-mini-128k-instruct",
     "Qwen2.5-7B-Instruct-1M": "Qwen/Qwen2.5-7B-Instruct-1M",
-    "Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
-    "Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct",
-    "Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
+    "Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct": (
+        "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct"
+    ),
+    "Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct": (
+        "nvidia/Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct"
+    ),
+    "Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct": (
+        "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct"
+    ),
     "BitCPM4-0.5B": "openbmb/BitCPM4-0.5B",
     "BitCPM4-1B": "openbmb/BitCPM4-1B",
     "falcon-7b-instruct": "tiiuae/falcon-7b-instruct",
@@ -299,9 +331,15 @@ GATED = {
     "Llama-3.2-3B-Instruct": "HF gated; cached config or Q4 server log supplies geometry",
     "gemma-3-4b-it": "HF gated; cached config or Q4 server log supplies geometry",
     "gemma-3n-E2B-it": "HF gated; cached config or Q4 server log supplies geometry",
-    "Llama-3.1-8B-Instruct": "HF gated; historical convert-f16.log and quantize-Q4_0.log supply geometry",
-    "tiny-aya-en-thinker": "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry",
-    "tiny-aya-l2-thinker": "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry",
+    "Llama-3.1-8B-Instruct": (
+        "HF gated; historical convert-f16.log and quantize-Q4_0.log supply geometry"
+    ),
+    "tiny-aya-en-thinker": (
+        "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry"
+    ),
+    "tiny-aya-l2-thinker": (
+        "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry"
+    ),
 }
 
 
@@ -320,9 +358,17 @@ GATED = {
 # parsed from names and nothing is hand-declared.
 
 
-_FLOATING_PARAMETER_DTYPES = frozenset({
-    "F64", "F32", "F16", "BF16", "F8_E4M3", "F8_E5M2", "F8_E8M0",
-})
+_FLOATING_PARAMETER_DTYPES = frozenset(
+    {
+        "F64",
+        "F32",
+        "F16",
+        "BF16",
+        "F8_E4M3",
+        "F8_E5M2",
+        "F8_E8M0",
+    }
+)
 
 
 _LOGICAL_PARAM_SIBLINGS = {
@@ -354,7 +400,8 @@ def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
                     pb += adjustment / 1e9
                     detail = (
                         f" plus {adjustment:,} header-verified F16 bias parameters"
-                        if adjustment else ""
+                        if adjustment
+                        else ""
                     )
                     return pb, (
                         f"{psrc}; logical count cross-checked from {sibling}{detail} "
@@ -367,9 +414,7 @@ def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
         total = sum(parameters.values())
         if total <= 0:
             raise ValueError(f"invalid safetensors parameter count for {repo}: {total}")
-        detail = ", ".join(
-            f"{dtype}={count:,}" for dtype, count in sorted(parameters.items())
-        )
+        detail = ", ".join(f"{dtype}={count:,}" for dtype, count in sorted(parameters.items()))
         return total / 1e9, f"hub safetensors.parameters ({total:,} parameters; {detail})"
     if st is not None:
         return None, (
@@ -438,7 +483,7 @@ FETCH_FIELDS = [
 ]
 
 
-def unwrap(config):
+def unwrap(config: Any) -> tuple[Any, list[str]]:
     """Return the text config (multimodal wrappers nest it)."""
     c = config
     trail = []
@@ -453,28 +498,65 @@ def unwrap(config):
     return c, trail
 
 
-def geometry(c):
+def geometry(c: dict[str, Any]) -> dict[str, Any] | None:
     L = c.get("num_hidden_layers")
     heads = c.get("num_attention_heads")
     kvh = c.get("num_key_value_heads") or c.get("multi_query_group_num")
     if c.get("multi_query"):
-        kvh = 1 if not c.get("new_decoder_architecture") else c.get("num_kv_heads") or c.get("n_head_kv") or 1
+        kvh = (
+            1
+            if not c.get("new_decoder_architecture")
+            else c.get("num_kv_heads") or c.get("n_head_kv") or 1
+        )
     else:
         kvh = kvh or c.get("num_kv_heads") or c.get("n_head_kv") or heads
     hd = c.get("head_dim") or c.get("kv_channels")
     if hd is None and c.get("hidden_size") and heads:
-        hd = c["hidden_size"] // heads
+        hidden_size = c["hidden_size"]
+        _contract(
+            "pre",
+            "registry.head_dim_operands",
+            all(
+                isinstance(value, int) and not isinstance(value, bool) and value > 0
+                for value in (hidden_size, heads)
+            ),
+            f"invalid head-dimension operands: hidden_size={hidden_size!r}, heads={heads!r}",
+        )
+        assert isinstance(hidden_size, int) and isinstance(heads, int)
+        hd = hidden_size // heads
     interval = c.get("full_attention_interval") or 1
     # addendum 135: layer_types wins when present - a granite-h
     # config lists 28 mamba + 4 attention layers, so only 4 layers
     # keep a full-window cache (the interval field stays for
     # interval-only configs like Qwen3.5)
     layer_types = c.get("layer_types") or []
-    attn_layers = sum(1 for t in layer_types if str(t).lower() == "attention")
+    attn_layers: int = sum(1 for t in layer_types if str(t).lower() == "attention")
     if attn_layers:
+        _contract(
+            "pre",
+            "registry.attention_layer_count",
+            isinstance(L, int) and not isinstance(L, bool) and 0 < attn_layers <= L,
+            f"invalid attention layer count {attn_layers} for {L!r} total layers",
+        )
+        assert isinstance(L, int) and not isinstance(L, bool)
         interval = L // attn_layers
     if not (L and kvh and hd):
         return None
+    _contract(
+        "pre",
+        "registry.geometry_numeric",
+        all(
+            isinstance(value, int) and not isinstance(value, bool) and value > 0
+            for value in (L, kvh, hd)
+        ),
+        f"invalid numeric geometry: layers={L!r}, kv_heads={kvh!r}, head_dim={hd!r}",
+    )
+    _contract(
+        "pre",
+        "registry.attention_interval",
+        isinstance(interval, int) and not isinstance(interval, bool) and interval >= 1,
+        f"invalid full-attention interval: {interval!r}",
+    )
     per_token = L * 2 * kvh * hd * 2
     window = c.get("max_position_embeddings") or c.get("seq_length")
     if window is None and c.get("model_type") == "falcon":
@@ -494,7 +576,7 @@ def geometry(c):
     }
 
 
-def fetch():
+def fetch() -> None:
     try:
         from huggingface_hub import hf_hub_download
     except ImportError:
@@ -540,6 +622,8 @@ def fetch():
             except Exception:
                 pass
             out[name] = entry
+        except ContractViolationError:
+            raise
         except Exception as e:
             out[name] = {"repo": repo, "source": f"FETCH ERROR {type(e).__name__}", "extract": None}
     STORE.write_text(json.dumps(out, indent=1) + "\n")
@@ -578,9 +662,10 @@ def fetch_unverified() -> None:
             "fetch-unverified requires huggingface_hub; activate the study venv"
         ) from exc
 
-    records = []
-    for name, repo in unverified_repos():
-        record = {"name": name, "repo": repo}
+    pending = unverified_repos()
+    records: list[dict[str, Any]] = []
+    for name, repo in pending:
+        record: dict[str, Any] = {"name": name, "repo": repo}
         try:
             config_path = hf_hub_download(repo, "config.json")
             with open(config_path, encoding="utf-8") as fh:
@@ -588,28 +673,45 @@ def fetch_unverified() -> None:
             config, trail = unwrap(raw)
             derived = geometry(config)
             complete = derived is not None and derived.get("window") is not None
-            record.update({
-                "status": "ok" if complete else "incomplete",
-                "source": "hub config.json" + (f" ({'/'.join(trail)})" if trail else ""),
-                "extract": {key: config.get(key) for key in FETCH_FIELDS},
-                "geometry": derived,
-            })
+            record.update(
+                {
+                    "status": "ok" if complete else "incomplete",
+                    "source": "hub config.json" + (f" ({'/'.join(trail)})" if trail else ""),
+                    "extract": {key: config.get(key) for key in FETCH_FIELDS},
+                    "geometry": derived,
+                }
+            )
+        except ContractViolationError:
+            raise
         except Exception as exc:
-            record.update({
-                "status": "error",
-                "source": f"FETCH ERROR {type(exc).__name__}",
-                "extract": None,
-                "geometry": None,
-            })
+            record.update(
+                {
+                    "status": "error",
+                    "source": f"FETCH ERROR {type(exc).__name__}",
+                    "extract": None,
+                    "geometry": None,
+                }
+            )
         records.append(record)
         if record["status"] == "ok":
-            print(
-                f"OK {repo} window={record['geometry']['window']} "
-                f"head_dim={record['geometry']['head_dim']}"
+            ok_geometry = record["geometry"]
+            _contract(
+                "post",
+                "registry.ok_geometry",
+                isinstance(ok_geometry, dict) and ok_geometry.get("window") is not None,
+                f"{repo}: ok status requires complete geometry",
             )
+            assert isinstance(ok_geometry, dict)
+            print(f"OK {repo} window={ok_geometry['window']} head_dim={ok_geometry['head_dim']}")
         else:
-            print(f"{record['status'].upper()} {repo} {record['source']}")
+            print(f"{str(record['status']).upper()} {repo} {record['source']}")
 
+    _contract(
+        "post",
+        "registry.unverified_count",
+        len(records) == len(pending),
+        "every pending repository must produce exactly one audit record",
+    )
     counts = {
         status: sum(record["status"] == status for record in records)
         for status in ("ok", "incomplete", "error")
@@ -631,7 +733,7 @@ def fetch_unverified() -> None:
     )
 
 
-def check():
+def check() -> int:
     store = json.loads(STORE.read_text())
     models_md = (ROOT / "md" / "models.md").read_text()
     missing, unsourced, uncounted = [], [], []
@@ -659,7 +761,7 @@ def check():
     return 1 if (missing or unsourced or uncounted) else 0
 
 
-def show(name):
+def show(name: str) -> int:
     store = json.loads(STORE.read_text())
     if name not in store:
         print(f"unknown id {name}; ids: {', '.join(k for k in store if k != '_meta')}")
@@ -668,7 +770,7 @@ def show(name):
     return 0
 
 
-def main():
+def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "fetch":
         fetch()

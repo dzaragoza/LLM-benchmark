@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import infra.convert_quant as convert_quant
 import infra.hf_download as hf_download
+from bench.contracts import warn_contract
 
 # the quant acquisition ladder, sorted by tg/s (fastest first) - the
 # EXAMINATION order within each family, and the order in which
@@ -58,7 +59,7 @@ def roster_from_models_md() -> list[tuple[str, str]]:
     table rows in file order (param-ascending), model name + repo. The
     'unknown'-param rows sort to their file position - the table's own
     order decides, no re-sorting here."""
-    rows = []
+    rows: list[tuple[str, str]] = []
     path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "md", "models.md"
     )
@@ -73,6 +74,14 @@ def roster_from_models_md() -> list[tuple[str, str]]:
                 # the table: name | params | f16 (GiB) | window | repo -
                 # the repo is column 5 (the f16 column shifted it right)
                 rows.append((parts[0], parts[4]))
+    warn_contract(
+        "post",
+        "roster.rows",
+        bool(rows)
+        and len({fam for fam, _repo in rows}) == len(rows)
+        and all(fam and "/" in repo for fam, repo in rows),
+        "md/models.md must yield unique model names and owner/repo values",
+    )
     return rows
 
 
@@ -103,6 +112,12 @@ def build(fam: str, repo: str, famdir: str, rung: str) -> str | None:
     the rung cannot exist on this machine (RAM-infeasible, a tensor
     shape the quantizer cannot express, a tool failure) - recorded,
     skipped, never a model verdict."""
+    warn_contract(
+        "pre",
+        "roster.build_pair",
+        bool(fam and repo and famdir and rung) and rung in LADDER,
+        f"invalid build request: {(fam, repo, famdir, rung)!r}",
+    )
     hf_download.require_hub()
     list_repo_files = cast("Any", hf_download.list_repo_files)
     print(f"  [hub] listing files for {repo} ...")

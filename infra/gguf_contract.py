@@ -10,7 +10,7 @@ import tempfile
 from dataclasses import dataclass
 from numbers import Integral
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, cast
 
 import infra.llama_server as llama_server
 
@@ -97,7 +97,7 @@ class ContractViolationError(AssertionError):
     """A violated conversion contract."""
 
 
-def _contract(kind: str, name: str, ok: bool, detail: str) -> None:
+def _contract(kind: Literal["pre", "post"], name: str, ok: bool, detail: str) -> None:
     if not ok:
         raise ContractViolationError(f"[contract:{kind}:{name}] VIOLATED: {detail}")
 
@@ -383,10 +383,9 @@ def _load_source(root: Path) -> _Source:
         and (root / "vocab.json").is_file()
         and (root / "merges.txt").is_file()
     )
-    bpe_cleanup = (
-        (fast_bpe or slow_bpe)
-        and tokenizer_config.get("clean_up_tokenization_spaces") is True
-    )
+    bpe_cleanup = (fast_bpe or slow_bpe) and tokenizer_config.get(
+        "clean_up_tokenization_spaces"
+    ) is True
     return _Source(specials, add_flags, template, literals, pair_separator, bpe_cleanup)
 
 
@@ -448,6 +447,7 @@ def _validate_metadata(
         isinstance(tokens, list) and bool(tokens),
         "tokenizer.ggml.tokens is missing or empty",
     )
+    assert isinstance(tokens, list) and bool(tokens)
     token_types = metadata.get("tokenizer.ggml.token_type")
     if token_types is not None:
         _contract(
@@ -658,7 +658,7 @@ def install_tied_embedding_contract() -> None:
     """Materialize a missing token embedding when the source ties it to output."""
     import logging
 
-    from conversion import ModelBase
+    from conversion import ModelBase  # ty: ignore[import-not-found]
 
     if getattr(ModelBase, "_tied_embedding_contract_installed", False):
         return
@@ -703,7 +703,7 @@ def install_tied_embedding_contract() -> None:
 
 def install_fast_bpe_contract() -> None:
     """Prefer a declared fast BPE tokenizer over an ambiguous SentencePiece file."""
-    from conversion.llama import LlamaModel
+    from conversion.llama import LlamaModel  # ty: ignore[import-not-found]
 
     if getattr(LlamaModel, "_fast_bpe_contract_installed", False):
         return
@@ -744,7 +744,7 @@ def install_fast_bpe_contract() -> None:
 
 def install_phi_rope_contract() -> None:
     """Default the original context only for Phi configs without RoPE scaling."""
-    from conversion.phi import Phi3MiniModel
+    from conversion.phi import Phi3MiniModel  # ty: ignore[import-not-found]
 
     if getattr(Phi3MiniModel, "_rope_fallback_contract_installed", False):
         return
@@ -778,7 +778,7 @@ def install_sentencepiece_null_contract() -> None:
         return
     if getattr(SentencePieceProcessor, "_null_piece_contract_installed", False):
         return
-    SentencePieceProcessor._null_piece_contract_installed = True
+    cast(Any, SentencePieceProcessor)._null_piece_contract_installed = True
     original_load = SentencePieceProcessor.LoadFromFile
 
     def checked_load(self: Any, filename: Any, *args: Any, **kwargs: Any) -> Any:
@@ -789,7 +789,7 @@ def install_sentencepiece_null_contract() -> None:
                 raise
             from sentencepiece import sentencepiece_model_pb2 as model
 
-            proto = model.ModelProto()
+            proto = cast(Any, model).ModelProto()
             with open(filename, "rb") as fh:
                 proto.ParseFromString(fh.read())
             changed = False
@@ -801,7 +801,7 @@ def install_sentencepiece_null_contract() -> None:
                 raise
             return self.LoadFromSerializedProto(proto.SerializeToString())
 
-    SentencePieceProcessor.LoadFromFile = checked_load
+    cast(Any, SentencePieceProcessor).LoadFromFile = checked_load
 
 
 def install_writer_contract(source_dir: str) -> None:
@@ -809,10 +809,10 @@ def install_writer_contract(source_dir: str) -> None:
     import logging
     from types import SimpleNamespace
 
-    import conversion.base as conversion_base
+    import conversion.base as conversion_base  # ty: ignore[import-not-found]
     import gguf
     import gguf.vocab as vocab_module
-    from conversion import ModelBase
+    from conversion import ModelBase  # ty: ignore[import-not-found]
     from transformers import AutoTokenizer
 
     if getattr(gguf.GGUFWriter, "_source_contract_installed", False):
@@ -843,16 +843,15 @@ def install_writer_contract(source_dir: str) -> None:
         try:
             return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
         except ValueError as exc:
-            if (
-                kwargs.get("use_fast") is False
-                or "instantiate the backend tokenizer" not in str(exc)
+            if kwargs.get("use_fast") is False or "instantiate the backend tokenizer" not in str(
+                exc
             ):
                 raise
             kwargs["use_fast"] = False
             logger.info("retrying tokenizer load with use_fast=False")
             return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
 
-    AutoTokenizer.from_pretrained = classmethod(checked_tokenizer_load)
+    cast(Any, AutoTokenizer).from_pretrained = classmethod(checked_tokenizer_load)
 
     class RawConfig:
         def __init__(self, values: dict[str, Any]) -> None:
@@ -1020,7 +1019,7 @@ def install_writer_contract(source_dir: str) -> None:
                 )
             return value
 
-        vocab_module.json = SimpleNamespace(load=load_with_separator)
+        cast(Any, vocab_module).json = SimpleNamespace(load=load_with_separator)
         try:
             return original_try_load(self, path)
         finally:
@@ -1092,7 +1091,7 @@ def install_writer_contract(source_dir: str) -> None:
     gguf.SpecialVocab._try_load_from_tokenizer_json = checked_try_load
     gguf.SpecialVocab.add_to_gguf = checked_add_to_gguf
     gguf.GGUFWriter.write_header_to_file = checked_write_header
-    gguf.GGUFWriter._source_contract_installed = True
+    cast(Any, gguf.GGUFWriter)._source_contract_installed = True
 
 
 def _free_port() -> int:

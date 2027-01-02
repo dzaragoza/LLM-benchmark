@@ -68,6 +68,7 @@ def _validate_chain(exam: dict[str, Any]) -> None:
         and all(isinstance(pair, (list, tuple)) and len(pair) == 2 for pair in raw_rows),
         "a chain must be a simple path with one row per link",
     )
+    assert isinstance(raw_rows, list)
     rows = [tuple(pair) for pair in raw_rows]
     first = {a for a, _b in rows}
     second = {b for _a, b in rows}
@@ -193,6 +194,7 @@ def _validate_elevator(exam: dict[str, Any]) -> None:
         ),
         "an elevator must have one floor, token, and integer jump per path token",
     )
+    assert isinstance(raw_rows, list)
     rows = [tuple(row) for row in raw_rows]
     floors = {floor for floor, _token, _jump in rows}
     tokens = {token for _floor, token, _jump in rows}

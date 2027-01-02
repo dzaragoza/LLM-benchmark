@@ -27,7 +27,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from typing import Any, NoReturn, cast
+from collections.abc import Callable
+from typing import Any, NoReturn, TypeVar, cast
+
+T = TypeVar("T")
 
 # Quiet downloads (author ruling, addendum 38): hub progress bars are
 # hidden; failures still surface through fail() with the full error.
@@ -333,7 +336,7 @@ def resolve_f16_local(famdir: str) -> str | None:
 HUB_CALL_TIMEOUT_S = 60.0
 
 
-def _with_timeout(fn, what: str):
+def _with_timeout(fn: Callable[[], T], what: str) -> T:
     """Run a hub metadata call under a hard timeout: huggingface_hub
     uses requests with timeout=None, so a dead connection or a
     stalled DNS hangs FOREVER in total silence (the zero-network-
@@ -341,7 +344,7 @@ def _with_timeout(fn, what: str):
     name the error taxonomy reads (network_failed)."""
     import concurrent.futures
 
-    def run():
+    def run() -> T:
         return fn()
 
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)

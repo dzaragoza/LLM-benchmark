@@ -59,10 +59,28 @@ def entropy_bits(n: int) -> int:
     """n bits of real entropy from the hardware (or the kernel's
     harvested pool). Reads exactly ceil(n/8) bytes and reduces to
     n bits - every value 0..2^n - 1 equally likely."""
+    warn_contract(
+        "pre",
+        "entropy_bits.nonnegative",
+        isinstance(n, int) and not isinstance(n, bool) and n >= 0,
+        f"entropy bit count must be a nonnegative integer, got {n!r}",
+    )
     nbytes = (n + 7) // 8
     with open(_ENTROPY_DEV, "rb") as fh:
         buf = fh.read(nbytes)
+    warn_contract(
+        "post",
+        "entropy_bits.read_length",
+        len(buf) == nbytes,
+        f"entropy source returned {len(buf)} bytes, expected {nbytes}",
+    )
     val = int.from_bytes(buf, "little") & ((1 << n) - 1)
+    warn_contract(
+        "post",
+        "entropy_bits.range",
+        0 <= val < (1 << n),
+        f"entropy value {val} is outside the requested {n}-bit range",
+    )
     return val
 
 
@@ -363,7 +381,7 @@ def _acquire(fam: str, rung: str, models_dir: str, repo: str | None = None) -> s
 LEVEL_TIMEOUT_S = 128.0
 
 
-def level_timeout_s(st: dict[str, Any], level: int, pair_gguf_gib: float) -> float:
+def level_timeout_s(st: dict[str, Any] | None, level: int, pair_gguf_gib: float) -> float:
     """The level's time allocation: always the flat LEVEL_TIMEOUT_S.
     (st/level/pair_gguf_gib are kept for the call-site signature; the
     gguf size is still recorded on passes for analysis but no longer
@@ -726,14 +744,22 @@ def write_ledger(st: dict[str, Any] | None = None) -> None:
             continue
         if (rung, k, v) not in QUANT_CELLS:
             continue
-        rec = {"fam": fam, "rung": rung, "k": k, "v": v}
+        rec: dict[str, Any] = {"fam": fam, "rung": rung, "k": k, "v": v}
         for cut in TIER_CUTS:
             s = exhaustive.score_under(hist, cut)
             rec[f"s{int(cut)}"] = s if s is not None else -1
             rec[f"t{int(cut)}"] = time_under(hist, cut)
         cumulative = 0.0
         rec["cum128"] = []
-        for level in range(rec["s128"] + 1):
+        score = rec["s128"]
+        warn_contract(
+            "post",
+            "ledger.score_integer",
+            isinstance(score, int) and not isinstance(score, bool) and score >= -1,
+            f"{key}: invalid s128 score {score!r}",
+        )
+        assert isinstance(score, int) and not isinstance(score, bool)
+        for level in range(score + 1):
             cumulative += hist[level]["time_s"]
             rec["cum128"].append(cumulative)
         rows.append(rec)
@@ -835,7 +861,14 @@ def main(on_progress: Any = None, walker_seed: int = 1) -> None:
 
     _orig_getaddrinfo = socket.getaddrinfo
 
-    def _ipv4_first(host, port, family=0, type=0, proto=0, flags=0):
+    def _ipv4_first(
+        host: Any,
+        port: Any,
+        family: int = 0,
+        type: int = 0,
+        proto: int = 0,
+        flags: int = 0,
+    ) -> Any:
         try:
             return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
         except socket.gaierror:

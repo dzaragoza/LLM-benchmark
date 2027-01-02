@@ -23,6 +23,7 @@ from typing import NoReturn
 
 import infra.gguf_contract as gguf_contract
 import infra.hf_download as hf_download
+from bench.contracts import warn_contract
 
 QUANTIZE_BIN = os.path.join(
     ".", "llama-b13865", "llama-quantize.exe" if os.name == "nt" else "llama-quantize"
@@ -62,8 +63,17 @@ def run_quiet(cmd: list[str], log_path: str, phase: int, rung: str, what: str) -
     """Quiet tooling (author ruling, addendum 38): the converter's and
     quantizer's stdout/stderr is captured to log_path and printed
     only when the tool fails - success stays silent."""
+    warn_contract(
+        "pre",
+        "convert.command",
+        bool(cmd) and all(isinstance(arg, str) and bool(arg) for arg in cmd),
+        f"invalid command vector: {cmd!r}",
+    )
     with open(log_path, "w", encoding="utf-8") as log:
         r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+    warn_contract(
+        "post", "convert.log_captured", os.path.isfile(log_path), f"missing tool log: {log_path}"
+    )
     if r.returncode != 0:
         print()
         print(f"--- output of the failed {what} (full log: {log_path}) ---")
@@ -80,6 +90,12 @@ def run_quiet(cmd: list[str], log_path: str, phase: int, rung: str, what: str) -
 def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = False) -> str | None:
     """Phase 2: ensure the rung file exists locally. Returns its path
     (None on dry run with nothing to do)."""
+    warn_contract(
+        "pre",
+        "convert.create_request",
+        bool(fam and famdir and rung),
+        f"invalid conversion request: {(fam, famdir, rung)!r}",
+    )
     st_dir = os.path.join(famdir, "safetensors-source")
     convert_log = os.path.join(famdir, "convert-f16.log")
 
@@ -91,6 +107,12 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
             smoke_log_path=os.path.join(famdir, f"contract-{name}.log"),
             require_smoke=require_smoke,
             reference_path=reference,
+        )
+        warn_contract(
+            "post",
+            "convert.validated_file",
+            os.path.isfile(path),
+            f"validated file is missing: {path}",
         )
 
     p = hf_download.local_rung(famdir, rung)
@@ -190,6 +212,12 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
     # step (the full-capacity pass measures (f16, f16, f16); quanting
     # f16 -> f16 through llama-quantize would be a wasteful copy)
     if rung.lower() == "f16":
+        warn_contract(
+            "post",
+            "convert.f16_output",
+            f16 is not None and os.path.isfile(f16),
+            f"f16 output is missing: {f16!r}",
+        )
         print(f"  [2] f16 rung - {os.path.basename(f16)} is the rung file (no quantize step)")
         return f16
     out = os.path.join(famdir, f"{fam}-{rung}.gguf")
@@ -211,4 +239,7 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
         if os.path.isfile(out):
             os.remove(out)
         raise
+    warn_contract(
+        "post", "convert.output_exists", os.path.isfile(out), f"quantized output is missing: {out}"
+    )
     return out

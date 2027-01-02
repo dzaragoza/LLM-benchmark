@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import exhaustive_run as R
 import infra.llama_server as llama_server
+from bench.contracts import warn_contract
 from bench.exam import bell_window
 from bench.roster import roster_from_models_md
 
@@ -39,7 +40,9 @@ def parse_spec(spec: str) -> tuple[str, str, str, str]:
             f'cannot parse {spec!r} - expected: "<model> <rung> k=<k> v=<v>" '
             'e.g. "granite-4.0-350m Q6_K k=f16 v=iq4_nl"'
         )
-    return m.group("fam"), m.group("rung"), m.group("k"), m.group("v")
+    result = m.group("fam"), m.group("rung"), m.group("k"), m.group("v")
+    warn_contract("post", "serve.spec_parts", all(result), "candidate spec produced an empty field")
+    return result
 
 
 def main() -> None:
@@ -51,6 +54,7 @@ def main() -> None:
     ap.add_argument("--models-dir", default="models")
     ap.add_argument("--port", type=int, default=PORT_DEFAULT)
     args = ap.parse_args()
+    warn_contract("pre", "serve.port", 1 <= args.port <= 65535, f"invalid TCP port: {args.port}")
 
     fam, rung, k_quant, v_quant = parse_spec(args.spec)
     repos = dict(roster_from_models_md())
@@ -68,6 +72,9 @@ def main() -> None:
     print(f"[serve] the model file: {gguf}")
 
     ctx = bell_window({}, fam, args.models_dir) or 262144
+    warn_contract(
+        "post", "serve.window", isinstance(ctx, int) and ctx > 0, f"invalid context window: {ctx!r}"
+    )
     print(f"[serve] the training window (the paper): {ctx}")
 
     kv_args: list[str] = []

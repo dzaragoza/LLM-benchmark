@@ -220,7 +220,9 @@ def preflight_selfcheck() -> None:
     assert roster and roster == roster_from_models_md(), (
         "the roster must be every model in md/models.md, in table order"
     )
-    assert roster[0][0] == "Falcon-H1-Tiny-90M-Instruct", "the roster's param-ascending order broken"
+    assert roster[0][0] == "Falcon-H1-Tiny-90M-Instruct", (
+        "the roster's param-ascending order broken"
+    )
 
     pool = R.the_pool()
     total = sum(len(R.kv_cells(rung)) for _fam, rung in pool)
@@ -250,8 +252,7 @@ def preflight_selfcheck() -> None:
         roster_keys = [
             key
             for key in candidates
-            if key.split("|", 1)[0] in roster_fams
-            and tuple(key.split("|")[1:]) in valid_cells
+            if key.split("|", 1)[0] in roster_fams and tuple(key.split("|")[1:]) in valid_cells
         ]
         assert len(roster_keys) <= total, "the current-roster Q4 candidate set exceeds the grid"
 
@@ -611,9 +612,7 @@ def _run(args: argparse.Namespace) -> None:
             except Exception as e:
                 stamp(f"git tail failed (ignored): {e}")
             finally:
-                if active_exception is not None and not isinstance(
-                    active_exception, SystemExit
-                ):
+                if active_exception is not None and not isinstance(active_exception, SystemExit):
                     tee_output.install(args.results_file)
         return
 

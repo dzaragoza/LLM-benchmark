@@ -25,6 +25,8 @@ raise, so a partial session's contract health is inspectable.
 
 from __future__ import annotations
 
+from typing import Literal
+
 # the session's violation count, by tag
 CONTRACT_VIOLATIONS: dict[str, int] = {}
 
@@ -34,7 +36,9 @@ class ContractViolationError(AssertionError):
     carries the greppable tag and the detail."""
 
 
-def warn_contract(kind: str, name: str, ok: bool, detail: str = "") -> bool:
+def warn_contract(
+    kind: Literal["pre", "post", "inv"], name: str, ok: bool, detail: str = ""
+) -> bool:
     """Evaluate one contract: RAISE on violation (ContractViolationError).
     The name stays warn_contract for the call sites' stability. Returns
     True when ok (the caller may branch, but must not have to)."""

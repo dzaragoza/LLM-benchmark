@@ -7,35 +7,36 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "AI_tools"))
 
 from argparse import ArgumentParser, Namespace
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
 
-mock_process = MagicMock()
-mock_process.close.return_value = True
+_mock_process = MagicMock()
+_mock_process.close.return_value = True
 
 
 @pytest.fixture
-def mock_process():
+def mock_process() -> MagicMock:
     """Mock process for testing sigint shutdown."""
-    return mock_process
+    return _mock_process
 
 
 @pytest.fixture
-def mock_args():
+def mock_args() -> Namespace:
     """Mock argparse Namespace object."""
 
     return Namespace()
 
 
 @pytest.fixture
-def mock_parser():
+def mock_parser() -> ArgumentParser:
     """Mock ArgumentParser for testing."""
     return ArgumentParser()
 
 
 @pytest.fixture
-def mock_convert_quant():
+def mock_convert_quant() -> Any:
     """Mock convert_quant for testing."""
 
     class MockQuant:
@@ -49,7 +50,7 @@ def mock_convert_quant():
 
 
 @pytest.fixture
-def mock_git_ops():
+def mock_git_ops() -> Any:
     """Mock git_ops for testing."""
 
     class MockGitOps:

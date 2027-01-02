@@ -7,8 +7,8 @@ pyarrow, transformers, pytest) live in the USER site (pip install
 --user - they are on the interpreter's sys.path, imports work), ty
 reports phantom unresolved-imports that fan out into follow-on
 errors. This wrapper adds every site-packages directory the RUNNING
-interpreter actually searches (site.getsitepackages() plus the user
-site) as --extra-search-path entries, so the check is honest
+interpreter actually searches (site.getsitepackages(), the user
+site, and sys.path overlays such as uv) as --extra-search-path entries, so the check is honest
 everywhere the code imports cleanly, and exits with ty's own
 verdict. Session 39, addendum 21: retired the --no-verify
 exceptions - the hook now runs for every commit and every push.
@@ -20,9 +20,14 @@ import subprocess
 import sys
 
 if __name__ == "__main__":
-    paths = [
-        p for p in site.getsitepackages() + [site.getusersitepackages()] if p and os.path.isdir(p)
-    ]
+    candidates = [*site.getsitepackages(), site.getusersitepackages(), *sys.path]
+    paths = list(
+        dict.fromkeys(
+            p
+            for p in candidates
+            if p and os.path.basename(p) == "site-packages" and os.path.isdir(p)
+        )
+    )
     args = [sys.executable, "-m", "ty", "check"]
     for p in paths:
         args += ["--extra-search-path", p]

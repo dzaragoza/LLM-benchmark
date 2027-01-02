@@ -105,7 +105,14 @@ def add(paths: list[str], force: bool = True) -> tuple[int, str]:
 
 def staged_changes_exist() -> bool:
     """True when the index differs from HEAD (rc 1 from diff --quiet)."""
-    return _run(["git", "diff", "--cached", "--quiet"]).returncode != 0
+    r = _run(["git", "diff", "--cached", "--quiet"])
+    warn_contract(
+        "post",
+        "git_ops.diff_status",
+        r.returncode in (0, 1),
+        f"git diff --cached --quiet failed ({r.returncode}): {r.stderr.strip()}",
+    )
+    return r.returncode == 1
 
 
 def commit(message: str) -> tuple[int, str]:

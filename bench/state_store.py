@@ -99,6 +99,12 @@ def validate_state(state: Any) -> dict[str, Any]:
                     f"families.{fam}.v7.{ctx}.score: expected number or null, "
                     f"got {type(score).__name__}"
                 )
+    warn_contract(
+        "post",
+        "state_store.valid_root",
+        isinstance(state, dict) and isinstance(state.get("families"), dict),
+        "validated state must retain an object root and families object",
+    )
     return state
 
 
@@ -152,3 +158,9 @@ def save_state(path: str, state: dict[str, Any]) -> None:
         except OSError:
             pass
         raise
+    warn_contract(
+        "post",
+        "state_store.saved",
+        os.path.isfile(path) and not os.path.exists(tmp),
+        f"{path}: atomic save did not leave exactly the durable state file",
+    )

@@ -1,4 +1,6 @@
 import unittest
+from collections.abc import Sequence
+from typing import Any
 
 from bench import exam2
 
@@ -7,16 +9,16 @@ SEEDS = range(256)
 EXAMS_PER_TASK = len(LEVELS) * len(SEEDS)
 
 
-def _require(condition, message):
+def _require(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
 
 
-def _answer(tokens):
+def _answer(tokens: Sequence[str]) -> str:
     return f"ANSWER: {', '.join(tokens)}"
 
 
-def _chain_solution(exam):
+def _chain_solution(exam: dict[str, Any]) -> list[str]:
     rows = [tuple(pair) for pair in exam["rows"]]
     next_by_first = {}
     prev_by_second = {}
@@ -56,7 +58,7 @@ def _chain_solution(exam):
     return path
 
 
-def _elevator_solution(exam):
+def _elevator_solution(exam: dict[str, Any]) -> tuple[list[str], int, int]:
     rows = [tuple(row) for row in exam["rows"]]
     by_floor = {}
     for floor, token, jump in rows:
@@ -110,12 +112,12 @@ def _elevator_solution(exam):
     return path, head, tail
 
 
-def _task_suffix(prompt):
+def _task_suffix(prompt: str) -> str:
     return prompt.split("\nTask:\n", 1)[1]
 
 
 class Exam2Validation(unittest.TestCase):
-    def test_worked_examples(self):
+    def test_worked_examples(self) -> None:
         chain = exam2.CHAIN_DEMO_EXAM
         chain_path = _chain_solution(chain)
         self.assertEqual(chain["path"], chain_path)
@@ -151,7 +153,7 @@ class Exam2Validation(unittest.TestCase):
             self.assertEqual(answer, demo.splitlines()[-1])
             self.assertTrue(exam2.score_exam(answer, exam, "stop"))
 
-    def test_chain_levels_0_to_100_all_instance_keys(self):
+    def test_chain_levels_0_to_100_all_instance_keys(self) -> None:
         checked = 0
         for level in LEVELS:
             for seed in SEEDS:
@@ -176,7 +178,7 @@ class Exam2Validation(unittest.TestCase):
                 checked += 1
         self.assertEqual(EXAMS_PER_TASK, checked)
 
-    def test_elevator_levels_0_to_100_all_instance_keys(self):
+    def test_elevator_levels_0_to_100_all_instance_keys(self) -> None:
         checked = 0
         for level in LEVELS:
             for seed in SEEDS:
@@ -208,7 +210,7 @@ class Exam2Validation(unittest.TestCase):
                 checked += 1
         self.assertEqual(EXAMS_PER_TASK, checked)
 
-    def test_strict_grader(self):
+    def test_strict_grader(self) -> None:
         for exam in (exam2.CHAIN_DEMO_EXAM, exam2.ELEVATOR_DEMO_EXAM):
             path = exam["path"]
             exact = _answer(path)

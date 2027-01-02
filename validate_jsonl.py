@@ -14,8 +14,16 @@ from pathlib import Path
 REQUIRED = ("window", "grade", "expected", "value", "found", "ok", "answer")
 
 
-def validate(path: Path) -> list:
-    bad = []
+class JsonlValidationError(ValueError):
+    """Invalid JSONL input, with every offender from the validated file."""
+
+    def __init__(self, offenders: list[str]) -> None:
+        self.offenders = offenders
+        super().__init__("; ".join(offenders))
+
+
+def validate(path: Path) -> None:
+    bad: list[str] = []
     with open(path, encoding="utf-8") as f:
         for i, line in enumerate(f, 1):
             line = line.strip()
@@ -26,18 +34,25 @@ def validate(path: Path) -> list:
             except json.JSONDecodeError as e:
                 bad.append(f"{path.name}:{i} unparseable: {e}")
                 continue
+            if not isinstance(rec, dict):
+                bad.append(f"{path.name}:{i} expected object, got {type(rec).__name__}")
+                continue
             missing = [k for k in REQUIRED if k not in rec]
             if missing:
                 bad.append(f"{path.name}:{i} missing keys: {missing}")
-    return bad
+    if bad:
+        raise JsonlValidationError(bad)
 
 
 def main() -> int:
     root = Path(__file__).resolve().parent
     files = list((root / "models" / "tournament-results").rglob("*-answers.jsonl"))
-    offenders = []
+    offenders: list[str] = []
     for p in files:
-        offenders.extend(validate(p))
+        try:
+            validate(p)
+        except JsonlValidationError as exc:
+            offenders.extend(exc.offenders)
     if offenders:
         for o in offenders[:20]:
             print(f"CORRUPT: {o}")
