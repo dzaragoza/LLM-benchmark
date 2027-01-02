@@ -165,7 +165,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-3n-E2B-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Yi-6B-Chat-8bits | - | (not measured) | - | - |
+| Yi-6B-Chat-8bits | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-2-7b-chat-hf | - | (not measured) | - | - |
 | granite-7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | CodeLlama-7b-Instruct-hf | - | (not measured) | - | - |
