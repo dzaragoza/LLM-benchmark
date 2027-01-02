@@ -245,7 +245,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | LLaMA-3-8B-SFR-SFT-R | 0 | Q4_0 | k=q4_0 v=q4_0 | 51.3 |
 | Llama-xLAM-2-8b-fc-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama3-ChatQA-1.5-8B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| kanana-1.5-8b-instruct-2505 | - | (not measured) | - | - |
+| kanana-1.5-8b-instruct-2505 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.1-Tulu-3-8B | - | (not measured) | - | - |
 | Llama-3.1-Tulu-3-8B-DPO | - | (not measured) | - | - |
 | Llama-3.1-Tulu-3-8B-SFT | - | (not measured) | - | - |
