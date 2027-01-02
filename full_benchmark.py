@@ -268,6 +268,56 @@ def preflight_selfcheck() -> None:
         )
 
 
+def check_llama_version() -> None:
+    """Require the server binary and llama.cpp checkout to report one commit."""
+    import re
+    import subprocess
+
+    if SERVER_BIN is None:
+        sys.exit("llama-server not found - place the b13865 build in the repo root")
+    source_dir = "./llama.cpp"
+    try:
+        binary = subprocess.run(
+            [SERVER_BIN, "--version"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        source = git_ops.run(
+            ["git", "-C", source_dir, "rev-parse", "HEAD"],
+            timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        sys.exit(f"could not verify the llama.cpp version: {exc}")
+
+    binary_output = (binary.stdout + binary.stderr).strip()
+    if binary.returncode != 0:
+        sys.exit(f"{SERVER_BIN} --version failed ({binary.returncode}): {binary_output}")
+    source_commit = source.stdout.strip()
+    if source.returncode != 0:
+        sys.exit(
+            f"git -C {source_dir} rev-parse HEAD failed ({source.returncode}): "
+            f"{source.stderr.strip()}"
+        )
+    match = re.search(r"\bcommit ([0-9a-fA-F]{7,64})\b", binary_output)
+    if match is None or re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", source_commit) is None:
+        sys.exit(
+            "could not parse the llama.cpp versions - "
+            f"binary output: {binary_output!r}; source HEAD: {source_commit!r}"
+        )
+    binary_commit = match.group(1).lower()
+    source_commit = source_commit.lower()
+    if not source_commit.startswith(binary_commit):
+        sys.exit(
+            f"llama.cpp version mismatch: {SERVER_BIN} reports commit {binary_commit}, "
+            f"but {source_dir} HEAD is {source_commit} - install the binary built from "
+            "that checkout or restore the matching source commit"
+        )
+    binary_summary = binary_output.splitlines()[0] if binary_output else "unknown binary version"
+    print(f"[preflight] {binary_summary} == {source_dir} HEAD {source_commit[:12]}")
+
+
 def check_tooling(args: argparse.Namespace) -> None:
     """Verify the run's tooling (real runs only; addendum 79)."""
     for path, msg in [
@@ -283,6 +333,7 @@ def check_tooling(args: argparse.Namespace) -> None:
     ]:
         if not os.path.isfile(path):
             sys.exit(msg)
+    check_llama_version()
 
 
 # =========================================================== git
