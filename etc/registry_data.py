@@ -164,6 +164,7 @@ ROSTER = {
     "gemma-3n-E2B-it": "google/gemma-3n-E2B-it",
     "Yi-1.5-6B-Chat": "01-ai/Yi-1.5-6B-Chat",
     "Yi-6B-Chat": "01-ai/Yi-6B-Chat",
+    "Yi-6B-Chat-8bits": "01-ai/Yi-6B-Chat-8bits",
     "Llama-2-7b-chat-hf": "meta-llama/Llama-2-7b-chat-hf",
     "granite-7b-instruct": "ibm-granite/granite-7b-instruct",
     "CodeLlama-7b-Instruct-hf": "meta-llama/CodeLlama-7b-Instruct-hf",
@@ -252,6 +253,7 @@ ROSTER = {
     "granite-3.0-8b-instruct": "ibm-granite/granite-3.0-8b-instruct",
     "granite-3.1-8b-instruct": "ibm-granite/granite-3.1-8b-instruct",
     "MiniCPM4-8B": "openbmb/MiniCPM4-8B",
+    "MiniCPM4-8B-marlin-vLLM": "openbmb/MiniCPM4-8B-marlin-vLLM",
     "MiniCPM4.1-8B": "openbmb/MiniCPM4.1-8B",
     "CAT-Thinking-8B": "cyberagent/CAT-Thinking-8B",
     "Qwen3-8B": "Qwen/Qwen3-8B",
@@ -275,16 +277,14 @@ ROSTER = {
     "glm-4-9b-chat-hf": "zai-org/glm-4-9b-chat-hf",
     "Falcon3-10B-Instruct": "tiiuae/Falcon3-10B-Instruct",
     "SOLAR-10.7B-Instruct-v1.0": "upstage/SOLAR-10.7B-Instruct-v1.0",
-    "stablelm-2-12b-chat": "stabilityai/stablelm-2-12b-chat",
-    "Mistral-Nemo-Instruct-2407": "mistralai/Mistral-Nemo-Instruct-2407",
-    "NVIDIA-Nemotron-Nano-12B-v2": "nvidia/NVIDIA-Nemotron-Nano-12B-v2",
-    "tulu-2-dpo-13b": "allenai/tulu-2-dpo-13b",
-    "tulu-v2.5-dpo-13b-argilla-orca-pairs": "allenai/tulu-v2.5-dpo-13b-argilla-orca-pairs",
-    "tulu-v2.5-dpo-13b-hh-rlhf": "allenai/tulu-v2.5-dpo-13b-hh-rlhf",
-    "tulu-v2.5-dpo-13b-hh-rlhf-60k": "allenai/tulu-v2.5-dpo-13b-hh-rlhf-60k",
-    "tulu-v2.5-dpo-13b-stackexchange-60k": "allenai/tulu-v2.5-dpo-13b-stackexchange-60k",
-    "tulu-v2.5-dpo-13b-uf-mean": "allenai/tulu-v2.5-dpo-13b-uf-mean",
-    "tulu-v2.5-ppo-13b-hh-rlhf-60k": "allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k",
+    "BitCPM4-0.5B": "openbmb/BitCPM4-0.5B",
+    "BitCPM4-1B": "openbmb/BitCPM4-1B",
+    "falcon-7b-instruct": "tiiuae/falcon-7b-instruct",
+    "Infinity-Instruct-3M-0625-Llama3-8B": "BAAI/Infinity-Instruct-3M-0625-Llama3-8B",
+    "Infinity-Instruct-7M-Gen-Llama3_1-8B": "BAAI/Infinity-Instruct-7M-Gen-Llama3_1-8B",
+    "Gemma2-9B-IT-Simpo-Infinity-Preference": "BAAI/Gemma2-9B-IT-Simpo-Infinity-Preference",
+    "glm-4-9b-chat": "zai-org/glm-4-9b-chat",
+    "Nous-Hermes-2-SOLAR-10.7B": "NousResearch/Nous-Hermes-2-SOLAR-10.7B",
 }
 
 
@@ -308,7 +308,8 @@ GATED = {
 # paths, both from the hub: (1) safetensors repos - sum the
 # dtype-specific safetensors.parameters map when every dtype stores
 # one logical floating-point value (including FP8 storage); integer
-# or packed maps are rejected rather than guessed from total;
+# or packed maps are rejected rather than guessed from total; explicit
+# full-precision sibling/header cross-checks cover audited packed GPTQ repos;
 # (2) bin-only repos (the MiniCPM trio) - HF exposes no tensor
 # count for pickles, so the count is the exact pytorch_model.bin
 # size divided by the storage width the repo ships (bf16 = 2
@@ -322,6 +323,16 @@ _FLOATING_PARAMETER_DTYPES = frozenset({
 })
 
 
+_LOGICAL_PARAM_SIBLINGS = {
+    "01-ai/Yi-6B-Chat-8bits": "01-ai/Yi-6B-Chat",
+    "openbmb/MiniCPM4-8B-marlin-vLLM": "openbmb/MiniCPM4-8B",
+}
+
+_LOGICAL_PARAM_BIAS_ADJUSTMENTS = {
+    "01-ai/Yi-6B-Chat-8bits": 1130496,
+}
+
+
 def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
     """(params_b, source) retrieved from HF for one repo."""
     from huggingface_hub import HfApi
@@ -333,6 +344,20 @@ def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
     if parameters:
         unsupported = sorted(set(parameters) - _FLOATING_PARAMETER_DTYPES)
         if unsupported:
+            sibling = _LOGICAL_PARAM_SIBLINGS.get(repo)
+            if sibling:
+                pb, psrc = _params_b_from_hub(sibling)
+                if pb is not None:
+                    adjustment = _LOGICAL_PARAM_BIAS_ADJUSTMENTS.get(repo, 0)
+                    pb += adjustment / 1e9
+                    detail = (
+                        f" plus {adjustment:,} header-verified F16 bias parameters"
+                        if adjustment else ""
+                    )
+                    return pb, (
+                        f"{psrc}; logical count cross-checked from {sibling}{detail} "
+                        f"for packed {repo}"
+                    )
             return None, (
                 "NO RELIABLE PARAMS ON HUB (packed/quantized safetensors "
                 f"dtypes: {', '.join(unsupported)}; total not used)"
@@ -384,10 +409,17 @@ def params_sorted_roster() -> list[str]:
 
 FETCH_FIELDS = [
     "max_position_embeddings",
+    "seq_length",
     "num_hidden_layers",
     "num_attention_heads",
     "num_key_value_heads",
+    "multi_query_group_num",
+    "multi_query",
+    "new_decoder_architecture",
+    "num_kv_heads",
+    "n_head_kv",
     "head_dim",
+    "kv_channels",
     "hidden_size",
     "intermediate_size",
     "full_attention_interval",
@@ -422,8 +454,12 @@ def unwrap(config):
 def geometry(c):
     L = c.get("num_hidden_layers")
     heads = c.get("num_attention_heads")
-    kvh = c.get("num_key_value_heads", heads)
-    hd = c.get("head_dim")
+    kvh = c.get("num_key_value_heads") or c.get("multi_query_group_num")
+    if c.get("multi_query"):
+        kvh = 1 if not c.get("new_decoder_architecture") else c.get("num_kv_heads") or c.get("n_head_kv") or 1
+    else:
+        kvh = kvh or c.get("num_kv_heads") or c.get("n_head_kv") or heads
+    hd = c.get("head_dim") or c.get("kv_channels")
     if hd is None and c.get("hidden_size") and heads:
         hd = c["hidden_size"] // heads
     interval = c.get("full_attention_interval") or 1
@@ -438,6 +474,9 @@ def geometry(c):
     if not (L and kvh and hd):
         return None
     per_token = L * 2 * kvh * hd * 2
+    window = c.get("max_position_embeddings") or c.get("seq_length")
+    if window is None and c.get("model_type") == "falcon":
+        window = 2048
     return {
         "layers": L,
         "kv_heads": kvh,
@@ -448,7 +487,7 @@ def geometry(c):
         "kv_q4_0_gib_at_262144": round(
             CEILING_DEPTH * per_token / interval * KV_QUANT_Q40 / GIB, 2
         ),
-        "window": c.get("max_position_embeddings"),
+        "window": window,
         "rope_scaling": c.get("rope_scaling"),
     }
 

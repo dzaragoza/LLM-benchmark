@@ -34,7 +34,12 @@ is checked. Corrections welcome — this file is the single source of truth.
    `granite-3b-code-instruct-128k` fails this rule because its head dimension
    is 80. Pure recurrent RWKV6/7 checkpoints keep their recurrent state in
    F32 in b13865, so they do not provide the required q4_0/q4_0 cell even
-   when the architecture itself is supported.
+   when the architecture itself is supported. Packed GPTQ is not rejected
+   merely for being packed: b13865 can dequantize supported standard GPTQ
+   layouts before Q4_0 conversion. Unsupported methods such as AWQ fail
+   rule 5. Logical parameter counts for packed checkpoints come from
+   explicit full-precision sibling metadata and tensor-header cross-checks,
+   never from sums of packed integer/scale maps.
 7. **English-language checkpoint.** The benchmark requires English. Exclude
    checkpoints specifically continued-pretrained or fine-tuned for a
    non-English language, or without adequate English evidence in the HF
@@ -63,9 +68,9 @@ is checked. Corrections welcome — this file is the single source of truth.
     separate base model or serving workflow. The roster entry must be a
     complete standalone causal chat checkpoint, and its parameter count and
     benchmark result must describe that complete checkpoint.
-12. **Within the parameter ceiling.** Currently ≤ 13.01586432B params,
+12. **Within the parameter ceiling.** Currently ≤ 10.73154048B params,
     with exact-parameter ties ordered by rule 15 (the ceiling is the 256th
-    smallest passing model, tulu-v2.5-ppo-13b-hh-rlhf-60k; it moves only
+    smallest passing model, Nous-Hermes-2-SOLAR-10.7B; it moves only
     when the qualifying pool changes; every move is recorded).
 13. **Gated is NOT a rejection.** A gated license just means signing in /
     accepting the license on HF from your own account. Gated models are
@@ -73,6 +78,22 @@ is checked. Corrections welcome — this file is the single source of truth.
 14. **Measured -1 is NOT a rejection.** Earlier measured-fail exclusions are
     reversed. A model stays eligible when it passes criteria 1–13; its
     historical scores remain in the ledgers and `md/all_models.md`.
+
+## Device-budget screen
+
+Roster candidates must also fit the conservative 16 GiB device budget using
+full-window Q4 K/V and the registry's attention-interval geometry:
+
+`memory GiB = 0.55 × params(B) + full-window Q4 KV GiB + 1.10`
+
+`Q4 KV GiB = kv_bytes_per_token_f16 × window × 0.28125 / 2**30`
+
+The window is `max_position_embeddings`, or `seq_length`/fixed context when
+the pinned converter defines it. Legacy `NO - memory/window` records a failure
+of this screen, not a measured OOM or the parameter ceiling; a missing window
+is an evidence gap, not proof of excessive memory. `NO - package/repack` and
+`NO - paper` were shorthand, not independent rules: each row must name its
+primary numbered rule instead.
 
 ## Roster shape
 

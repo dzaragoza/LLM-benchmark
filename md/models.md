@@ -4,9 +4,9 @@ The full registry of every considered model/variant (with rule verdicts) lives i
 
 **Last updated: 2027-01-02**
 
-The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are the Hugging Face-derived values recorded in `etc/registry_data.json`, with each row's original `params_source` retained. The fetch helper sums dtype-specific `safetensors.parameters` only for floating-point storage (including FP8, one value per parameter), refuses packed/integer maps, and never uses `safetensors.total` as a fallback; the three bin-only MiniCPM repos use the documented `pytorch_model.bin size / 2` derivation. The training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model. Case-insensitive repo name breaks exact-parameter ties.
+The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are the Hugging Face-derived values recorded in `etc/registry_data.json`, with each row's original `params_source` retained. The fetch helper sums dtype-specific `safetensors.parameters` only for floating-point storage (including FP8, one value per parameter), refuses packed/integer maps except for explicit full-precision sibling/header cross-checks, and never uses `safetensors.total` as a fallback; the three bin-only MiniCPM repos use the documented `pytorch_model.bin size / 2` derivation. The training window is each model's `max_position_embeddings`, or `seq_length`/fixed context when the pinned converter defines it (ChatGLM and Falcon). Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model. Case-insensitive repo name breaks exact-parameter ties.
 
-Parameter ceiling: **13.01586432B** (the 256th smallest passing model, tulu-v2.5-ppo-13b-hh-rlhf-60k). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
+Parameter ceiling: **10.73154048B** (the 256th smallest passing model, Nous-Hermes-2-SOLAR-10.7B). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
 
 New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata eligibility is not a conversion or benchmark-result claim.
 
@@ -31,6 +31,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | SmolLM-360M-Instruct | 0.36182112 | 0.7 | 2,048 | HuggingFaceTB/SmolLM-360M-Instruct | no | https://huggingface.co/blog/smollm | conversational |
 | smollm-360M-instruct-add-basics | 0.36182112 | 0.7 | 2,048 | HuggingFaceTB/smollm-360M-instruct-add-basics | no | https://huggingface.co/blog/smollm | conversational + chat template |
 | SmolLM2-360M-Instruct | 0.36182112 | 0.7 | 8,192 | HuggingFaceTB/SmolLM2-360M-Instruct | no | https://arxiv.org/abs/2502.02737 | conversational |
+| BitCPM4-0.5B | 0.43387392 | 0.8 | 32,768 | openbmb/BitCPM4-0.5B | no | https://arxiv.org/abs/2506.07900 | conversational + chat template |
 | MiniCPM4-0.5B | 0.43387392 | 0.8 | 32,768 | openbmb/MiniCPM4-0.5B | no | https://arxiv.org/abs/2506.07900 | conversational |
 | Qwen2-0.5B-Instruct | 0.494032768 | 0.9 | 32,768 | Qwen/Qwen2-0.5B-Instruct | no | https://arxiv.org/abs/2407.10671 | conversational + chat template |
 | Qwen2.5-0.5B-Instruct | 0.494032768 | 0.9 | 32,768 | Qwen/Qwen2.5-0.5B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational |
@@ -55,6 +56,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | deepseek-coder-1.3b-instruct | 1.346471936 | 2.5 | 16,384 | deepseek-ai/deepseek-coder-1.3b-instruct | no | https://arxiv.org/abs/2401.14196 | conversational + chat template |
 | xLAM-1b-fc-r | 1.346471936 | 2.5 | 16,384 | Salesforce/xLAM-1b-fc-r | no | https://arxiv.org/abs/2504.03601 | conversational |
 | MiniCPM-S-1B-sft | 1.360246272 | 2.5 | 4,096 | openbmb/MiniCPM-S-1B-sft | no | https://arxiv.org/abs/2402.13516 | conversational |
+| BitCPM4-1B | 1.36025856 | 2.5 | 32,768 | openbmb/BitCPM4-1B | no | https://arxiv.org/abs/2506.07900 | conversational + chat template |
 | MiniCPM-1B-sft | 1.3603223225 | 2.5 | 4,096 | openbmb/MiniCPM-1B-sft-bf16 | no | https://arxiv.org/abs/2404.06395 | conversational |
 | granite-4.0-h-1b | 1.461538368 | 2.7 | 131,072 | ibm-granite/granite-4.0-h-1b | no | https://arxiv.org/abs/2510.17848 | conversational |
 | Yi-Coder-1.5B-Chat | 1.47649536 | 2.8 | 131,072 | 01-ai/Yi-Coder-1.5B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
@@ -147,6 +149,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | gemma-3n-E2B-it | 5.439438272 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/ | prior roster + conversational chat template |
 | Yi-1.5-6B-Chat | 6.06103552 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
 | Yi-6B-Chat | 6.06103552 | 11.3 | 4,096 | 01-ai/Yi-6B-Chat | no | https://arxiv.org/abs/2311.16502 | conversational + chat template |
+| Yi-6B-Chat-8bits | 6.062166016 | 11.3 | 4,096 | 01-ai/Yi-6B-Chat-8bits | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
 | Llama-2-7b-chat-hf | 6.738417664 | 12.6 | 4,096 | meta-llama/Llama-2-7b-chat-hf | yes | https://arxiv.org/abs/2307.09288 | conversational + chat template |
 | granite-7b-instruct | 6.738481152 | 12.6 | 4,096 | ibm-granite/granite-7b-instruct | no | https://arxiv.org/abs/2403.01081 | conversational + chat template |
 | CodeLlama-7b-Instruct-hf | 6.738546688 | 12.6 | 16,384 | meta-llama/CodeLlama-7b-Instruct-hf | yes | https://arxiv.org/abs/2308.12950 | conversational + chat template |
@@ -164,6 +167,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | OLMoE-1B-7B-0924-Instruct | 6.919161856 | 12.9 | 4,096 | allenai/OLMoE-1B-7B-0924-Instruct | no | https://arxiv.org/abs/2409.02060 | conversational + chat template |
 | OLMoE-1B-7B-0924-SFT | 6.919161856 | 12.9 | 4,096 | allenai/OLMoE-1B-7B-0924-SFT | no | https://arxiv.org/abs/2409.02060 | instruct/chat name + chat template |
 | granite-4.0-h-tiny | 6.939037248 | 12.9 | 131,072 | ibm-granite/granite-4.0-h-tiny | no | https://arxiv.org/abs/2510.17848 | conversational + chat template |
+| falcon-7b-instruct | 7.21718976 | 13.4 | 2,048 | tiiuae/falcon-7b-instruct | no | https://arxiv.org/abs/2311.16867 | conversational + chat template |
 | mistral-7b-anthropic | 7.241732096 | 13.5 | 32,768 | HuggingFaceH4/mistral-7b-anthropic | no | https://arxiv.org/abs/2310.06825 | conversational + chat template |
 | mistral-7b-grok | 7.241732096 | 13.5 | 32,768 | HuggingFaceH4/mistral-7b-grok | no | https://arxiv.org/abs/2310.06825 | conversational + chat template |
 | zephyr-7b-alpha | 7.241732096 | 13.5 | 32,768 | HuggingFaceH4/zephyr-7b-alpha | no | https://arxiv.org/abs/2310.16944 | conversational + chat template |
@@ -208,6 +212,8 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | c4ai-command-r7b-12-2024 | 8.028033024 | 15.0 | 132,096 | CohereLabs/c4ai-command-r7b-12-2024 | yes | https://arxiv.org/abs/2504.00698 | conversational + chat template |
 | llama-3.1-tulu-2-8b | 8.030261248 | 15.0 | 131,072 | allenai/llama-3.1-tulu-2-8b | no | https://arxiv.org/abs/2411.15124 | instruct/chat name + chat template |
 | llama-3.1-tulu-2-dpo-8b | 8.030261248 | 15.0 | 131,072 | allenai/llama-3.1-tulu-2-dpo-8b | no | https://arxiv.org/abs/2411.15124 | instruct/chat name + chat template |
+| Infinity-Instruct-3M-0625-Llama3-8B | 8.030261248 | 15.0 | 8,192 | BAAI/Infinity-Instruct-3M-0625-Llama3-8B | no | https://arxiv.org/abs/2506.11116 | conversational + chat template |
+| Infinity-Instruct-7M-Gen-Llama3_1-8B | 8.030261248 | 15.0 | 8,192 | BAAI/Infinity-Instruct-7M-Gen-Llama3_1-8B | no | https://arxiv.org/abs/2506.11116 | conversational + chat template |
 | Llama-3.1-8B-Instruct | 8.030261248 | 15.0 | 131,072 | meta-llama/Llama-3.1-8B-Instruct | yes | https://arxiv.org/abs/2407.21783 | conversational + chat template + historical Q4 conversion log |
 | Meta-Llama-3-8B-Instruct | 8.030261248 | 15.0 | 8,192 | meta-llama/Meta-Llama-3-8B-Instruct | yes | https://arxiv.org/abs/2407.21783 | conversational + chat template |
 | HARC-Llama-3.1-8B-Instruct | 8.030261248 | 15.0 | 131,072 | microsoft/HARC-Llama-3.1-8B-Instruct | no | https://arxiv.org/abs/2407.21783 | conversational + chat template |
@@ -235,6 +241,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | granite-3.0-8b-instruct | 8.170848256 | 15.2 | 4,096 | ibm-granite/granite-3.0-8b-instruct | no | https://arxiv.org/abs/2412.11777 | conversational + chat template |
 | granite-3.1-8b-instruct | 8.170848256 | 15.2 | 131,072 | ibm-granite/granite-3.1-8b-instruct | no | https://arxiv.org/abs/2502.07437 | conversational + chat template |
 | MiniCPM4-8B | 8.185253888 | 15.2 | 32,768 | openbmb/MiniCPM4-8B | no | https://arxiv.org/abs/2506.07900 | conversational + chat template |
+| MiniCPM4-8B-marlin-vLLM | 8.185253888 | 15.2 | 32,768 | openbmb/MiniCPM4-8B-marlin-vLLM | no | https://arxiv.org/abs/2506.07900 | conversational + chat template |
 | MiniCPM4.1-8B | 8.185253888 | 15.2 | 65,536 | openbmb/MiniCPM4.1-8B | no | https://arxiv.org/abs/2506.07900 | conversational + chat template + reasoning toggle |
 | CAT-Thinking-8B | 8.19073536 | 15.3 | 40,960 | cyberagent/CAT-Thinking-8B | no | https://arxiv.org/abs/2607.10114 | conversational + chat template + reasoning toggle |
 | Qwen3-8B | 8.19073536 | 15.3 | 40,960 | Qwen/Qwen3-8B | no | https://arxiv.org/abs/2505.09388 | conversational + chat template + reasoning toggle |
@@ -254,17 +261,10 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | Yi-Coder-9B-Chat | 8.829407232 | 16.4 | 131,072 | 01-ai/Yi-Coder-9B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
 | Infinity-Instruct-3M-0625-Yi-1.5-9B | 8.829407232 | 16.4 | 4,096 | BAAI/Infinity-Instruct-3M-0625-Yi-1.5-9B | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
 | NVIDIA-Nemotron-Nano-9B-v2 | 8.888227328 | 16.6 | 131,072 | nvidia/NVIDIA-Nemotron-Nano-9B-v2 | no | https://arxiv.org/abs/2508.14444 | conversational + chat template + reasoning toggle |
+| Gemma2-9B-IT-Simpo-Infinity-Preference | 9.241705984 | 17.2 | 8,192 | BAAI/Gemma2-9B-IT-Simpo-Infinity-Preference | no | https://arxiv.org/abs/2408.00118 | conversational + chat template |
 | gemma-2-9b-it | 9.241705984 | 17.2 | 8,192 | google/gemma-2-9b-it | yes | https://arxiv.org/abs/2408.00118 | conversational + chat template |
 | glm-4-9b-chat-hf | 9.39995136 | 17.5 | 131,072 | zai-org/glm-4-9b-chat-hf | no | https://arxiv.org/abs/2406.12585 | conversational + chat template |
+| glm-4-9b-chat | 9.399951392 | 17.5 | 131,072 | zai-org/glm-4-9b-chat | no | https://arxiv.org/abs/2406.12793 | chat name + chat template |
 | Falcon3-10B-Instruct | 10.30565376 | 19.2 | 32,768 | tiiuae/Falcon3-10B-Instruct | no | https://arxiv.org/abs/2412.09524 | conversational + chat template |
 | SOLAR-10.7B-Instruct-v1.0 | 10.731524096 | 20.0 | 4,096 | upstage/SOLAR-10.7B-Instruct-v1.0 | no | https://arxiv.org/abs/2312.15166 | conversational + chat template |
-| stablelm-2-12b-chat | 12.14318592 | 22.6 | 4,096 | stabilityai/stablelm-2-12b-chat | no | https://arxiv.org/abs/2305.18290 | conversational + chat template |
-| Mistral-Nemo-Instruct-2407 | 12.2477824 | 22.8 | 131,072 | mistralai/Mistral-Nemo-Instruct-2407 | no | https://arxiv.org/abs/2310.06825 | instruct/chat name + chat template |
-| NVIDIA-Nemotron-Nano-12B-v2 | 12.310001152 | 22.9 | 131,072 | nvidia/NVIDIA-Nemotron-Nano-12B-v2 | no | https://arxiv.org/abs/2508.14444 | conversational + chat template + reasoning toggle |
-| tulu-2-dpo-13b | 13.01586432 | 24.2 | 8,192 | allenai/tulu-2-dpo-13b | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-dpo-13b-argilla-orca-pairs | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-argilla-orca-pairs | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-dpo-13b-hh-rlhf | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-hh-rlhf | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-dpo-13b-hh-rlhf-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-hh-rlhf-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-dpo-13b-stackexchange-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-stackexchange-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-dpo-13b-uf-mean | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-uf-mean | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-ppo-13b-hh-rlhf-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
+| Nous-Hermes-2-SOLAR-10.7B | 10.73154048 | 20.0 | 4,096 | NousResearch/Nous-Hermes-2-SOLAR-10.7B | no | https://arxiv.org/abs/2312.15166 | conversational + chat template |
