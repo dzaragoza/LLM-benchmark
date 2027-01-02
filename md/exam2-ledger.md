@@ -194,7 +194,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Mistral-7B-Instruct-v0.2 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-7b-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Infinity-Instruct-3M-0613-Mistral-7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Infinity-Instruct-3M-0625-Mistral-7B | - | (not measured) | - | - |
+| Infinity-Instruct-3M-0625-Mistral-7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Infinity-Instruct-7M-Gen-mistral-7B | - | (not measured) | - | - |
 | Nous-Hermes-2-Mistral-7B-DPO | - | (not measured) | - | - |
 | openchat-3.5-0106 | - | (not measured) | - | - |
