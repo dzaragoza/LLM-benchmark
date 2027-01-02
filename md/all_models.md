@@ -11,7 +11,7 @@ For the main registry table below, `D` records explicit teacher–student knowle
 NO - ceiling notes on older rows record the ceiling at that review; the exact current verdict is the 256-row YES set plus the newly audited NO rows.
 
 The 2027-01-02 expansion audit records canonical HF API parameter metadata, config/template/paper/Q4 geometry, and a conservative 16 GiB full-window Q4 memory estimate. Metadata eligibility is not a conversion or benchmark-result claim; only explicitly cited historical logs count as conversion evidence.
-The 2027-01-02 geometry re-audit resolved 50 of the 55 previously unverified repos: 13 joined the roster, 37 received evidence-backed rejections, and five Meta repos remain gated pending access approval.
+The 2027-01-02 geometry re-audit resolved all 55 previously unverified repos. The final five Meta configs are ok: three checkpoints joined the roster and two eligible 13B checkpoints are above the revised ceiling.
 
 Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and WebWorld-32B now use the HF `safetensors.parameters` BF16 counts (14.7683072B, 14.7683072B, 32.762123264B, and 32.762123264B respectively); their old `safetensors.total` values were not logical parameter counts. This was a targeted audit of the strongest mismatches, not a fresh verification of every row; packed/quantized checkpoints are not assigned logical counts by summing dtype maps.
 
@@ -432,12 +432,12 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 6.738415616 | youri-7b-instruction | rinna/youri-7b-instruction | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738415616 | Swallow-7b-NVE-instruct-hf | tokyotech-llm/Swallow-7b-NVE-instruct-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738417664 | longchat-7b-v1.5-32k | lmsys/longchat-7b-v1.5-32k | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 6.738417664 | Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
+| 6.738417664 | Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (5.37 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 6.738417664 | Llama-2-7b-chat-hf | NousResearch/Llama-2-7b-chat-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738417664 | japanese-stablelm-instruct-beta-7b | stabilityai/japanese-stablelm-instruct-beta-7b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738481152 | granite-7b-instruct | ibm-granite/granite-7b-instruct | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 6.738546688 | ELYZA-japanese-CodeLlama-7b-instruct | elyza/ELYZA-japanese-CodeLlama-7b-instruct | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 6.738546688 | CodeLlama-7b-Instruct-hf | meta-llama/CodeLlama-7b-Instruct-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
+| 6.738546688 | CodeLlama-7b-Instruct-hf | meta-llama/CodeLlama-7b-Instruct-hf | 16k | YES | rostered (md/models.md); broad code-chat/instruct checkpoint under the existing coder precedent; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (7.06 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 6.738546688 | CodeLlama-7b-Instruct-hf-flash | NousResearch/CodeLlama-7b-Instruct-hf-flash | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.740512768 | deepseek-coder-6.7b-instruct | deepseek-ai/deepseek-coder-6.7b-instruct | 16k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (7.06 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 6.829969408 | Swallow-7b-instruct-hf | tokyotech-llm/Swallow-7b-instruct-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
@@ -607,7 +607,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 8.030261248 | OPI-Llama-3.1-8B-Instruct | BAAI/OPI-Llama-3.1-8B-Instruct | 128k | NO - rule 8 | rule 8: life-science/protein specialist, not general conversational | D: ND; PT: yes |
 | 8.030261248 | DeepSeek-R1-Distill-Llama-8B | deepseek-ai/DeepSeek-R1-Distill-Llama-8B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 8.030261248 | Llama-3-ELYZA-JP-8B | elyza/Llama-3-ELYZA-JP-8B | 8k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
-| 8.030261248 | Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
+| 8.030261248 | Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); Llama 3 herd report covers the lineage; pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 8.030261248 | Llama-3-OffsetBias-8B | NCSOFT/Llama-3-OffsetBias-8B | 8k | NO - rule 8 | rule 8: pairwise judge/evaluator, not general conversational | D: ND; PT: yes |
 | 8.030261248 | Llama-VARCO-8B-Instruct | NCSOFT/Llama-VARCO-8B-Instruct | 8k | NO - paper | paper unverified | D: ND; PT: yes |
 | 8.030261248 | DeepHermes-3-Llama-3-8B-Preview | NousResearch/DeepHermes-3-Llama-3-8B-Preview | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: yes (post) — DeepSeek-R1 (671B total/37B active); PT: yes (distillation+SFT) |
@@ -818,12 +818,12 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.01586432 | tulu-v2.5-dpo-13b-stackexchange-60k | allenai/tulu-v2.5-dpo-13b-stackexchange-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-dpo-13b-uf-mean | allenai/tulu-v2.5-dpo-13b-uf-mean | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-ppo-13b-hh-rlhf-60k | allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.01586432 | tulu-v2.5-ppo-13b-stackexchange-60k | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.01586432 | tulu-v2.5-ppo-13b-uf-mean | allenai/tulu-v2.5-ppo-13b-uf-mean | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.01586432 | tulu-v2.5-ppo-13b-stackexchange-60k | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | 4k | NO - ceiling | eligible alternate; repo tie-break above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.01586432 | tulu-v2.5-ppo-13b-uf-mean | allenai/tulu-v2.5-ppo-13b-uf-mean | 4k | NO - ceiling | eligible alternate; repo tie-break above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | PinkElephants-OpenHermes-13B-DPO | EleutherAI/PinkElephants-OpenHermes-13B-DPO | 4k | NO - paper | paper unverified | D: ND; PT: yes |
-| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
+| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586688 | Llama-2-13b-chat-hf | NousResearch/Llama-2-13b-chat-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
+| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | 16k | NO - ceiling | eligible broad code-chat alternate under the existing coder precedent; above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (11.77 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 13.01602816 | CodeLlama-13b-Instruct-hf-flash | NousResearch/CodeLlama-13b-Instruct-hf-flash | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01602816 | codellama13b_instruct_260k_synthesis | stabilityai/codellama13b_instruct_260k_synthesis | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01619456 | Nous-Hermes-Llama2-13b | NousResearch/Nous-Hermes-Llama2-13b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
@@ -844,7 +844,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.70792448 | llm-jp-3-13b-instruct2 | llm-jp/llm-jp-3-13b-instruct2 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.70792448 | llm-jp-3-13b-instruct3 | llm-jp/llm-jp-3-13b-instruct3 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.70792448 | llm-jp-3.1-13b-instruct4 | llm-jp/llm-jp-3.1-13b-instruct4 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-DPO | allenai/OLMo-2-1124-13B-DPO | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-DPO | allenai/OLMo-2-1124-13B-DPO | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.01586432B (previous ceiling 13.7161984B); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct | allenai/OLMo-2-1124-13B-Instruct | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-preview | allenai/OLMo-2-1124-13B-Instruct-preview | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-RLVR1 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | 4k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |

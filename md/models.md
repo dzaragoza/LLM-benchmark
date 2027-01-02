@@ -6,7 +6,7 @@ The full registry of every considered model/variant (with rule verdicts) lives i
 
 The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are the Hugging Face-derived values recorded in `etc/registry_data.json`, with each row's original `params_source` retained. The fetch helper sums dtype-specific `safetensors.parameters` only for floating-point storage (including FP8, one value per parameter), refuses packed/integer maps, and never uses `safetensors.total` as a fallback; the three bin-only MiniCPM repos use the documented `pytorch_model.bin size / 2` derivation. The training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model. Case-insensitive repo name breaks exact-parameter ties.
 
-Parameter ceiling: **13.7161984B** (the 256th smallest passing model, OLMo-2-1124-13B-DPO). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
+Parameter ceiling: **13.01586432B** (the 256th smallest passing model, tulu-v2.5-ppo-13b-hh-rlhf-60k). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
 
 New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata eligibility is not a conversion or benchmark-result claim.
 
@@ -147,7 +147,9 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | gemma-3n-E2B-it | 5.439438272 | 10.1 | 32,768 | google/gemma-3n-E2B-it | yes | https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/ | prior roster + conversational chat template |
 | Yi-1.5-6B-Chat | 6.06103552 | 11.3 | 4,096 | 01-ai/Yi-1.5-6B-Chat | no | https://arxiv.org/abs/2403.04652 | conversational + chat template |
 | Yi-6B-Chat | 6.06103552 | 11.3 | 4,096 | 01-ai/Yi-6B-Chat | no | https://arxiv.org/abs/2311.16502 | conversational + chat template |
+| Llama-2-7b-chat-hf | 6.738417664 | 12.6 | 4,096 | meta-llama/Llama-2-7b-chat-hf | yes | https://arxiv.org/abs/2307.09288 | conversational + chat template |
 | granite-7b-instruct | 6.738481152 | 12.6 | 4,096 | ibm-granite/granite-7b-instruct | no | https://arxiv.org/abs/2403.01081 | conversational + chat template |
+| CodeLlama-7b-Instruct-hf | 6.738546688 | 12.6 | 16,384 | meta-llama/CodeLlama-7b-Instruct-hf | yes | https://arxiv.org/abs/2308.12950 | conversational + chat template |
 | deepseek-coder-6.7b-instruct | 6.740512768 | 12.6 | 16,384 | deepseek-ai/deepseek-coder-6.7b-instruct | no | https://arxiv.org/abs/2401.14196 | conversational + chat template |
 | OLMo-7B-0424-Instruct-hf | 6.888095744 | 12.8 | 2,048 | allenai/OLMo-7B-0424-Instruct-hf | no | https://arxiv.org/abs/2402.00838 | conversational + chat template |
 | OLMo-7B-0424-SFT-hf | 6.888095744 | 12.8 | 2,048 | allenai/OLMo-7B-0424-SFT-hf | no | https://arxiv.org/abs/2402.00838 | conversational + chat template |
@@ -207,6 +209,7 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | llama-3.1-tulu-2-8b | 8.030261248 | 15.0 | 131,072 | allenai/llama-3.1-tulu-2-8b | no | https://arxiv.org/abs/2411.15124 | instruct/chat name + chat template |
 | llama-3.1-tulu-2-dpo-8b | 8.030261248 | 15.0 | 131,072 | allenai/llama-3.1-tulu-2-dpo-8b | no | https://arxiv.org/abs/2411.15124 | instruct/chat name + chat template |
 | Llama-3.1-8B-Instruct | 8.030261248 | 15.0 | 131,072 | meta-llama/Llama-3.1-8B-Instruct | yes | https://arxiv.org/abs/2407.21783 | conversational + chat template + historical Q4 conversion log |
+| Meta-Llama-3-8B-Instruct | 8.030261248 | 15.0 | 8,192 | meta-llama/Meta-Llama-3-8B-Instruct | yes | https://arxiv.org/abs/2407.21783 | conversational + chat template |
 | HARC-Llama-3.1-8B-Instruct | 8.030261248 | 15.0 | 131,072 | microsoft/HARC-Llama-3.1-8B-Instruct | no | https://arxiv.org/abs/2407.21783 | conversational + chat template |
 | DeepHermes-3-Llama-3-8B-Preview | 8.030261248 | 15.0 | 131,072 | NousResearch/DeepHermes-3-Llama-3-8B-Preview | no | https://arxiv.org/abs/2407.21783 | conversational + chat template + reasoning toggle |
 | Hermes-2-Theta-Llama-3-8B | 8.030261248 | 15.0 | 8,192 | NousResearch/Hermes-2-Theta-Llama-3-8B | no | https://arxiv.org/abs/2407.21783 | conversational + chat template |
@@ -265,6 +268,3 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | tulu-v2.5-dpo-13b-stackexchange-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-stackexchange-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
 | tulu-v2.5-dpo-13b-uf-mean | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-dpo-13b-uf-mean | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
 | tulu-v2.5-ppo-13b-hh-rlhf-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-ppo-13b-stackexchange-60k | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| tulu-v2.5-ppo-13b-uf-mean | 13.01586432 | 24.2 | 4,096 | allenai/tulu-v2.5-ppo-13b-uf-mean | no | https://arxiv.org/abs/2411.15124 | conversational + chat template |
-| OLMo-2-1124-13B-DPO | 13.7161984 | 25.5 | 4,096 | allenai/OLMo-2-1124-13B-DPO | no | https://arxiv.org/abs/2501.00656 | conversational + chat template |

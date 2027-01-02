@@ -164,7 +164,9 @@ ROSTER = {
     "gemma-3n-E2B-it": "google/gemma-3n-E2B-it",
     "Yi-1.5-6B-Chat": "01-ai/Yi-1.5-6B-Chat",
     "Yi-6B-Chat": "01-ai/Yi-6B-Chat",
+    "Llama-2-7b-chat-hf": "meta-llama/Llama-2-7b-chat-hf",
     "granite-7b-instruct": "ibm-granite/granite-7b-instruct",
+    "CodeLlama-7b-Instruct-hf": "meta-llama/CodeLlama-7b-Instruct-hf",
     "deepseek-coder-6.7b-instruct": "deepseek-ai/deepseek-coder-6.7b-instruct",
     "OLMo-7B-0424-Instruct-hf": "allenai/OLMo-7B-0424-Instruct-hf",
     "OLMo-7B-0424-SFT-hf": "allenai/OLMo-7B-0424-SFT-hf",
@@ -224,6 +226,7 @@ ROSTER = {
     "llama-3.1-tulu-2-8b": "allenai/llama-3.1-tulu-2-8b",
     "llama-3.1-tulu-2-dpo-8b": "allenai/llama-3.1-tulu-2-dpo-8b",
     "Llama-3.1-8B-Instruct": "meta-llama/Llama-3.1-8B-Instruct",
+    "Meta-Llama-3-8B-Instruct": "meta-llama/Meta-Llama-3-8B-Instruct",
     "HARC-Llama-3.1-8B-Instruct": "microsoft/HARC-Llama-3.1-8B-Instruct",
     "DeepHermes-3-Llama-3-8B-Preview": "NousResearch/DeepHermes-3-Llama-3-8B-Preview",
     "Hermes-2-Theta-Llama-3-8B": "NousResearch/Hermes-2-Theta-Llama-3-8B",
@@ -282,9 +285,6 @@ ROSTER = {
     "tulu-v2.5-dpo-13b-stackexchange-60k": "allenai/tulu-v2.5-dpo-13b-stackexchange-60k",
     "tulu-v2.5-dpo-13b-uf-mean": "allenai/tulu-v2.5-dpo-13b-uf-mean",
     "tulu-v2.5-ppo-13b-hh-rlhf-60k": "allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k",
-    "tulu-v2.5-ppo-13b-stackexchange-60k": "allenai/tulu-v2.5-ppo-13b-stackexchange-60k",
-    "tulu-v2.5-ppo-13b-uf-mean": "allenai/tulu-v2.5-ppo-13b-uf-mean",
-    "OLMo-2-1124-13B-DPO": "allenai/OLMo-2-1124-13B-DPO",
 }
 
 

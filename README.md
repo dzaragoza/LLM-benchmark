@@ -158,33 +158,33 @@ git clone https://github.com/dzaragoza/LLM-benchmark.git
 cd LLM-benchmark
 ```
 
-### Step 2 — llama.cpp binaries (pinned build b10964)
+### Step 2 — llama.cpp binaries (pinned build b13865, version 1.3.0-dev)
 
 Download the **Vulkan prebuilt** for your OS from the pinned release
 (all asset names verified against the release manifest):
 
-- Release: https://github.com/ggml-org/llama.cpp/releases/tag/b10964
-- Windows: `llama-b10964-bin-win-vulkan-x64.zip`
-- Linux:   `llama-b10964-bin-ubuntu-vulkan-x64.tar.gz`
+- Release: https://github.com/ggml-org/llama.cpp/releases/tag/b13865
+- Windows: `llama-b13865-bin-win-vulkan-x64.zip`
+- Linux:   `llama-b13865-bin-ubuntu-vulkan-x64.tar.gz`
 
 Extract it **into the repo root** so that these paths exist:
 
-- Windows: `llama-b10964-gpu\llama-server.exe` and
-  `llama-b10964-gpu\llama-quantize.exe`
-- Linux: `llama-b10964-gpu/llama-server` and
-  `llama-b10964-gpu/llama-quantize`
+- Windows: `llama-b13865\llama-server.exe` and
+  `llama-b13865\llama-quantize.exe`
+- Linux: `llama-b13865/llama-server` and
+  `llama-b13865/llama-quantize`
 
 If the archive extracts into its own folder, just rename that folder
-to `llama-b10964-gpu`. (If the archive has an inner folder, move the
+to `llama-b13865`. (If the archive has an inner folder, move the
 binaries up one level.) The scripts find the binaries automatically,
 including the `llama-server.exe` name on Windows — no configuration
 needed.
 
-**CPU-only fallback:** `llama-b10964-bin-win-cpu-x64.zip` /
-`llama-b10964-bin-ubuntu-x64.tar.gz` work too (slower; the script
+**CPU-only fallback:** `llama-b13865-bin-win-cpu-x64.zip` /
+`llama-b13865-bin-ubuntu-x64.tar.gz` work too (slower; the script
 passes `-ngl 99` which is ignored gracefully by CPU builds).
 
-### Step 3 — llama.cpp converter checkout (pinned commit b29c606e2)
+### Step 3 — llama.cpp converter checkout (pinned commit f1abd29bce8675f9c57a8d970e8a520b37f87b2a)
 
 The safetensors -> f16 conversion uses the pinned converter from the
 same llama.cpp version:
@@ -192,13 +192,13 @@ same llama.cpp version:
 ```powershell
 git clone https://github.com/ggml-org/llama.cpp llama.cpp-tmp
 cd llama.cpp-tmp
-git checkout b29c606e2
+git checkout f1abd29
 cd ..
 Move-Item llama.cpp-tmp llama.cpp
 ```
 
 Linux is the same with `git clone ... llama.cpp-tmp && cd llama.cpp-tmp
-&& git checkout b29c606e2 && cd .. && mv llama.cpp-tmp llama.cpp`.
+&& git checkout f1abd29 && cd .. && mv llama.cpp-tmp llama.cpp`.
 
 Verify: `llama.cpp\convert_hf_to_gguf.py` (Windows) /
 `llama.cpp/convert_hf_to_gguf.py` (Linux) must exist.
@@ -286,7 +286,7 @@ Rerunning is always safe: complete results are detected and reused.
 ## Provenance
 
 Every selected model file traces to **first-party model-owner weights**
-plus the **pinned toolchain**: llama.cpp build b10964 (commit b29c606e2)
+plus the **pinned toolchain**: llama.cpp build b13865 (commit f1abd29)
 for binaries and converter, with quantization done locally by
 `llama-quantize`. No third-party quantizations are used for selection.
 The model families were chosen by **Ollama library popularity** (pull

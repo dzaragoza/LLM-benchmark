@@ -5,8 +5,8 @@
 Everything that shells out to llama.cpp conversion tooling lives here
 and nothing else shells out to it: safetensors -> f16 conversion with
 the pinned converter (./llama.cpp/convert_hf_to_gguf.py, checkout
-b29c606e2) and f16 -> rung quantization with the pinned llama-quantize
-binary (build b13865). Not a CLI - the orchestrator imports it.
+f1abd29) and f16 -> rung quantization with the pinned llama-quantize
+binary (build b13865, version 1.3.0-dev). Not a CLI - the orchestrator imports it.
 
 Create stage of the pipeline (its phase 2).
 
@@ -146,7 +146,7 @@ def create(fam: str, famdir: str, rung: str, plan: str = "", dry_run: bool = Fal
             "  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)"
         )
         log = convert_log
-        # the pinned converter (b29c606e2) has NO --chat-template flag -
+        # the pinned converter (f1abd29) has NO generic --chat-template flag -
         # it reads the template itself from the model dir (tokenizer_config.json's
         # chat_template, else chat_template.jinja) and embeds it in the gguf
         rc = run_quiet(
