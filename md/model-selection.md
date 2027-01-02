@@ -60,9 +60,9 @@ is checked. Corrections welcome — this file is the single source of truth.
     separate base model or serving workflow. The roster entry must be a
     complete standalone causal chat checkpoint, and its parameter count and
     benchmark result must describe that complete checkpoint.
-12. **Within the parameter ceiling.** Currently ≤ 15.696279552B params (the
+12. **Within the parameter ceiling.** Currently ≤ 13.7161984B params (the
     ceiling is the 256th smallest passing model,
-    kanana-1.5-15.7b-a3b-instruct; it moves only when the qualifying pool
+    OLMo-2-1124-13B-DPO; it moves only when the qualifying pool
     changes; every move is recorded).
 13. **Gated is NOT a rejection.** A gated license just means signing in /
     accepting the license on HF from your own account. Gated models are

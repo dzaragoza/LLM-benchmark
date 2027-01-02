@@ -11,6 +11,7 @@ For the main registry table below, `D` records explicit teacher–student knowle
 NO - ceiling notes on older rows record the ceiling at that review; the exact current verdict is the 256-row YES set plus the newly audited NO rows.
 
 The 2027-01-02 expansion audit records canonical HF API parameter metadata, config/template/paper/Q4 geometry, and a conservative 16 GiB full-window Q4 memory estimate. Metadata eligibility is not a conversion or benchmark-result claim; only explicitly cited historical logs count as conversion evidence.
+The 2027-01-02 geometry re-audit resolved 50 of the 55 previously unverified repos: 13 joined the roster, 37 received evidence-backed rejections, and five Meta repos remain gated pending access approval.
 
 Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and WebWorld-32B now use the HF `safetensors.parameters` BF16 counts (14.7683072B, 14.7683072B, 32.762123264B, and 32.762123264B respectively); their old `safetensors.total` values were not logical parameter counts. This was a targeted audit of the strongest mismatches, not a fresh verification of every row; packed/quantized checkpoints are not assigned logical counts by summing dtype maps.
 
@@ -54,14 +55,14 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 0.229693184 | LFM2.5-230M | LiquidAI/LFM2.5-230M | 125k | YES | rostered (md/models.md) | D: yes (post) — LFM2.5-350M (350M); PT: yes (SFT+DPO+RL) |
 | 0.248013824 | TinySolar-248m-4k-code-instruct | upstage/TinySolar-248m-4k-code-instruct | 32k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 0.248013824 | TinySolar-248m-4k-py-instruct | upstage/TinySolar-248m-4k-py-instruct | 32k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 0.268098176 | functiongemma-270m-it | google/functiongemma-270m-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 0.268098176 | functiongemma-270m-it | google/functiongemma-270m-it | 32k | NO - rule 8 | function-calling specialist; card explicitly says not a direct dialogue model; config 32k/head 256 audited | D: ND; PT: yes |
 | 0.268098176 | gemma-3-270m-it | google/gemma-3-270m-it | 32k | YES | rostered (md/models.md) | D: ND for this later checkpoint; PT: yes |
 | 0.271527168 | OpenELM-270M-Instruct | apple/OpenELM-270M-Instruct | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
-| 0.281135808 | Aquila-135M | BAAI/Aquila-135M | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 0.281135808 | Aquila-135M-Instruct | BAAI/Aquila-135M-Instruct | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 0.281135808 | Aquila-135M | BAAI/Aquila-135M | 8k | NO - rule 1 | pretraining/annealing base checkpoint; the separate Instruct repo is the chat variant; config 8k/head 64 audited | D: ND; PT: yes |
+| 0.281135808 | Aquila-135M-Instruct | BAAI/Aquila-135M-Instruct | 8k | NO - rule 4 | no published technical report or paper found; model-card citation has empty eprint/url; config 8k/head 64 audited | D: ND; PT: yes |
 | 0.295725953 | LFM2.5-1.2B-Instruct-DSpark | LiquidAI/LFM2.5-1.2B-Instruct-DSpark | 125k | NO - rule 11 | draft/adaptor checkpoint; not standalone | D: ND; PT: yes |
-| 0.312517632 | t5gemma-s-s-prefixlm-it | google/t5gemma-s-s-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 0.312517632 | t5gemma-s-s-ul2-it | google/t5gemma-s-s-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 0.312517632 | t5gemma-s-s-prefixlm-it | google/t5gemma-s-s-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 0.312517632 | t5gemma-s-s-ul2-it | google/t5gemma-s-s-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 0.340332224 | granite-4.0-h-350m | ibm-granite/granite-4.0-h-350m | 32k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 0.352379904 | granite-4.0-350m | ibm-granite/granite-4.0-350m | 32k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 0.354483968 | LFM2-350M | LiquidAI/LFM2-350M | 125k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (2.39 GiB); exam2 run not dispatched | D: yes (pre) — LFM1-7B (7B); PT: yes (SFT) |
@@ -92,8 +93,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 0.530679808 | Falcon-E-1B-Instruct | tiiuae/Falcon-E-1B-Instruct | 32k | NO - rule 6 | rule 6: BitNet/1-bit checkpoint, not the required full-precision source for Q4_0 | D: ND; PT: yes |
 | 0.539010048 | Hunyuan-0.5B-Instruct | tencent/Hunyuan-0.5B-Instruct | 256k | YES | rostered (md/models.md); earlier EOS/converter failure resolved, rerun in progress | D: ND; PT: yes |
 | 0.571392 | MiniCPM4-8B-Eagle-FRSpec | openbmb/MiniCPM4-8B-Eagle-FRSpec | 32k | NO - rule 11 | draft/adaptor checkpoint; not standalone | D: ND; PT: yes |
-| 0.59149056 | t5gemma-b-b-prefixlm-it | google/t5gemma-b-b-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 0.59149056 | t5gemma-b-b-ul2-it | google/t5gemma-b-b-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 0.59149056 | t5gemma-b-b-prefixlm-it | google/t5gemma-b-b-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 0.59149056 | t5gemma-b-b-ul2-it | google/t5gemma-b-b-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 0.59264576 | SGLang-EAGLE3-Qwen3-235B-A22B-Instruct-2507-SpecForge-Meituan | lmsys/SGLang-EAGLE3-Qwen3-235B-A22B-Instruct-2507-SpecForge-Meituan | 40k | NO - rule 11 | draft/adaptor checkpoint; not standalone | D: ND; PT: yes |
 | 0.59604992 | Privasis-Cleaner-0.6B | nvidia/Privasis-Cleaner-0.6B | 40k | NO - rule 11 | non-standalone module; not a complete chat checkpoint | D: ND; PT: yes |
 | 0.59768352 | DataDecide-falcon-and-cc-qc-tulu-10p-530M | allenai/DataDecide-falcon-and-cc-qc-tulu-10p-530M | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
@@ -136,8 +137,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 1.176764416 | AMD-OLMo-1B-SFT-DPO | amd/AMD-OLMo-1B-SFT-DPO | 2k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (1.82 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 1.2358144 | Llama-3.2-1B-Instruct | meta-llama/Llama-3.2-1B-Instruct | 128k | YES | rostered (md/models.md) | D: yes (pre) — Llama-3.1 8B (8B) pruning; Llama-3.1 8B (8B) and 70B (70B) logits; PT: yes (instruct) |
 | 1.2358144 | LLM2CLIP-Llama-3.2-1B-Instruct-CC-Finetuned | microsoft/LLM2CLIP-Llama-3.2-1B-Instruct-CC-Finetuned | — | NO - rule 5 | converter; LlamaBiModel | D: ND; PT: yes |
-| 1.241761792 | t5gemma-l-l-prefixlm-it | google/t5gemma-l-l-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 1.241761792 | t5gemma-l-l-ul2-it | google/t5gemma-l-l-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 1.241761792 | t5gemma-l-l-prefixlm-it | google/t5gemma-l-l-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 1.241761792 | t5gemma-l-l-ul2-it | google/t5gemma-l-l-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 1.279854592 | DataDecide-falcon-and-cc-qc-tulu-10p-1B | allenai/DataDecide-falcon-and-cc-qc-tulu-10p-1B | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
 | 1.291478272 | kanana-2-1.3b-instruct | kakaocorp/kanana-2-1.3b-instruct | — | NO - rule 5 | converter; Kanana2TinyForCausalLM | D: ND; PT: yes |
 | 1.3 | phi-1 | microsoft/phi-1 | 2k | NO - rule 1 | base model, no chat template | D: ND; PT: no (base) |
@@ -188,8 +189,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 1.613437024 | HyLo-Llama-8MLA8GDN-64K-SFT | amd/HyLo-Llama-8MLA8GDN-64K-SFT | 128k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 1.613437024 | HyLo-Llama-8MLA8GDN-8K-SFT | amd/HyLo-Llama-8MLA8GDN-8K-SFT | 128k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 1.631750144 | granite-4.0-1b | ibm-granite/granite-4.0-1b | 128k | YES | rostered (md/models.md); measured-fail exclusion reversed; head dimension 128 is divisible by the required block size 32 | D: ND; PT: yes |
-| 1.644515328 | ar-stablelm-2-chat | stabilityai/ar-stablelm-2-chat | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 1.644515328 | japanese-stablelm-2-instruct-1_6b | stabilityai/japanese-stablelm-2-instruct-1_6b | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 1.644515328 | ar-stablelm-2-chat | stabilityai/ar-stablelm-2-chat | 4k | NO - rule 7 | HF language/card document Arabic only; config 4k/head 64 audited | D: ND; PT: yes |
+| 1.644515328 | japanese-stablelm-2-instruct-1_6b | stabilityai/japanese-stablelm-2-instruct-1_6b | 4k | NO - rule 7 | HF language/card document Japanese-specific fine-tuning; config 4k/head 64 audited | D: ND; PT: yes |
 | 1.644515328 | stablelm-2-1_6b-chat | stabilityai/stablelm-2-1_6b-chat | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 1.644515328 | stablelm-2-zephyr-1_6b | stabilityai/stablelm-2-zephyr-1_6b | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 1.652293632 | ESFT-gate-law-lite | deepseek-ai/ESFT-gate-law-lite | 4k | NO - rule 11 | non-standalone module; not a complete chat checkpoint | D: ND; PT: yes |
@@ -249,8 +250,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 2.18290244 | HyLo-Qwen-14MLA14GDN-64K-SFT | amd/HyLo-Qwen-14MLA14GDN-64K-SFT | 40k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 2.18290244 | HyLo-Qwen-14MLA14GDN-8K-SFT | amd/HyLo-Qwen-14MLA14GDN-8K-SFT | 40k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 2.191556608 | Llama-3.3-70B-Instruct-Eagle3 | nvidia/Llama-3.3-70B-Instruct-Eagle3 | 128k | NO - rule 11 | draft/adaptor checkpoint; not standalone | D: ND; PT: yes |
-| 2.200345344 | t5gemma-ml-ml-prefixlm-it | google/t5gemma-ml-ml-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 2.200345344 | t5gemma-ml-ml-ul2-it | google/t5gemma-ml-ml-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 2.200345344 | t5gemma-ml-ml-prefixlm-it | google/t5gemma-ml-ml-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 2.200345344 | t5gemma-ml-ml-ul2-it | google/t5gemma-ml-ml-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 2.239946272 | Bunny-v1_0-2B-zh | BAAI/Bunny-v1_0-2B-zh | — | NO - rule 5 | converter; BunnyQwen2ForCausalLM | D: ND; PT: yes |
 | 2.274 | Qwen3-2B | Qwen/Qwen3-2B | 256k | NO - duplicate redirect | HF API redirects to Qwen/Qwen3.5-2B with the same weights; historical results retained | D: ND for this checkpoint; PT: ND for this checkpoint |
 | 2.274069824 | Qwen3.5-2B | Qwen/Qwen3.5-2B | 256k | YES | rostered (md/models.md) | D: ND; PT: yes |
@@ -260,8 +261,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 2.288831488 | Aion-1.0-Instruct-2.3B | microsoft/Aion-1.0-Instruct-2.3B | — | NO - rule 5 | converter; AionInstructForCausalLM | D: ND; PT: yes |
 | 2.316824832 | kanana-1.5-2.1b-instruct-2505 | kakaocorp/kanana-1.5-2.1b-instruct-2505 | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (3.50 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 2.344353792 | ESFT-gate-code-lite | deepseek-ai/ESFT-gate-code-lite | 4k | NO - rule 11 | non-standalone module; not a complete chat checkpoint | D: ND; PT: yes |
-| 2.506172416 | gemma-1.1-2b-it | google/gemma-1.1-2b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 2.506172416 | gemma-2b-aps-it | google/gemma-2b-aps-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 2.506172416 | gemma-1.1-2b-it | google/gemma-1.1-2b-it | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (2.52 GiB); pinned Gemma converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruct+RLHF) |
+| 2.506172416 | gemma-2b-aps-it | google/gemma-2b-aps-it | 8k | NO - rule 8 | abstractive proposition segmentation/claim extraction specialist; config 8k/head 256 audited | D: ND; PT: yes (SFT) |
 | 2.506172416 | gemma-2b-it | google/gemma-2b-it | 8k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 2.51675648 | MiniCPM5-2B | openbmb/MiniCPM5-2B | 128k | YES | rostered (md/models.md) | D: yes (post) — specialized RL teachers (names/sizes not disclosed); PT: yes (SFT+RL+OPD) |
 | 2.51675648 | MiniCPM5-2B-Midtrain | openbmb/MiniCPM5-2B-Midtrain | 128k | NO - rule 1 | base model card | D: ND; PT: no (base) |
@@ -274,12 +275,12 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 2.56927232 | LFM2-2.6B-Longevity | LiquidAI/LFM2-2.6B-Longevity | 125k | NO - rule 8 | rule 8: biomedical specialist, not general conversational | D: ND; PT: yes |
 | 2.56927232 | LFM2-2.6B-Transcript | LiquidAI/LFM2-2.6B-Transcript | 125k | NO - rule 8 | rule 8: meeting-transcript summarization specialist | D: ND; PT: yes |
 | 2.614341888 | gemma-2-2b-it | google/gemma-2-2b-it | 8k | YES | rostered (md/models.md) | D: yes (pre+post) — large teacher (name/size not disclosed); PT: yes (SFT+RLHF) |
-| 2.614341888 | gemma-2-2b-jpn-it | google/gemma-2-2b-jpn-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 2.614341888 | shieldgemma-2b | google/shieldgemma-2b | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 2.614341888 | gemma-2-2b-jpn-it | google/gemma-2-2b-jpn-it | 8k | NO - rule 7 | HF language=ja and Japanese-specific fine-tune; config 8k/head 256 audited | D: ND; PT: yes |
+| 2.614341888 | shieldgemma-2b | google/shieldgemma-2b | 8k | NO - rule 8 | safety content-moderation specialist; config 8k/head 256 audited | D: ND; PT: yes |
 | 2.614341888 | gemma-2-baku-2b-it | rinna/gemma-2-baku-2b-it | 8k | NO - rule 7 | rule 7: Japanese continued-pretraining/chat-vector variant | D: ND; PT: yes |
 | 2.614341888 | Gemma-2-Llama-Swallow-2b-it-v0.1 | tokyotech-llm/Gemma-2-Llama-Swallow-2b-it-v0.1 | 8k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 2.634201088 | granite-3.0-2b-instruct | ibm-granite/granite-3.0-2b-instruct | 4k | YES | rostered (md/models.md) | D: ND; PT: yes |
-| 2.68286208 | recurrentgemma-2b-it | google/recurrentgemma-2b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 2.68286208 | recurrentgemma-2b-it | google/recurrentgemma-2b-it | — | NO - rule 5 | RecurrentGemmaForCausalLM is absent from the pinned converter/runtime; config window is also missing | D: ND; PT: yes |
 | 2.697198592 | LFM2.5-2.6B | LiquidAI/LFM2.5-2.6B | 128k | YES | rostered (md/models.md) | D: no larger (post) — LFM2.5-2.6B SFT-checkpoint specialists (2.6B); PT: yes (SFT+MOPD+RL) |
 | 2.7 | phi-2 | microsoft/phi-2 | 2k | NO - rule 1 | base model, no chat template | D: ND; PT: no (base) |
 | 2.724880896 | MiniCPM-2B-dpo-bf16-llama-format | openbmb/MiniCPM-2B-dpo-bf16-llama-format | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (2.99 GiB); exam2 run not dispatched | D: ND; PT: yes |
@@ -316,13 +317,13 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 3.212749824 | Hermes-3-Llama-3.2-3B | NousResearch/Hermes-3-Llama-3.2-3B | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (6.80 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 3.227655168 | Falcon3-3B-Instruct | tiiuae/Falcon3-3B-Instruct | 32k | YES | rostered (md/models.md) | D: yes (pre) — Falcon3-7B-Base (7B); PT: yes (instruct) |
 | 3.298793472 | granite-3.1-3b-a800m-instruct | ibm-granite/granite-3.1-3b-a800m-instruct | 128k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
-| 3.306181952 | stablecode-instruct-alpha-3b | stabilityai/stablecode-instruct-alpha-3b | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 3.34922752 | tiny-aya-earth | CohereLabs/tiny-aya-earth | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
-| 3.34922752 | tiny-aya-fire | CohereLabs/tiny-aya-fire | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
-| 3.34922752 | tiny-aya-global | CohereLabs/tiny-aya-global | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
-| 3.34922752 | tiny-aya-water | CohereLabs/tiny-aya-water | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
-| 3.350243328 | tiny-aya-en-thinker | CohereLabs/tiny-aya-en-thinker | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
-| 3.350243328 | tiny-aya-l2-thinker | CohereLabs/tiny-aya-l2-thinker | — | NO - geometry unverified | config unavailable | D: ND; PT: ND |
+| 3.306181952 | stablecode-instruct-alpha-3b | stabilityai/stablecode-instruct-alpha-3b | 4k | NO - rule 6 | head dimension 80 is not divisible by 32 for legacy q4_0 K/V; config 4k audited | D: ND; PT: yes |
+| 3.34922752 | tiny-aya-earth | CohereLabs/tiny-aya-earth | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (3.10 GiB); pinned Cohere2 converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference) |
+| 3.34922752 | tiny-aya-fire | CohereLabs/tiny-aya-fire | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (3.10 GiB); pinned Cohere2 converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference) |
+| 3.34922752 | tiny-aya-global | CohereLabs/tiny-aya-global | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (3.10 GiB); pinned Cohere2 converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference) |
+| 3.34922752 | tiny-aya-water | CohereLabs/tiny-aya-water | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (3.10 GiB); pinned Cohere2 converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference) |
+| 3.350243328 | tiny-aya-en-thinker | CohereLabs/tiny-aya-en-thinker | 4883k | NO - memory/window | config max_position_embeddings=5,000,000 (card says 32K); conservative full-config-window Q4 estimate 99.50 GiB exceeds the 16 GiB device limit; enable_thinking=False documented | D: ND; PT: yes (SFT; reasoning toggle) |
+| 3.350243328 | tiny-aya-l2-thinker | CohereLabs/tiny-aya-l2-thinker | 4883k | NO - memory/window | config max_position_embeddings=5,000,000 (card says 32K); conservative full-config-window Q4 estimate 99.50 GiB exceeds the 16 GiB device limit; enable_thinking=False documented | D: ND; PT: yes (SFT; reasoning toggle) |
 | 3.374295552 | granite-3.0-3b-a800m-instruct | ibm-granite/granite-3.0-3b-a800m-instruct | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 3.40283648 | granite-4.0-micro | ibm-granite/granite-4.0-micro | 128k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.40283648 | granite-4.1-3b | ibm-granite/granite-4.1-3b | 128k | YES | rostered (md/models.md) | D: ND; PT: yes |
@@ -337,8 +338,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | — | phi-3-mini-128k-instruct | microsoft/Phi-3-mini-128k-instruct | — | NO - memory/window | full-window Q4 estimate 16.70 GiB exceeds the 16 GiB device limit | D: ND; PT: yes |
 | 3.75824256 | japanese-gpt-neox-3.6b-instruction-ppo | rinna/japanese-gpt-neox-3.6b-instruction-ppo | 2k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 3.75824256 | japanese-gpt-neox-3.6b-instruction-sft-v2 | rinna/japanese-gpt-neox-3.6b-instruction-sft-v2 | 2k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 3.766980608 | t5gemma-xl-xl-prefixlm-it | google/t5gemma-xl-xl-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 3.766980608 | t5gemma-xl-xl-ul2-it | google/t5gemma-xl-xl-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 3.766980608 | t5gemma-xl-xl-prefixlm-it | google/t5gemma-xl-xl-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 3.766980608 | t5gemma-xl-xl-ul2-it | google/t5gemma-xl-xl-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 3.782913024 | llm-jp-3-3.7b-instruct | llm-jp/llm-jp-3-3.7b-instruct | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 3.782913024 | llm-jp-3-3.7b-instruct2 | llm-jp/llm-jp-3-3.7b-instruct2 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 3.782913024 | llm-jp-3-3.7b-instruct3 | llm-jp/llm-jp-3-3.7b-instruct3 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
@@ -400,7 +401,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 4.267821452 | HyLo-Llama-6MLA22GDN-8K-SFT | amd/HyLo-Llama-6MLA22GDN-8K-SFT | 128k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 4.26903968 | Bunny-v1_1-4B | BAAI/Bunny-v1_1-4B | — | NO - rule 5 | converter; BunnyPhi3ForCausalLM | D: ND; PT: yes |
 | 4.300079472 | gemma-3-4b-it | google/gemma-3-4b-it | 128k | YES | rostered (md/models.md); earlier conversion/time_limit artifacts cleared for rerun | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
-| 4.300079472 | Nemotron-Content-Safety-Reasoning-4B | nvidia/Nemotron-Content-Safety-Reasoning-4B | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 4.300079472 | Nemotron-Content-Safety-Reasoning-4B | nvidia/Nemotron-Content-Safety-Reasoning-4B | 128k | NO - rule 8 | content-safety guardrail/moderation specialist; config 128k/head 256 audited | D: ND; PT: yes |
 | 4.327984128 | glm-edge-4b-chat | zai-org/glm-edge-4b-chat | 8k | NO - paper | no family technical report/paper found in the official card (rule 4) | D: ND; PT: yes |
 | 4.411424256 | hebrew-math-tutor-v1 | Intel/hebrew-math-tutor-v1 | 256k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 4.411424256 | Efficient-DLM-4B | nvidia/Efficient-DLM-4B | — | NO - rule 5 | converter; EfficientDLM | D: ND; PT: yes |
@@ -414,29 +415,29 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16k | NO - rule 5 | AprielForCausalLM is not supported by pinned converter b29c606e2 (no conversion/apriel.py) | D: ND; PT: yes |
 | 5.123178051 | gemma-4-e2b-it | google/gemma-4-E2B-it | 128k | YES | rostered (md/models.md); restored by the 128-model expansion; historical results retained | D: ND; PT: yes |
 | 5.439438272 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32k | YES | rostered (md/models.md); restored by the 128-model expansion; historical results retained | D: ND; PT: yes |
-| 5.574460384 | Phi4-multimodal-instruct | amd/Phi4-multimodal-instruct | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 5.59685376 | t5gemma-2b-2b-prefixlm-it | google/t5gemma-2b-2b-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 5.59685376 | t5gemma-2b-2b-ul2-it | google/t5gemma-2b-2b-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 5.574460384 | Phi4-multimodal-instruct | amd/Phi4-multimodal-instruct | 128k | NO - rule 10 | Phi4MM multimodal checkpoint with non-text modalities; pinned converter also lacks Phi4MMForCausalLM | D: ND; PT: yes |
+| 5.59685376 | t5gemma-2b-2b-prefixlm-it | google/t5gemma-2b-2b-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 5.59685376 | t5gemma-2b-2b-ul2-it | google/t5gemma-2b-2b-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
 | 6.06103552 | Yi-1.5-6B-Chat | 01-ai/Yi-1.5-6B-Chat | 4k | YES | rostered (md/models.md); restored by the 128-model expansion; historical results retained | D: ND; PT: yes |
 | 6.06103552 | Yi-6B-Chat | 01-ai/Yi-6B-Chat | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 6.06103552 | Yi-6B-Chat-4bits | 01-ai/Yi-6B-Chat-4bits | 4k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 6.062166016 | Yi-6B-Chat-8bits | 01-ai/Yi-6B-Chat-8bits | 4k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 6.243584032 | chatglm3-6b | zai-org/chatglm3-6b | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
 | 6.671539776 | granite-4.0-tiny-preview | ibm-granite/granite-4.0-tiny-preview | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
-| 6.738415616 | WildLlama-7b-assistant-only | allenai/WildLlama-7b-assistant-only | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 6.738415616 | WildLlama-7b-user-assistant | allenai/WildLlama-7b-user-assistant | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 6.738415616 | WildLlama-7b-assistant-only | allenai/WildLlama-7b-assistant-only | 4k | NO - rule 5 | manual chatbot prompt only; no tokenizer chat template or chat_template.jinja for the pinned --jinja serving workflow; config 4k/head 128 audited | D: ND; PT: yes |
+| 6.738415616 | WildLlama-7b-user-assistant | allenai/WildLlama-7b-user-assistant | 4k | NO - rule 5 | manual chatbot prompt only; no tokenizer chat template or chat_template.jinja for the pinned --jinja serving workflow; config 4k/head 128 audited | D: ND; PT: yes |
 | 6.738415616 | PinkElephants-OpenHermes-7B-DPO | EleutherAI/PinkElephants-OpenHermes-7B-DPO | 4k | NO - paper | paper unverified | D: ND; PT: yes |
 | 6.738415616 | Nous-Hermes-llama-2-7b | NousResearch/Nous-Hermes-llama-2-7b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738415616 | youri-7b-chat | rinna/youri-7b-chat | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738415616 | youri-7b-instruction | rinna/youri-7b-instruction | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738415616 | Swallow-7b-NVE-instruct-hf | tokyotech-llm/Swallow-7b-NVE-instruct-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738417664 | longchat-7b-v1.5-32k | lmsys/longchat-7b-v1.5-32k | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 6.738417664 | Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 6.738417664 | Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
 | 6.738417664 | Llama-2-7b-chat-hf | NousResearch/Llama-2-7b-chat-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738417664 | japanese-stablelm-instruct-beta-7b | stabilityai/japanese-stablelm-instruct-beta-7b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.738481152 | granite-7b-instruct | ibm-granite/granite-7b-instruct | 4k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 6.738546688 | ELYZA-japanese-CodeLlama-7b-instruct | elyza/ELYZA-japanese-CodeLlama-7b-instruct | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 6.738546688 | CodeLlama-7b-Instruct-hf | meta-llama/CodeLlama-7b-Instruct-hf | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 6.738546688 | CodeLlama-7b-Instruct-hf | meta-llama/CodeLlama-7b-Instruct-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
 | 6.738546688 | CodeLlama-7b-Instruct-hf-flash | NousResearch/CodeLlama-7b-Instruct-hf-flash | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.740512768 | deepseek-coder-6.7b-instruct | deepseek-ai/deepseek-coder-6.7b-instruct | 16k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (7.06 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 6.829969408 | Swallow-7b-instruct-hf | tokyotech-llm/Swallow-7b-instruct-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
@@ -449,7 +450,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 6.85625344 | deep-ignorance-unfiltered-instruct-test | EleutherAI/deep-ignorance-unfiltered-instruct-test | 2k | NO - rule 9 | test or random checkpoint | D: ND; PT: ND |
 | 6.85625344 | deep-ignorance-unfiltered-instruct-test-v2 | EleutherAI/deep-ignorance-unfiltered-instruct-test-v2 | 2k | NO - rule 9 | test or random checkpoint | D: ND; PT: ND |
 | 6.857302016 | EleutherAI_pythia-6.9b-deduped__sft__tldr | HuggingFaceH4/EleutherAI_pythia-6.9b-deduped__sft__tldr | 2k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 6.8801856 | maira-2 | microsoft/maira-2 | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 6.8801856 | maira-2 | microsoft/maira-2 | 4k | NO - rule 10 | Maira2ForConditionalGeneration is a radiology report-generation model with image inputs; multimodal and biomedical specialist | D: ND; PT: yes |
 | 6.881024 | japanese-stablelm-instruct-ja_vocab-beta-7b | stabilityai/japanese-stablelm-instruct-ja_vocab-beta-7b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 6.888095744 | OLMo-7B-0424-Instruct-hf | allenai/OLMo-7B-0424-Instruct-hf | 2k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 6.888095744 | OLMo-7B-0424-SFT-hf | allenai/OLMo-7B-0424-SFT-hf | 2k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
@@ -594,10 +595,10 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
 | 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
 | 8.019808256 | Ministral-8B-Instruct-2410 | mistralai/Ministral-8B-Instruct-2410 | 32k | NO - paper | paper unverified | D: ND; PT: yes |
-| 8.028033024 | aya-23-8B | CohereLabs/aya-23-8B | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.028033024 | aya-expanse-8b | CohereLabs/aya-expanse-8b | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.028033024 | c4ai-command-r7b-12-2024 | CohereLabs/c4ai-command-r7b-12-2024 | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.028033024 | c4ai-command-r7b-arabic-02-2025 | CohereLabs/c4ai-command-r7b-arabic-02-2025 | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 8.028033024 | aya-23-8B | CohereLabs/aya-23-8B | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); pinned Cohere converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruction fine-tuning) |
+| 8.028033024 | aya-expanse-8b | CohereLabs/aya-expanse-8b | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); pinned Cohere converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference+model merging) |
+| 8.028033024 | c4ai-command-r7b-12-2024 | CohereLabs/c4ai-command-r7b-12-2024 | 129k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (10.05 GiB); pinned Cohere2 converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference) |
+| 8.028033024 | c4ai-command-r7b-arabic-02-2025 | CohereLabs/c4ai-command-r7b-arabic-02-2025 | 16k | NO - rule 7 | Arabic-specialized fine-tune; rule 7 applies even though English is documented; config 16k/head 128 audited | D: ND; PT: yes |
 | 8.030261248 | llama-3.1-tulu-2-8b | allenai/llama-3.1-tulu-2-8b | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 8.030261248 | llama-3.1-tulu-2-dpo-8b | allenai/llama-3.1-tulu-2-dpo-8b | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 8.030261248 | Llama-3.1-8B-Instruct-w4a16-llmcompressor | amd/Llama-3.1-8B-Instruct-w4a16-llmcompressor | 128k | NO - package/repack | quant package or repack | D: ND; PT: yes |
@@ -606,7 +607,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 8.030261248 | OPI-Llama-3.1-8B-Instruct | BAAI/OPI-Llama-3.1-8B-Instruct | 128k | NO - rule 8 | rule 8: life-science/protein specialist, not general conversational | D: ND; PT: yes |
 | 8.030261248 | DeepSeek-R1-Distill-Llama-8B | deepseek-ai/DeepSeek-R1-Distill-Llama-8B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 8.030261248 | Llama-3-ELYZA-JP-8B | elyza/Llama-3-ELYZA-JP-8B | 8k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
-| 8.030261248 | Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 8.030261248 | Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
 | 8.030261248 | Llama-3-OffsetBias-8B | NCSOFT/Llama-3-OffsetBias-8B | 8k | NO - rule 8 | rule 8: pairwise judge/evaluator, not general conversational | D: ND; PT: yes |
 | 8.030261248 | Llama-VARCO-8B-Instruct | NCSOFT/Llama-VARCO-8B-Instruct | 8k | NO - paper | paper unverified | D: ND; PT: yes |
 | 8.030261248 | DeepHermes-3-Llama-3-8B-Preview | NousResearch/DeepHermes-3-Llama-3-8B-Preview | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: yes (post) — DeepSeek-R1 (671B total/37B active); PT: yes (distillation+SFT) |
@@ -713,11 +714,11 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 8.49201152 | Emu3-Chat | BAAI/Emu3-Chat | — | NO - rule 5 | converter; Emu3ForCausalLM | D: ND; PT: yes |
 | 8.492044322 | Nemotron-Labs-Sigma-8B | nvidia/Nemotron-Labs-Sigma-8B | — | NO - rule 5 | converter; NemotronLabsSigmaModel | D: ND; PT: yes |
 | 8.492044322 | Nemotron-Labs-Sigma-8B-instruct | nvidia/Nemotron-Labs-Sigma-8B-instruct | — | NO - rule 5 | converter; NemotronLabsSigmaModel | D: ND; PT: yes |
-| 8.537680896 | codegemma-1.1-7b-it | google/codegemma-1.1-7b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.537680896 | codegemma-7b-it | google/codegemma-7b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.537680896 | gemma-1.1-7b-it | google/gemma-1.1-7b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.537680896 | gemma-7b-aps-it | google/gemma-7b-aps-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 8.537680896 | gemma-7b-it | google/gemma-7b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 8.537680896 | codegemma-1.1-7b-it | google/codegemma-1.1-7b-it | 8k | YES | rostered (md/models.md); broad code-chat/instruction checkpoint; config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); pinned Gemma converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruction tuning) |
+| 8.537680896 | codegemma-7b-it | google/codegemma-7b-it | 8k | YES | rostered (md/models.md); broad code-chat/instruction checkpoint; config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); pinned Gemma converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruction tuning) |
+| 8.537680896 | gemma-1.1-7b-it | google/gemma-1.1-7b-it | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); pinned Gemma converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruct+RLHF) |
+| 8.537680896 | gemma-7b-aps-it | google/gemma-7b-aps-it | 8k | NO - rule 8 | abstractive proposition segmentation/claim extraction specialist; config 8k/head 256 audited | D: ND; PT: yes (SFT) |
+| 8.537680896 | gemma-7b-it | google/gemma-7b-it | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); pinned Gemma converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruction tuning) |
 | 8.537680896 | zephyr-7b-gemma-sft-v0.1 | HuggingFaceH4/zephyr-7b-gemma-sft-v0.1 | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); exam2 run not dispatched | D: no larger (post) — same-size alignment distillation; PT: yes (SFT+DPO) |
 | 8.537680896 | zephyr-7b-gemma-v0.1 | HuggingFaceH4/zephyr-7b-gemma-v0.1 | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); exam2 run not dispatched | D: no larger (post) — same-size alignment distillation; PT: yes (SFT+DPO) |
 | 8.537680896 | openchat-3.5-0106-gemma | openchat/openchat-3.5-0106-gemma | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (6.78 GiB); exam2 run not dispatched | D: ND; PT: yes |
@@ -756,8 +757,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 9.028915234 | Nemotron-Labs-Sigma-distill-8B-nfe8 | nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8 | — | NO - rule 5 | converter; NemotronLabsSigmaModel | D: ND; PT: yes |
 | 9.028915234 | Nemotron-Labs-Sigma-distill-spec-8B | nvidia/Nemotron-Labs-Sigma-distill-spec-8B | — | NO - rule 5 | converter; NemotronLabsSigmaModel | D: ND; PT: yes |
 | 9.241705984 | Gemma2-9B-IT-Simpo-Infinity-Preference | BAAI/Gemma2-9B-IT-Simpo-Infinity-Preference | 8k | NO - paper | paper unverified | D: ND; PT: yes |
-| 9.241705984 | shieldgemma-9b | google/shieldgemma-9b | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 9.241705984 | txgemma-9b-chat | google/txgemma-9b-chat | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 9.241705984 | shieldgemma-9b | google/shieldgemma-9b | 8k | NO - rule 8 | safety content-moderation specialist; config 8k/head 256 audited | D: ND; PT: yes |
+| 9.241705984 | txgemma-9b-chat | google/txgemma-9b-chat | 8k | NO - rule 8 | therapeutics/drug-development specialist; config 8k/head 256 audited | D: ND; PT: yes |
 | 9.241705984 | Gemma-2-Llama-Swallow-9b-it-v0.1 | tokyotech-llm/Gemma-2-Llama-Swallow-9b-it-v0.1 | 8k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 9.26675968 | llm-jp-3-8x1.8b-instruct2 | llm-jp/llm-jp-3-8x1.8b-instruct2 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 9.26675968 | llm-jp-3-8x1.8b-instruct3 | llm-jp/llm-jp-3-8x1.8b-instruct3 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
@@ -772,7 +773,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 9.532520048 | Valley3-8B-Instruct | bytedance-research/Valley3-8B-Instruct | — | NO - rule 5 | converter | D: ND; PT: yes |
 | 9.568116736 | granite-switch-4.1-8b-preview | ibm-granite/granite-switch-4.1-8b-preview | 128k | NO - paper | paper unverified | D: ND; PT: yes |
 | 9.57303623 | granite-switch-4.2-preview | ibm-granite/granite-switch-4.2-preview | 128k | NO - paper | paper unverified | D: ND; PT: yes |
-| 9.628553216 | recurrentgemma-9b-it | google/recurrentgemma-9b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 9.628553216 | recurrentgemma-9b-it | google/recurrentgemma-9b-it | — | NO - rule 5 | RecurrentGemmaForCausalLM is absent from the pinned converter/runtime; config window is also missing | D: ND; PT: yes |
 | 9.653104368 | LitAgent-Single-SFT-9B-lgb6a0-2n-12-04-2026 | allenai/LitAgent-Single-SFT-9B-lgb6a0-2n-12-04-2026 | — | NO - rule 5 | converter | D: ND; PT: yes |
 | 9.766014976 | granite-switch-4.1-8b | ibm-granite/granite-switch-4.1-8b | 128k | NO - paper | paper unverified | D: ND; PT: yes |
 | 10.30565376 | Falcon3-10B-Instruct | tiiuae/Falcon3-10B-Instruct | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (8.18 GiB); exam2 run not dispatched | D: no larger — depth-upscaled from Falcon3-7B (7B); PT: yes |
@@ -800,9 +801,9 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 12.14318592 | stablelm-2-12b-chat | stabilityai/stablelm-2-12b-chat | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (8.00 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 12.2477824 | Mistral-Nemo-Instruct-2407 | mistralai/Mistral-Nemo-Instruct-2407 | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (13.46 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 12.24780288 | Mistral-Nemo-Japanese-Instruct-2408 | cyberagent/Mistral-Nemo-Japanese-Instruct-2408 | 1000k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 51.78 GiB | D: ND; PT: yes |
-| 12.292375296 | t5gemma-9b-2b-prefixlm-it | google/t5gemma-9b-2b-prefixlm-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 12.292375296 | t5gemma-9b-2b-ul2-it | google/t5gemma-9b-2b-ul2-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
-| 12.310001152 | Nemotron-Elastic-12B | nvidia/Nemotron-Elastic-12B | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 12.292375296 | t5gemma-9b-2b-prefixlm-it | google/t5gemma-9b-2b-prefixlm-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 12.292375296 | t5gemma-9b-2b-ul2-it | google/t5gemma-9b-2b-ul2-it | — | NO - rule 11 | T5GemmaForConditionalGeneration is encoder-decoder, not a standalone causal chat checkpoint; pinned converter also lacks this architecture | D: ND; PT: yes |
+| 12.310001152 | Nemotron-Elastic-12B | nvidia/Nemotron-Elastic-12B | 128k | NO - rule 8 | elastic-inference research checkpoint optimized for mathematical/scientific reasoning, not general conversational; /no_think and Nemotron-H support documented | D: ND; PT: yes (post-training; reasoning toggle) |
 | 12.310001152 | NVIDIA-Nemotron-Nano-12B-v2 | nvidia/NVIDIA-Nemotron-Nano-12B-v2 | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (8.72 GiB); exam2 run not dispatched | D: ND; PT: yes (SFT+RL; thinking toggle documented) |
 | 12.507532544 | cogvlm2-video-llama3-chat | zai-org/cogvlm2-video-llama3-chat | — | NO - rule 5 | converter; CogVLMVideoForCausalLM | D: ND; PT: yes |
 | 12.547044352 | Sequential-Hidden-Decoding-8B-n8-Instruct | tencent/Sequential-Hidden-Decoding-8B-n8-Instruct | — | NO - rule 5 | converter; Qwen3ScaleSeqForCausalLM | D: ND; PT: yes |
@@ -820,9 +821,9 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.01586432 | tulu-v2.5-ppo-13b-stackexchange-60k | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-ppo-13b-uf-mean | allenai/tulu-v2.5-ppo-13b-uf-mean | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | PinkElephants-OpenHermes-13B-DPO | EleutherAI/PinkElephants-OpenHermes-13B-DPO | 4k | NO - paper | paper unverified | D: ND; PT: yes |
-| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
 | 13.01586688 | Llama-2-13b-chat-hf | NousResearch/Llama-2-13b-chat-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | — | NO - geometry unverified | HF config still returns GatedRepoError; Meta access approval pending; no eligibility claim made | D: ND; PT: yes |
 | 13.01602816 | CodeLlama-13b-Instruct-hf-flash | NousResearch/CodeLlama-13b-Instruct-hf-flash | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01602816 | codellama13b_instruct_260k_synthesis | stabilityai/codellama13b_instruct_260k_synthesis | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01619456 | Nous-Hermes-Llama2-13b | NousResearch/Nous-Hermes-Llama2-13b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
@@ -844,35 +845,35 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.70792448 | llm-jp-3-13b-instruct3 | llm-jp/llm-jp-3-13b-instruct3 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.70792448 | llm-jp-3.1-13b-instruct4 | llm-jp/llm-jp-3.1-13b-instruct4 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-DPO | allenai/OLMo-2-1124-13B-DPO | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-Instruct | allenai/OLMo-2-1124-13B-Instruct | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-Instruct-preview | allenai/OLMo-2-1124-13B-Instruct-preview | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-Instruct | allenai/OLMo-2-1124-13B-Instruct | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-Instruct-preview | allenai/OLMo-2-1124-13B-Instruct-preview | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-RLVR1 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | 4k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-RLVR2 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | 4k | NO - rule 2 | rule 2: GSM/RLVR reasoning variant without a documented off switch | D: ND; PT: yes |
 | 13.94503168 | Ministral-3-14B-Instruct-2512-BF16 | mistralai/Ministral-3-14B-Instruct-2512-BF16 | — | NO - rule 5 | converter | D: ND; PT: yes |
-| 13.96023808 | Phi-3-medium-128k-instruct | microsoft/Phi-3-medium-128k-instruct | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.81 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.96023808 | Phi-3-medium-4k-instruct | microsoft/Phi-3-medium-4k-instruct | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.00 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.96023808 | Phi-3-medium-128k-instruct | microsoft/Phi-3-medium-128k-instruct | 128k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.81 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.96023808 | Phi-3-medium-4k-instruct | microsoft/Phi-3-medium-4k-instruct | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.00 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.16729088 | Qwen-14B-Chat | Qwen/Qwen-14B-Chat | 8k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 14.16729088 | Qwen1.5-14B | Qwen/Qwen1.5-14B | 32k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.16729088 | Qwen1.5-14B-Chat | Qwen/Qwen1.5-14B-Chat | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.92 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.16729088 | Qwen1.5-14B-Chat | Qwen/Qwen1.5-14B-Chat | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.92 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.16729088 | nekomata-14b-instruction | rinna/nekomata-14b-instruction | 8k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 14.315784192 | Qwen1.5-MoE-A2.7B | Qwen/Qwen1.5-MoE-A2.7B | 8k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.315784192 | Qwen1.5-MoE-A2.7B-Chat | Qwen/Qwen1.5-MoE-A2.7B-Chat | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.66 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.315784192 | Qwen1.5-MoE-A2.7B-Chat | Qwen/Qwen1.5-MoE-A2.7B-Chat | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.66 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.94503168 | Ministral-3-14B-Instruct-2512 | mistralai/Ministral-3-14B-Instruct-2512 | — | NO - rule 5 | converter | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus-w4a16-llmcompressor | amd/Phi-4-reasoning-plus-w4a16-llmcompressor | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus-w8a8-llmcompressor | amd/Phi-4-reasoning-plus-w8a8-llmcompressor | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
-| 14.6595072 | phi-4 | microsoft/phi-4 | 16k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.04 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.6595072 | phi-4 | microsoft/phi-4 | 16k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.04 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning | microsoft/Phi-4-reasoning | 32k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus | microsoft/Phi-4-reasoning-plus | 32k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.663808 | Phi-4-reasoning-plus-da8w8-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-da8w8-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 14.663808 | Phi-4-reasoning-plus-w4a16-tao-symchannel-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-w4a16-tao-symchannel-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
-| 14.7683072 | JanusCoder-14B | internlm/JanusCoder-14B | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.63 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.7683072 | JanusCoder-14B | internlm/JanusCoder-14B | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.63 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.7683072 | FrogMini-14B-2510 | microsoft/FrogMini-14B-2510 | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | MagenticBrain | microsoft/MagenticBrain | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
-| 14.7683072 | Hermes-4-14B | NousResearch/Hermes-4-14B | 40k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); thinking=False toggle documented; exam2 run not dispatched | D: ND; PT: yes |
+| 14.7683072 | Hermes-4-14B | NousResearch/Hermes-4-14B | 40k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); thinking=False toggle documented; exam2 run not dispatched | D: ND; PT: yes |
 | 14.7683072 | NousCoder-14B | NousResearch/NousCoder-14B | 80k | NO - paper | paper unverified | D: ND; PT: yes |
 | 14.7683072 | Nemotron-Cascade-14B-Thinking | nvidia/Nemotron-Cascade-14B-Thinking | 32k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | Nemotron-Terminal-14B | nvidia/Nemotron-Terminal-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
-| 14.7683072 | Qwen3-14B | Qwen/Qwen3-14B | 40k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); exam2 run not dispatched | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
+| 14.7683072 | Qwen3-14B | Qwen/Qwen3-14B | 40k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); exam2 run not dispatched | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
 | 14.7683072 | WebWorld-14B | Qwen/WebWorld-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | ContextPilot-14B | tencent/ContextPilot-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.770033664 | DeepSeek-R1-Distill-Qwen-14B-Japanese | cyberagent/DeepSeek-R1-Distill-Qwen-14B-Japanese | 128k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
@@ -885,10 +886,10 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 14.770033664 | OpenMath-Nemotron-14B-Kaggle | nvidia/OpenMath-Nemotron-14B-Kaggle | 128k | NO - rule 8 | math specialist | D: ND; PT: yes |
 | 14.770033664 | OpenReasoning-Nemotron-14B | nvidia/OpenReasoning-Nemotron-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-14B | Qwen/Qwen2.5-14B | 128k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.770033664 | Qwen2.5-14B-Instruct | Qwen/Qwen2.5-14B-Instruct | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.770033664 | Qwen2.5-14B-Instruct | Qwen/Qwen2.5-14B-Instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-14B-Instruct-1M | Qwen/Qwen2.5-14B-Instruct-1M | 1010k | NO - memory/window | full-window Q4 estimate 61.24 GiB exceeds the 16 GiB device limit | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-Coder-14B | Qwen/Qwen2.5-Coder-14B | 32k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.770033664 | Qwen2.5-Coder-14B-Instruct | Qwen/Qwen2.5-Coder-14B-Instruct | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.770033664 | Qwen2.5-Coder-14B-Instruct | Qwen/Qwen2.5-Coder-14B-Instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.770033664 | E1-AceReason-14B | Salesforce/E1-AceReason-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.770033664 | E1-Code-14B | Salesforce/E1-Code-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.8724992 | Phi-4-reasoning-plus-w4a16-tao-symgroup-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-w4a16-tao-symgroup-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
@@ -898,7 +899,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 15.058031536 | Instella-MoE-16B-A3B-SFT-w4a16-llmcompressor | amd/Instella-MoE-16B-A3B-SFT-w4a16-llmcompressor | — | NO - rule 5 | converter; InstellaMoEForCausalLM | D: ND; PT: yes |
 | 15.51748096 | starchat-alpha | HuggingFaceH4/starchat-alpha | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
 | 15.51748096 | starchat-beta | HuggingFaceH4/starchat-beta | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
-| 15.696279552 | kanana-1.5-15.7b-a3b-instruct | kakaocorp/kanana-1.5-15.7b-a3b-instruct | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.86 GiB); exam2 run not dispatched | D: yes (post) — teacher name/size not disclosed (on-policy distillation); PT: yes (SFT+RL) |
+| 15.696279552 | kanana-1.5-15.7b-a3b-instruct | kakaocorp/kanana-1.5-15.7b-a3b-instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.86 GiB); exam2 run not dispatched | D: yes (post) — teacher name/size not disclosed (on-policy distillation); PT: yes (SFT+RL) |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct-w4a16-llmcompressor | amd/DeepSeek-Coder-V2-Lite-Instruct-w4a16-llmcompressor | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct-w8a8-llmcompressor | amd/DeepSeek-Coder-V2-Lite-Instruct-w8a8-llmcompressor | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct | deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
@@ -952,7 +953,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | — | AI21-Jamba2-Mini-FP8 | ai21labs/AI21-Jamba2-Mini-FP8 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
 | — | Jamba-v0.1 | ai21labs/Jamba-v0.1 | — | NO - ceiling/variant | Jamba gen-1 (52B-A12B MoE): >ceiling | D: ND; PT: ND |
 | — | DeepSeek-R1-Distill-* | deepseek-ai | — | NO - rule 2 | pure reasoning, no off switch | D: yes (post) — DeepSeek-R1 (671B total/37B active); PT: yes (reasoning) |
-| 9.241705984 | gemma-2-9b-it | google/gemma-2-9b-it | — | NO - geometry unverified | config unavailable | D: ND; PT: yes |
+| 9.241705984 | gemma-2-9b-it | google/gemma-2-9b-it | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (6.92 GiB); pinned Gemma2 converter/runtime supported; exam2 run not dispatched | D: yes (pre+post) — Gemma 2 27B (nominal 27B); PT: yes (SFT+distillation) |
 | — | gemma-3-12b-it | google/gemma-3-12b-it | 128k | NO - ceiling | 4.66B ceiling | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
 | — | internlm2-math/math-plus, internlm2-*-reward, internlm2-step-prover, internlm-xcomposer* | internlm/ | — | NO - rule 8 | math/reward/prover/multimodal variants, not general conversational | D: ND; PT: mixed |
 | — | LFM3-1.7B-DFlash2/DSpark | LiquidAI | — | NO - rule 11 | draft/speculative models, not standalone | D: ND; PT: ND |
@@ -1036,8 +1037,9 @@ main table above with reasons).
 | Falcon | 2 | 11B | raw pretrained base NO - rule 1; third-party mirrors do not count |
 | Falcon | 3 | 1B, 3B, 7B, 10B | 1B/3B/7B/10B instruct variants rostered |
 | Falcon | H1 | Tiny 90M/100M, 0.5B, 1.5B (Instruct+Deep), 3B, 7B | core instruct variants plus Tiny curriculum/tool variants rostered; R reasoning variants NO - rule 2 |
-| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it rostered; 7b-it ceiling — NO row |
-| Gemma | 2 | 2B, 9B, 27B | 2B rostered; 9B/27B ceiling — NO rows |
+| Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it, 1.1-2b-it, 1.1-7b-it and 7b-it rostered; APS variants NO - rule 8 |
+| CodeGemma | 1 / 1.1 | 7B instruct | both broad code-chat variants rostered |
+| Gemma | 2 | 2B, 9B, 27B | 2B/9B rostered; 27B above cutoff; Japanese/safety/therapeutic variants NO - rules 7/8 |
 | Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
 | Gemma | 3n | E2B, E4B | E2B rostered; E4B ceiling — NO row |
 | Gemma | 4 | E2B, E4B | E2B rostered; E4B ceiling — NO row |
@@ -1054,7 +1056,7 @@ main table above with reasons).
 | internlm | 1 | 7B, 20B (+chat, xcomposer multimodal) | chat 7B+ ceiling — NO rows |
 | internlm | 2 | 1.8B, 7B, 20B (+chat/sft/math/reward) | 1.8B-chat NO - rule 5; 7B chat/sft rostered; 20B eligible alternates above cutoff; math/reward NO |
 | internlm | 2.5 | 1.8B, 7B, 20B (+1m context) | 1.8B-Chat NO - rule 5; 7B chat/1m rostered; 20B alternate above cutoff |
-| internlm | 3 | 8B | NO - rule 2 |
+| internlm | 3 | 8B, 14B JanusCoder | 8B NO - rule 2; JanusCoder-14B above cutoff |
 | Jamba | 1 (v0.1) | 52B-A12B MoE | ceiling — NO row above |
 | Jamba | 2 | 3B (fc), 3B (reasoning) | 3B-fc rostered (unmeasured); 3B-Reasoning NO - rule 2 (no off switch) + measured -1 |
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
@@ -1073,17 +1075,18 @@ main table above with reasons).
 |ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B ceiling — NO rows |
 | Mistral | mistral-7b / Nemo / Small | 7B v0.1/v0.2/v0.3, 12B, 24B | 7B instruct variants and Nemo-12B rostered; Small-24B above cutoff |
 | OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO; audited 7B and OLMoE instruct variants rostered |
-| OLMo | 2 | 1B, 7B, 13B | general instruct/DPO variants rostered; 13B RLVR2 NO - rule 2 |
+| OLMo | 2 | 1B, 7B, 13B | 1B/7B and 13B DPO rostered; 13B Instruct/preview above cutoff; RLVR2 NO - rule 2 |
 | OLMo | 3 | 7B (Instruct+SFT+DPO) | all three rostered |
 | Phi | 1 / 1.5 / 2 | 1.3B, 1.3B, 2.7B | base-only — NO rows |
-| Phi | 3-mini / 3-medium | 3.8B (4k + 128k), 14B (4k + 128k) | mini-4k and both medium windows rostered; mini-128k NO - memory/window |
+| Phi | 3-mini / 3-medium | 3.8B (4k + 128k), 14B (4k + 128k) | mini-4k rostered; both medium windows above cutoff; mini-128k NO - memory/window |
 | Phi | 3.5-mini | 3.8B | rostered; measured -1 is not a rejection |
 | Phi | 4-mini | 3.8B | rostered; measured -1 is not a rejection |
+| Phi | 4 | 14B | above cutoff — NO - ceiling |
 | Qwen | 1 | 1.8B, 7B, 14B, 72B (+Chat) | 1.8B repo removed; 7B/14B no chat template in the new audit; 72B above cutoff |
-| Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B + CodeQwen/MoE | 0.5/1.8/4/7/14B-Chat, CodeQwen-7B and MoE-A2.7B rostered; larger/base variants NO |
+| Qwen | 1.5 | 0.5B, 1.8B, 4B, 7B, 14B, 72B + CodeQwen/MoE | 0.5/1.8/4/7B-Chat and CodeQwen-7B rostered; 14B-Chat/MoE above cutoff; larger/base variants NO |
 | Qwen | 2 | 0.5B, 1.5B, 7B (+Math) | instruct variants rostered; Math NO - rule 2 |
-| Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B+ (+Coder/HARC/Math/GKD) | general/Coder/HARC/GKD variants through 14B rostered; Math NO - rule 2; larger NO |
-| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B+ | 0.6/1.7/4/8/14B rostered; old 2B alias NO - duplicate redirect; larger variants NO |
+| Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B+ (+Coder/HARC/Math/GKD) | general/Coder/HARC/GKD variants through 7B rostered; 14B above cutoff; Math NO - rule 2; larger NO |
+| Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B+ | 0.6/1.7/4/8B rostered; 14B above cutoff; old 2B alias NO - duplicate redirect; larger variants NO |
 | Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — NO rows |
 | Ace | Instruct / Math | 1.5B, 7B | AceInstruct rostered; AceMath NO - rule 2 |
 | Granite | 2 (dense) | 7B instruct | rostered |
@@ -1103,15 +1106,16 @@ main table above with reasons).
 | AMD | OLMo / PARD / Zebra / HyLo | 1B+ | AMD-OLMo-SFT-DPO rostered; PARD drafts and custom Zebra/HyLo geometry NO - rule 5 |
 | Apple | SimpleSD / DiffuCoder | 4B, 7B | SimpleSD rostered; DiffuCoder NO - rule 5 (causal server) |
 | BAAI | Infinity / OPI | 7B–9B | general Infinity instruct variants rostered; OPI life-science specialist NO - rule 8 |
+| Cohere Labs | Tiny Aya / Aya 23 / Aya Expanse / Command R7B | 3.35B, 8B | general multilingual variants rostered; Arabic Command R7B NO - rule 7; Tiny Aya thinkers NO - memory/window |
 | cyberagent | CAT | 8B | CAT-Thinking rostered with reasoning toggle; rule 7 variants NO |
 | DeepSeek | coder / MoE | 1.3B–16B | coder instruct variants rostered; 16B MoE chat is an eligible alternate above cutoff |
 | EleutherAI | Magpie / reworded / Djinn | 1.7B–8B | general fine-tunes rostered; Djinn reward-hacking organism NO - rule 8 |
 | ELYZA | Shortcut / Diffusion | 7B | Shortcut non-reasoning model rostered; Diffusion NO - rule 5 |
 | HuggingFaceH4 | Zephyr / StarChat / GKD | 1.5B–15B | general instruct variants rostered; StarChat alternates above cutoff; KD-Tinker NO - paper |
 | Intel | Neural Chat | 7B | v3-1 and v3-3 rostered |
-| Kanana | nano / 1.5 | 2.1B, 8B, 15.7B-A3B | general instruct variants rostered; rule 7/8 NO rows |
+| Kanana | nano / 1.5 | 2.1B, 8B, 15.7B-A3B | 2.1B/8B rostered; 15.7B above cutoff; rule 7/8 NO rows |
 | Moonshot | Moonlight | 16B-A3B | Instruct is an eligible alternate above cutoff |
-| NousResearch | Hermes | 3B–14B | general Hermes variants through 14B rostered; Hermes-4-14B has a thinking=False toggle; DeepHermes NO - rule 2 |
+| NousResearch | Hermes | 3B–14B | general Hermes variants through 8B rostered; Hermes-4-14B above cutoff (thinking=False toggle documented); DeepHermes NO - rule 2 |
 | OpenChat | 3.5 / 3.6 | 7B–8B | general chat variants rostered |
 | Rinna | Youko / Baku | 2B, 8B | Youko instruct rostered; Baku language variant NO - rule 7 |
 | Salesforce | SFR / xLAM | 8B | general SFR instruct variants and xLAM-2-8B-fc-r rostered |
