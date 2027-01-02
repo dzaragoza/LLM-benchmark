@@ -257,7 +257,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-8b-code-instruct-128k | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| granite-8b-code-instruct-4k | - | (not measured) | - | - |
+| granite-8b-code-instruct-4k | 0 | Q4_0 | k=q4_0 v=q4_0 | 10.3 |
 | granite-3.0-8b-instruct | - | (not measured) | - | - |
 | granite-3.1-8b-instruct | - | (not measured) | - | - |
 | MiniCPM4-8B | - | (not measured) | - | - |
