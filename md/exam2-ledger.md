@@ -221,11 +221,11 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Phi-mini-MoE-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen1.5-7B-Chat | 1 | Q4_0 | k=q4_0 v=q4_0 | 14.6 |
 | internlm2-chat-7b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| internlm2-chat-7b-sft | - | (not measured) | - | - |
-| internlm2_5-7b-chat | - | (not measured) | - | - |
-| internlm2_5-7b-chat-1m | - | (not measured) | - | - |
-| aya-23-8B | - | (not measured) | - | - |
-| aya-expanse-8b | - | (not measured) | - | - |
+| internlm2-chat-7b-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| internlm2_5-7b-chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| internlm2_5-7b-chat-1m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| aya-23-8B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| aya-expanse-8b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | c4ai-command-r7b-12-2024 | - | (not measured) | - | - |
 | llama-3.1-tulu-2-8b | - | (not measured) | - | - |
 | llama-3.1-tulu-2-dpo-8b | - | (not measured) | - | - |
