@@ -22,16 +22,19 @@ is checked. Corrections welcome — this file is the single source of truth.
 4. **Published paper.** At least one model in the family has a technical
    report or peer-reviewed paper; a report covering the lineage counts.
 5. **Convertible by the pinned runtime.** The pinned llama.cpp build must be
-   able to convert and serve the checkpoint (this is what excludes e.g. the
-   RWKV G1 series). The runtime version is fixed for cross-model
-   comparability and is not changed to admit a model.
+   able to convert and serve the checkpoint (this excludes e.g. RWKV4/5
+   checkpoints and RWKV7-G1m/G1n repos whose HF architectures are not
+   registered). The runtime version is fixed for cross-model comparability
+   and is not changed to admit a model.
 6. **Required quant support.** Every roster model must convert and serve the
    evaluated cell: `Q4_0` weights with `q4_0`/`q4_0` K/V. Legacy q4_0 K/V
    requires an attention head dimension divisible by 32. A model that cannot
    run the required cell is excluded; the benchmark never substitutes another
    quant. Historical Q5 cells remain in state/results but are not scheduled.
    `granite-3b-code-instruct-128k` fails this rule because its head dimension
-   is 80.
+   is 80. Pure recurrent RWKV6/7 checkpoints keep their recurrent state in
+   F32 in b13865, so they do not provide the required q4_0/q4_0 cell even
+   when the architecture itself is supported.
 7. **English-language checkpoint.** The benchmark requires English. Exclude
    checkpoints specifically continued-pretrained or fine-tuned for a
    non-English language, or without adequate English evidence in the HF

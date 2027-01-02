@@ -8,7 +8,8 @@ Rejected entries live here with their reason (rejected-models.md was merged into
 
 For the main registry table below, `D` records explicit teacher–student knowledge distillation (including pruning plus logits), with `pre`/`post` marking the stage. `PT` records a documented post-pretraining stage (SFT, instruct/chat tuning, preference optimization, or RL); pretraining distillation alone is not PT. `ND` means not documented in the official sources checked, not proof of absence; `mixed` marks grouped rows with different checkpoint types, and `N/A` marks no checkpoint. Synthetic-data generation or same-size fine-tuning alone is not counted as D. Teacher names/sizes are given when published; `not disclosed` means the source does not publish them, and undisclosed size does not prove a larger teacher. `no larger` records a documented source that is not a larger teacher, including same-checkpoint specialists or depth up-scaling. Family membership alone does not imply PT: raw base and instruct derivatives can differ.
 
-NO - ceiling notes on older rows record the ceiling at that review; the exact current verdict is the 256-row YES set plus the newly audited NO rows.
+The current fixed-roster cutoff is **13.01586432B** (the 256th row, tulu-v2.5-ppo-13b-hh-rlhf-60k), with case-insensitive repo tie-breaking. `NO - ceiling` is used only when that cutoff is the primary recorded reason; `eligible alternate` means the other audited rules passed. It is not conversion or benchmark evidence. The old `NO - ceiling/variant` label was a catch-all, not a selection rule; each row now names its primary reason. Grouped family rows are not additional checkpoints.
+Scope note: this audit corrected the requested NO rows only. Related multimodal YES rows were not silently changed; their rule-10 consistency requires a separate roster review.
 
 The 2027-01-02 expansion audit records canonical HF API parameter metadata, config/template/paper/Q4 geometry, and a conservative 16 GiB full-window Q4 memory estimate. Metadata eligibility is not a conversion or benchmark-result claim; only explicitly cited historical logs count as conversion evidence.
 The 2027-01-02 geometry re-audit resolved all 55 previously unverified repos. The final five Meta configs are ok: three checkpoints joined the roster and two eligible 13B checkpoints are above the revised ceiling.
@@ -161,7 +162,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 1.484916736 | OLMo-2-0425-1B-RLVR1 | allenai/OLMo-2-0425-1B-RLVR1 | 4k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 1.498482688 | PARD-Llama-3.2-1B | amd/PARD-Llama-3.2-1B | 128k | NO - rule 5 | rule 5: parallel draft adaptation, not a standalone causal chat model | D: ND; PT: yes |
 | 1.522797824 | Hymba-1.5B-Instruct | nvidia/Hymba-1.5B-Instruct | — | NO - rule 5 | converter; HymbaForCausalLM | D: ND; PT: yes |
-| 1.527 | RWKV7-World-1.5B | RWKV/RWKV7-Goose-World3-1.5B-HF | 2k | NO - not supported by pinned llama.cpp | RWKV7 family dropped: base-only checkpoints, pinned llama.cpp | D: ND; PT: no (base) |
+| 1.527404544 | RWKV7-World-1.5B | RWKV/RWKV7-Goose-World3-1.5B-HF | 2k | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: yes (conversational fine-tune) |
 | 1.529817856 | Zebra-Llama-1B-8MLA-8Mamba-SFT | amd/Zebra-Llama-1B-8MLA-8Mamba-SFT | 128k | NO - rule 5 | rule 5: custom Zebra/HyLo hybrid geometry is not described to the pinned converter/server | D: ND; PT: yes |
 | 1.543714304 | Qwen2.5-1.5B-Instruct-ptpc-Quark-ts | amd/Qwen2.5-1.5B-Instruct-ptpc-Quark-ts | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 1.543714304 | OpenMath-Nemotron-1.5B | nvidia/OpenMath-Nemotron-1.5B | 128k | NO - rule 8 | math specialist | D: ND; PT: yes |
@@ -212,7 +213,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 1.71406336 | deep-ignorance-lens-sft-ret2-rm100 | EleutherAI/deep-ignorance-lens-sft-ret2-rm100 | 2k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 1.71406336 | deep-ignorance-mu-sft-ret140-up1 | EleutherAI/deep-ignorance-mu-sft-ret140-up1 | 2k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 1.720574976 | qwen3-1.7b-gsm8k-sft | HuggingFaceTB/qwen3-1.7b-gsm8k-sft | 40k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
-| 1.729 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 256k | NO - rule 5 | Lfm3ForCausalLM not supported by pinned llama.cpp b11669 (hf-to-gguf: "Model Lfm3ForCausalLM is not supported"); all 735 candidates failed at launch, measured -1 | D: ND; PT: ND |
+| 1.728801536 | LFM3-1.7B | LiquidAI/LFM3-1.7B | 256k | NO - rule 8 | b13865 now registers Lfm3ForCausalLM in converter/runtime, so the b11669 rule-5 reason is stale; the card primarily targets local agent harnesses and specialized applications (rule 8), with enable_thinking=False documented | D: yes (post) — math/code/tool RL specialist teachers (sizes not disclosed); PT: yes (SFT+RL) |
 | 1.738801152 | ESFT-gate-summary-lite | deepseek-ai/ESFT-gate-summary-lite | 4k | NO - rule 11 | non-standalone module; not a complete chat checkpoint | D: ND; PT: yes |
 | 1.777088 | PARD-DeepSeek-R1-Distill-Qwen-1.5B | amd/PARD-DeepSeek-R1-Distill-Qwen-1.5B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 1.777088 | DeepSeek-R1-Distill-Qwen-1.5B | deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
@@ -289,10 +290,10 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 2.7954432 | japanese-stablelm-3b-4e1t-instruct | stabilityai/japanese-stablelm-3b-4e1t-instruct | 4k | NO - rule 6 | head not divisible 32; head dimension 80 | D: ND; PT: yes |
 | 2.7954432 | stable-code-instruct-3b | stabilityai/stable-code-instruct-3b | 16k | NO - rule 6 | head not divisible 32; head dimension 80 | D: ND; PT: yes |
 | 2.7954432 | stablelm-zephyr-3b | stabilityai/stablelm-zephyr-3b | 4k | NO - rule 6 | head not divisible 32; head dimension 80 | D: ND; PT: yes |
-| 2.948 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2k | NO - rule 5 | not convertible by pinned llama.cpp b11669 | D: ND; PT: no (base) |
+| 2.94773504 | RWKV7-World-2.9B | RWKV/RWKV7-Goose-World3-2.9B-HF | 2k | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: yes (conversational fine-tune) |
 | 3.029337472 | AI21-Jamba2-3B | ai21labs/AI21-Jamba2-3B | 256k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.036647424 | OpenELM-3B-Instruct | apple/OpenELM-3B-Instruct | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
-| 3.06299904 | Hermes-RWKV-v5-3B-HF | EleutherAI/Hermes-RWKV-v5-3B-HF | — | NO - rule 5 | converter; Rwkv5ForCausalLM | D: ND; PT: yes |
+| 3.06299904 | Hermes-RWKV-v5-3B-HF | EleutherAI/Hermes-RWKV-v5-3B-HF | — | NO - rule 5 | RWKV5 HF architecture is not registered in b13865 conversion/rwkv.py; new RWKV6/7 support does not cover RWKV5 | D: ND; PT: yes |
 | 3.075098624 | SmolLM3-3B | HuggingFaceTB/SmolLM3-3B | 64k | YES | rostered (md/models.md) | D: ND; PT: yes |
 | 3.075098624 | SmolLM3-3B-GSM8K-SFT | HuggingFaceTB/SmolLM3-3B-GSM8K-SFT | 64k | NO - rule 2 | reasoning/CoT checkpoint without a documented thinking off switch (rule 2) | D: ND; PT: yes |
 | 3.085938688 | Qwen2.5-3B | Qwen/Qwen2.5-3B | 32k | NO - rule 1 | base family | D: ND; PT: no (base) |
@@ -412,7 +413,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 4.649652224 | Llama-3.1-8B-Instruct-w4a16-asym-torchao-v0.17.0 | amd/Llama-3.1-8B-Instruct-w4a16-asym-torchao-v0.17.0 | 128k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 4.659865088 | Qwen3.5-4B | Qwen/Qwen3.5-4B | 256k | YES | rostered (md/models.md); earlier conversion/time_limit artifacts cleared for rerun | D: ND; PT: yes |
 | 4.817060361 | BLIP3o-NEXT-SFT-3B | Salesforce/BLIP3o-NEXT-SFT-3B | — | NO - rule 5 | converter; blip3oQwenForCausalLM | D: ND; PT: yes |
-| 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16k | NO - rule 5 | AprielForCausalLM is not supported by pinned converter b29c606e2 (no conversion/apriel.py) | D: ND; PT: yes |
+| 4.832 | Apriel-5B-Instruct | ServiceNow-AI/Apriel-5B-Instruct | 16k | NO - rule 5 | AprielForCausalLM remains unregistered in the b13865 converter/runtime; new Apriel jinja templates do not add architecture support | D: ND; PT: yes |
 | 5.123178051 | gemma-4-e2b-it | google/gemma-4-E2B-it | 128k | YES | rostered (md/models.md); restored by the 128-model expansion; historical results retained | D: ND; PT: yes |
 | 5.439438272 | gemma-3n-E2B-it | google/gemma-3n-E2B-it | 32k | YES | rostered (md/models.md); restored by the 128-model expansion; historical results retained | D: ND; PT: yes |
 | 5.574460384 | Phi4-multimodal-instruct | amd/Phi4-multimodal-instruct | 128k | NO - rule 10 | Phi4MM multimodal checkpoint with non-text modalities; pinned converter also lacks Phi4MMForCausalLM | D: ND; PT: yes |
@@ -471,9 +472,9 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 6.939037248 | granite-4.0-h-tiny | ibm-granite/granite-4.0-h-tiny | 128k | YES | rostered (md/models.md); config/template/paper/Q4 geometry audited; run not yet dispatched | D: ND; PT: yes |
 | 6.888095744 | OLMo-7B-Instruct | allenai/OLMo-7B-Instruct | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
 | 6.939936704 | granite-4.0-h-tiny-da8w8-torchao-v0.17.0 | amd/granite-4.0-h-tiny-da8w8-torchao-v0.17.0 | 128k | NO - package/repack | quant package or repack | D: ND; PT: yes |
-| 7.0 | internlm-chat-7b | internlm/internlm-chat-7b | 2k | NO - ceiling | InternLM gen-1 chat starts at 7B | D: ND; PT: yes |
-| 7.0 | Llama-1-7B (base) | meta-llama/Llama-1-7B | 2k | NO - no instruct variant + ceiling | Llama-1 shipped base-only; no conversational checkpoint exists | D: ND; PT: no (base) |
-| 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4k | NO - ceiling | smallest Llama-2 chat is 7B > 4.66B ceiling (gated license: sign-in only, not a rejection) | D: ND; PT: yes |
+| 7.0 | internlm-chat-7b | internlm/internlm-chat-7b | 2k | NO - rule 5 | InternLMForCausalLM is not registered in b13865 conversion/internlm.py (InternLM2/3 only); nominal historical count retained and the old ceiling label removed | D: ND; PT: yes |
+| 7.0 | Llama-1-7B (base) | meta-llama/Llama-1-7B | 2k | NO - rule 1 | base-only Llama-1 checkpoint; no conversational/instruct variant (rule 1); ceiling is not the primary reason | D: ND; PT: no (base) |
+| 7.0 | Llama-2-7B-Chat | meta-llama/Llama-2-7B-Chat | 4k | NO - rule 5 | legacy original .pth release (consolidated*.pth + params.json), with no HF config.json or safetensors.parameters; the pinned HF converter cannot consume this format (nominal historical count retained) | D: ND; PT: yes |
 | 7.008948224 | calm2-7b-chat | cyberagent/calm2-7b-chat | 32k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 7.008948224 | calm2-7b-chat-dpo-experimental | cyberagent/calm2-7b-chat-dpo-experimental | 32k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 7.013139456 | japanese-stablelm-instruct-alpha-7b-v2 | stabilityai/japanese-stablelm-instruct-alpha-7b-v2 | — | NO - rule 5 | converter; JapaneseStableLMAlphaForCausalLM | D: ND; PT: yes |
@@ -525,7 +526,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 7.430870688 | Olmo-Hybrid-Instruct-DPO-7B | allenai/Olmo-Hybrid-Instruct-DPO-7B | — | NO - rule 5 | converter; OlmoHybridForCausalLM | D: ND; PT: yes |
 | 7.430870688 | Olmo-Hybrid-Instruct-SFT-7B | allenai/Olmo-Hybrid-Instruct-SFT-7B | — | NO - rule 5 | converter; OlmoHybridForCausalLM | D: ND; PT: yes |
 | 7.430870688 | Olmo-Hybrid-Think-SFT-7B | allenai/Olmo-Hybrid-Think-SFT-7B | — | NO - rule 5 | converter; OlmoHybridForCausalLM | D: ND; PT: yes |
-| 7.51804416 | Hermes-RWKV-v5-7B-HF | EleutherAI/Hermes-RWKV-v5-7B-HF | — | NO - rule 5 | converter; RwkvForCausalLM | D: ND; PT: yes |
+| 7.51804416 | Hermes-RWKV-v5-7B-HF | EleutherAI/Hermes-RWKV-v5-7B-HF | — | NO - rule 5 | RWKV5 HF architecture is not registered in b13865 conversion/rwkv.py; new RWKV6/7 support does not cover RWKV5 | D: ND; PT: yes |
 | 7.585648736 | Falcon-H1R-7B | tiiuae/Falcon-H1R-7B | 256k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 7.615616512 | DiffuCoder-7B-Instruct | apple/DiffuCoder-7B-Instruct | 128k | NO - rule 5 | rule 5: diffusion generation is not supported by the benchmark causal server | D: ND; PT: yes |
 | 7.615616512 | Infinity-Instruct-3M-0625-Qwen2-7B | BAAI/Infinity-Instruct-3M-0625-Qwen2-7B | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (7.26 GiB); exam2 run not dispatched | D: ND; PT: yes |
@@ -592,8 +593,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 7.737708544 | internlm2_5-7b-chat | internlm/internlm2_5-7b-chat | 32k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (6.48 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 7.737708544 | internlm2_5-7b-chat-1m | internlm/internlm2_5-7b-chat-1m | 256k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (14.36 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 7.764588 | FastVLM-7B | apple/FastVLM-7B | — | NO - rule 5 | converter; LlavaQwen2ForCausalLM | D: ND; PT: yes |
-| 7.9 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
-| 7.996 | gemma-4-e4b-it | google/gemma-4-e4b-it | 128k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
+| 7.849978192 | gemma-3n-E4B-it | google/gemma-3n-E4B-it | 32k | NO - rule 10 | multimodal text/audio/image/video checkpoint; rule 10 text-only exclusion; the old 4.66B ceiling was stale | D: ND; PT: yes |
+| 7.99615649 | gemma-4-e4b-it | google/gemma-4-e4b-it | 128k | NO - rule 10 | multimodal text/image/audio checkpoint; rule 10 text-only exclusion; the old 4.66B ceiling was stale | D: ND; PT: yes |
 | 8.019808256 | Ministral-8B-Instruct-2410 | mistralai/Ministral-8B-Instruct-2410 | 32k | NO - paper | paper unverified | D: ND; PT: yes |
 | 8.028033024 | aya-23-8B | CohereLabs/aya-23-8B | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); pinned Cohere converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (instruction fine-tuning) |
 | 8.028033024 | aya-expanse-8b | CohereLabs/aya-expanse-8b | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); pinned Cohere converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes (SFT+preference+model merging) |
@@ -658,7 +659,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 8.170848256 | granite-3.1-8b-lora-intrinsics-v0.1 | ibm-granite/granite-3.1-8b-lora-intrinsics-v0.1 | 128k | NO - rule 11 | draft/adaptor checkpoint; not standalone | D: ND; PT: yes |
 | 8.170848256 | granite-3.2-8b-instruct-preview | ibm-granite/granite-3.2-8b-instruct-preview | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 8.17086464 | granite-3.3-8b-instruct | ibm-granite/granite-3.3-8b-instruct | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
-| 8.0+ | granite-8b/20b/34b-code-base/instruct (v1+v2, r1.1) | ibm-granite/granite-{8b,20b,34b}-code-* | 4k-128k | NO - ceiling | Granite gen-1/2 code family, all >=8B | D: ND; PT: mixed |
+| 8.0+ | granite-8b/20b/34b-code-base/instruct (v1+v2, r1.1) | ibm-granite/granite-{8b,20b,34b}-code-* | 4k-128k | NO - grouped row | family grouping only, not an extra checkpoint; see individual rows: 8B instruct 4k/128k are rostered, 3B 128k fails rule 6 (head 80), base variants fail rule 1, and 20B/34B are above the current cutoff | D: ND; PT: mixed |
 | 8.030261248 | Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | 128k | YES | rostered (md/models.md); canonical HF API/template/paper and 16 GiB memory audited (10.02 GiB); geometry and Q4 conversion established by the cited historical logs because the gated raw config was unavailable; exam2 run not dispatched | D: ND; PT: yes (instruct+RLHF) |
 | 8.030261248 | HARC-Llama-3.1-8B-Instruct | microsoft/HARC-Llama-3.1-8B-Instruct | 128k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 8.030261248 | LLaMA-3-8B-SFR-SFT-R | Salesforce/LLaMA-3-8B-SFR-SFT-R | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (5.80 GiB); exam2 run not dispatched | D: ND; PT: yes |
@@ -781,7 +782,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 10.653904896 | xgen-small-9B-instruct-r | Salesforce/xgen-small-9B-instruct-r | 256k | NO - memory/window | full-window Q4 estimate 19.62 GiB exceeds the 16 GiB device limit | D: ND; PT: yes |
 | 10.731524096 | SOLAR-10.7B-Instruct-v1.0 | upstage/SOLAR-10.7B-Instruct-v1.0 | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (7.21 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 10.73154048 | Nous-Hermes-2-SOLAR-10.7B | NousResearch/Nous-Hermes-2-SOLAR-10.7B | 4k | NO - paper | paper unverified | D: ND; PT: yes |
-| 11.0 | Falcon2-11B | (no tiiuae repo on HF) | — | NO - not first-party + ceiling | Falcon gen-2: official repo absent from HF (third-party mirrors only, e.g. DevQuasar); 11B > ceiling anyway | D: ND; PT: ND |
+| 11.0 | Falcon2-11B | (no tiiuae repo on HF) | — | NO - rule 3 | official tiiuae repo absent from HF; third-party mirrors such as DevQuasar fail rule 3; ceiling is not the primary reason | D: ND; PT: ND |
 | 11.095371252 | NVIDIA-NemotronLabs-VoiceChat-11B | nvidia/NVIDIA-NemotronLabs-VoiceChat-11B | — | NO - rule 5 | converter | D: ND; PT: yes |
 | 11.1028224 | falcon-11B | tiiuae/falcon-11B | 8k | NO - rule 1 | rule 1: raw pretrained base checkpoint | D: ND; PT: no (base) |
 | 11.260666976 | Llama-3.3-70B-Instruct-w4a16-llmcompressor-asym | amd/Llama-3.3-70B-Instruct-w4a16-llmcompressor-asym | 128k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 18.54 GiB | D: ND; PT: yes |
@@ -808,8 +809,8 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 12.507532544 | cogvlm2-video-llama3-chat | zai-org/cogvlm2-video-llama3-chat | — | NO - rule 5 | converter; CogVLMVideoForCausalLM | D: ND; PT: yes |
 | 12.547044352 | Sequential-Hidden-Decoding-8B-n8-Instruct | tencent/Sequential-Hidden-Decoding-8B-n8-Instruct | — | NO - rule 5 | converter; Qwen3ScaleSeqForCausalLM | D: ND; PT: yes |
 | 12.85559296 | llm-jp-13b-instruct-full-dolly_en-dolly_ja-ichikara_003_001-oasst_en-oasst_ja-v1.1 | llm-jp/llm-jp-13b-instruct-full-dolly_en-dolly_ja-ichikara_003_001-oasst_en-oasst_ja-v1.1 | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
-| 13.0 | Llama-1-13B (base) | meta-llama/Llama-1-13B | 2k | NO - no instruct variant + ceiling | same | D: ND; PT: no (base) |
-| 13.0 | Llama-2-13B-Chat | meta-llama/Llama-2-13B-Chat | 4k | NO - ceiling | same; gated = sign license, not a rejection | D: ND; PT: yes |
+| 13.0 | Llama-1-13B (base) | meta-llama/Llama-1-13B | 2k | NO - rule 1 | base-only Llama-1 checkpoint; no conversational/instruct variant (rule 1); ceiling is not the primary reason | D: ND; PT: no (base) |
+| 13.0 | Llama-2-13B-Chat | meta-llama/Llama-2-13B-Chat | 4k | NO - rule 5 | legacy original .pth release (consolidated*.pth + params.json), with no HF config.json or safetensors.parameters; the pinned HF converter cannot consume this format (nominal historical count retained) | D: ND; PT: yes |
 | 13.01586432 | tulu-2-dpo-13b | allenai/tulu-2-dpo-13b | 8k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.02 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-dpo-13b-argilla-orca-pairs | allenai/tulu-v2.5-dpo-13b-argilla-orca-pairs | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-dpo-13b-hh-rlhf | allenai/tulu-v2.5-dpo-13b-hh-rlhf | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
@@ -818,12 +819,12 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.01586432 | tulu-v2.5-dpo-13b-stackexchange-60k | allenai/tulu-v2.5-dpo-13b-stackexchange-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-dpo-13b-uf-mean | allenai/tulu-v2.5-dpo-13b-uf-mean | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | tulu-v2.5-ppo-13b-hh-rlhf-60k | allenai/tulu-v2.5-ppo-13b-hh-rlhf-60k | 4k | YES | rostered (md/models.md); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.01586432 | tulu-v2.5-ppo-13b-stackexchange-60k | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | 4k | NO - ceiling | eligible alternate; repo tie-break above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.01586432 | tulu-v2.5-ppo-13b-uf-mean | allenai/tulu-v2.5-ppo-13b-uf-mean | 4k | NO - ceiling | eligible alternate; repo tie-break above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.01586432 | tulu-v2.5-ppo-13b-stackexchange-60k | allenai/tulu-v2.5-ppo-13b-stackexchange-60k | 4k | NO - ceiling | eligible alternate; repo tie-break above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.01586432 | tulu-v2.5-ppo-13b-uf-mean | allenai/tulu-v2.5-ppo-13b-uf-mean | 4k | NO - ceiling | eligible alternate; repo tie-break above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586432 | PinkElephants-OpenHermes-13B-DPO | EleutherAI/PinkElephants-OpenHermes-13B-DPO | 4k | NO - paper | paper unverified | D: ND; PT: yes |
-| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
+| 13.01586688 | Llama-2-13b-chat-hf | meta-llama/Llama-2-13b-chat-hf | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.14 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 13.01586688 | Llama-2-13b-chat-hf | NousResearch/Llama-2-13b-chat-hf | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
-| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | 16k | NO - ceiling | eligible broad code-chat alternate under the existing coder precedent; above 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (11.77 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
+| 13.01602816 | CodeLlama-13b-Instruct-hf | meta-llama/CodeLlama-13b-Instruct-hf | 16k | NO - ceiling | eligible broad code-chat alternate under the existing coder precedent; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (11.77 GiB); pinned Llama converter/runtime supported; exam2 run not dispatched | D: ND; PT: yes |
 | 13.01602816 | CodeLlama-13b-Instruct-hf-flash | NousResearch/CodeLlama-13b-Instruct-hf-flash | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01602816 | codellama13b_instruct_260k_synthesis | stabilityai/codellama13b_instruct_260k_synthesis | 16k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 13.01619456 | Nous-Hermes-Llama2-13b | NousResearch/Nous-Hermes-Llama2-13b | 4k | NO - rule 1 | no chat template | D: ND; PT: yes |
@@ -844,36 +845,36 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 13.70792448 | llm-jp-3-13b-instruct2 | llm-jp/llm-jp-3-13b-instruct2 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.70792448 | llm-jp-3-13b-instruct3 | llm-jp/llm-jp-3-13b-instruct3 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
 | 13.70792448 | llm-jp-3.1-13b-instruct4 | llm-jp/llm-jp-3.1-13b-instruct4 | 4k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-DPO | allenai/OLMo-2-1124-13B-DPO | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.01586432B (previous ceiling 13.7161984B); canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-Instruct | allenai/OLMo-2-1124-13B-Instruct | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.7161984 | OLMo-2-1124-13B-Instruct-preview | allenai/OLMo-2-1124-13B-Instruct-preview | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-DPO | allenai/OLMo-2-1124-13B-DPO | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; displaced by the Meta roster audit; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-Instruct | allenai/OLMo-2-1124-13B-Instruct | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.7161984 | OLMo-2-1124-13B-Instruct-preview | allenai/OLMo-2-1124-13B-Instruct-preview | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.52 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-RLVR1 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | 4k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 13.7161984 | OLMo-2-1124-13B-Instruct-RLVR2 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | 4k | NO - rule 2 | rule 2: GSM/RLVR reasoning variant without a documented off switch | D: ND; PT: yes |
 | 13.94503168 | Ministral-3-14B-Instruct-2512-BF16 | mistralai/Ministral-3-14B-Instruct-2512-BF16 | — | NO - rule 5 | converter | D: ND; PT: yes |
-| 13.96023808 | Phi-3-medium-128k-instruct | microsoft/Phi-3-medium-128k-instruct | 128k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.81 GiB); exam2 run not dispatched | D: ND; PT: yes |
-| 13.96023808 | Phi-3-medium-4k-instruct | microsoft/Phi-3-medium-4k-instruct | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.00 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.96023808 | Phi-3-medium-128k-instruct | microsoft/Phi-3-medium-128k-instruct | 128k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.81 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 13.96023808 | Phi-3-medium-4k-instruct | microsoft/Phi-3-medium-4k-instruct | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (9.00 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.16729088 | Qwen-14B-Chat | Qwen/Qwen-14B-Chat | 8k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 14.16729088 | Qwen1.5-14B | Qwen/Qwen1.5-14B | 32k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.16729088 | Qwen1.5-14B-Chat | Qwen/Qwen1.5-14B-Chat | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.92 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.16729088 | Qwen1.5-14B-Chat | Qwen/Qwen1.5-14B-Chat | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (15.92 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.16729088 | nekomata-14b-instruction | rinna/nekomata-14b-instruction | 8k | NO - rule 1 | no chat template | D: ND; PT: yes |
 | 14.315784192 | Qwen1.5-MoE-A2.7B | Qwen/Qwen1.5-MoE-A2.7B | 8k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.315784192 | Qwen1.5-MoE-A2.7B-Chat | Qwen/Qwen1.5-MoE-A2.7B-Chat | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.66 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.315784192 | Qwen1.5-MoE-A2.7B-Chat | Qwen/Qwen1.5-MoE-A2.7B-Chat | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.66 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 13.94503168 | Ministral-3-14B-Instruct-2512 | mistralai/Ministral-3-14B-Instruct-2512 | — | NO - rule 5 | converter | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus-w4a16-llmcompressor | amd/Phi-4-reasoning-plus-w4a16-llmcompressor | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus-w8a8-llmcompressor | amd/Phi-4-reasoning-plus-w8a8-llmcompressor | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
-| 14.6595072 | phi-4 | microsoft/phi-4 | 16k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.04 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.6595072 | phi-4 | microsoft/phi-4 | 16k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.04 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning | microsoft/Phi-4-reasoning | 32k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.6595072 | Phi-4-reasoning-plus | microsoft/Phi-4-reasoning-plus | 32k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.663808 | Phi-4-reasoning-plus-da8w8-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-da8w8-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 14.663808 | Phi-4-reasoning-plus-w4a16-tao-symchannel-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-w4a16-tao-symchannel-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
-| 14.7683072 | JanusCoder-14B | internlm/JanusCoder-14B | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.63 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.7683072 | JanusCoder-14B | internlm/JanusCoder-14B | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.63 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.7683072 | FrogMini-14B-2510 | microsoft/FrogMini-14B-2510 | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | MagenticBrain | microsoft/MagenticBrain | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
-| 14.7683072 | Hermes-4-14B | NousResearch/Hermes-4-14B | 40k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); thinking=False toggle documented; exam2 run not dispatched | D: ND; PT: yes |
+| 14.7683072 | Hermes-4-14B | NousResearch/Hermes-4-14B | 40k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); thinking=False toggle documented; exam2 run not dispatched | D: ND; PT: yes |
 | 14.7683072 | NousCoder-14B | NousResearch/NousCoder-14B | 80k | NO - paper | paper unverified | D: ND; PT: yes |
 | 14.7683072 | Nemotron-Cascade-14B-Thinking | nvidia/Nemotron-Cascade-14B-Thinking | 32k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | Nemotron-Terminal-14B | nvidia/Nemotron-Terminal-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
-| 14.7683072 | Qwen3-14B | Qwen/Qwen3-14B | 40k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); exam2 run not dispatched | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
+| 14.7683072 | Qwen3-14B | Qwen/Qwen3-14B | 40k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.98 GiB); exam2 run not dispatched | D: yes (post) — Qwen3-32B (32B) or Qwen3-235B-A22B (235B total/22B active); PT: yes (multi-stage) |
 | 14.7683072 | WebWorld-14B | Qwen/WebWorld-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.7683072 | ContextPilot-14B | tencent/ContextPilot-14B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 14.770033664 | DeepSeek-R1-Distill-Qwen-14B-Japanese | cyberagent/DeepSeek-R1-Distill-Qwen-14B-Japanese | 128k | NO - rule 7 | non-English/language-specific checkpoint | D: ND; PT: yes |
@@ -886,10 +887,10 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 14.770033664 | OpenMath-Nemotron-14B-Kaggle | nvidia/OpenMath-Nemotron-14B-Kaggle | 128k | NO - rule 8 | math specialist | D: ND; PT: yes |
 | 14.770033664 | OpenReasoning-Nemotron-14B | nvidia/OpenReasoning-Nemotron-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-14B | Qwen/Qwen2.5-14B | 128k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.770033664 | Qwen2.5-14B-Instruct | Qwen/Qwen2.5-14B-Instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.770033664 | Qwen2.5-14B-Instruct | Qwen/Qwen2.5-14B-Instruct | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-14B-Instruct-1M | Qwen/Qwen2.5-14B-Instruct-1M | 1010k | NO - memory/window | full-window Q4 estimate 61.24 GiB exceeds the 16 GiB device limit | D: ND; PT: yes |
 | 14.770033664 | Qwen2.5-Coder-14B | Qwen/Qwen2.5-Coder-14B | 32k | NO - rule 1 | base family | D: ND; PT: no (base) |
-| 14.770033664 | Qwen2.5-Coder-14B-Instruct | Qwen/Qwen2.5-Coder-14B-Instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
+| 14.770033664 | Qwen2.5-Coder-14B-Instruct | Qwen/Qwen2.5-Coder-14B-Instruct | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.91 GiB); exam2 run not dispatched | D: ND; PT: yes |
 | 14.770033664 | E1-AceReason-14B | Salesforce/E1-AceReason-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.770033664 | E1-Code-14B | Salesforce/E1-Code-14B | 128k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
 | 14.8724992 | Phi-4-reasoning-plus-w4a16-tao-symgroup-torchao-v0.17.0 | amd/Phi-4-reasoning-plus-w4a16-tao-symgroup-torchao-v0.17.0 | 32k | NO - package/repack | quant package or repack | D: ND; PT: yes |
@@ -899,7 +900,7 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 15.058031536 | Instella-MoE-16B-A3B-SFT-w4a16-llmcompressor | amd/Instella-MoE-16B-A3B-SFT-w4a16-llmcompressor | — | NO - rule 5 | converter; InstellaMoEForCausalLM | D: ND; PT: yes |
 | 15.51748096 | starchat-alpha | HuggingFaceH4/starchat-alpha | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
 | 15.51748096 | starchat-beta | HuggingFaceH4/starchat-beta | — | NO - rule 6 | geometry missing | D: ND; PT: yes |
-| 15.696279552 | kanana-1.5-15.7b-a3b-instruct | kakaocorp/kanana-1.5-15.7b-a3b-instruct | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 13.7161984B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.86 GiB); exam2 run not dispatched | D: yes (post) — teacher name/size not disclosed (on-policy distillation); PT: yes (SFT+RL) |
+| 15.696279552 | kanana-1.5-15.7b-a3b-instruct | kakaocorp/kanana-1.5-15.7b-a3b-instruct | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and 16 GiB memory audited (10.86 GiB); exam2 run not dispatched | D: yes (post) — teacher name/size not disclosed (on-policy distillation); PT: yes (SFT+RL) |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct-w4a16-llmcompressor | amd/DeepSeek-Coder-V2-Lite-Instruct-w4a16-llmcompressor | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct-w8a8-llmcompressor | amd/DeepSeek-Coder-V2-Lite-Instruct-w8a8-llmcompressor | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
 | 15.706484224 | DeepSeek-Coder-V2-Lite-Instruct | deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct | 160k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 19.23 GiB | D: ND; PT: yes |
@@ -911,50 +912,50 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | 15.862789248 | Instella-MoE-16B-A3B-SFT | amd/Instella-MoE-16B-A3B-SFT | — | NO - rule 5 | converter; InstellaMoEForCausalLM | D: ND; PT: yes |
 | 15.862789248 | Instella-MoE-16B-A3B-SFT-w8a8-llmcompressor | amd/Instella-MoE-16B-A3B-SFT-w8a8-llmcompressor | — | NO - rule 5 | converter; InstellaMoEForCausalLM | D: ND; PT: yes |
 | 15.862789248 | Instella-MoE-16B-A3B-Think | amd/Instella-MoE-16B-A3B-Think | — | NO - rule 5 | converter; InstellaMoEForCausalLM | D: ND; PT: yes |
-| 15.957889024 | starcoder2-15b-instruct-v0.1 | bigcode/starcoder2-15b-instruct-v0.1 | 16k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: no larger (post) — self-alignment, no larger teacher; PT: yes (SFT) |
-| 15.9579136 | starchat2-15b-sft-v0.1 | HuggingFaceH4/starchat2-15b-sft-v0.1 | 16k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: ND; PT: yes |
-| 15.9579136 | starchat2-15b-v0.1 | HuggingFaceH4/starchat2-15b-v0.1 | 16k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: ND; PT: yes |
+| 15.957889024 | starcoder2-15b-instruct-v0.1 | bigcode/starcoder2-15b-instruct-v0.1 | 16k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: no larger (post) — self-alignment, no larger teacher; PT: yes (SFT) |
+| 15.9579136 | starchat2-15b-sft-v0.1 | HuggingFaceH4/starchat2-15b-sft-v0.1 | 16k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: ND; PT: yes |
+| 15.9579136 | starchat2-15b-v0.1 | HuggingFaceH4/starchat2-15b-v0.1 | 16k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.23 GiB); paper https://arxiv.org/abs/2402.19173 | D: ND; PT: yes |
 | 15.960111936 | Moonlight-16B-A3B | moonshotai/Moonlight-16B-A3B | 8k | NO - rule 1 | base checkpoint | D: ND; PT: no (base) |
-| 15.960111936 | Moonlight-16B-A3B-Instruct | moonshotai/Moonlight-16B-A3B-Instruct | 8k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.35 GiB); paper https://arxiv.org/abs/2502.16982 | D: ND; PT: yes |
+| 15.960111936 | Moonlight-16B-A3B-Instruct | moonshotai/Moonlight-16B-A3B-Instruct | 8k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.35 GiB); paper https://arxiv.org/abs/2502.16982 | D: ND; PT: yes |
 | 16.030316544 | Qwen3-30B-A3B-Instruct-2507-reap-50-llmcompressor | amd/Qwen3-30B-A3B-Instruct-2507-reap-50-llmcompressor | 256k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 16.67 GiB | D: ND; PT: yes |
-| 16.375728128 | deepseek-moe-16b-chat | deepseek-ai/deepseek-moe-16b-chat | 4k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.35 GiB); paper https://arxiv.org/abs/2401.06066 | D: ND; PT: yes |
+| 16.375728128 | deepseek-moe-16b-chat | deepseek-ai/deepseek-moe-16b-chat | 4k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (10.35 GiB); paper https://arxiv.org/abs/2401.06066 | D: ND; PT: yes |
 | 16.65515008 | AquilaDense-16B | BAAI/AquilaDense-16B | — | NO - rule 5 | converter; AquilaDenseForCausalLM | D: ND; PT: yes |
 | 17.639687424 | cogvlm-chat-hf | zai-org/cogvlm-chat-hf | 2k | NO - rule 10 | multimodal checkpoint; text-only benchmark | D: ND; PT: yes |
 | 17.728914304 | Laguna-XS-2.1-reap-50-llmcompressor | amd/Laguna-XS-2.1-reap-50-llmcompressor | 256k | NO - package/repack | quant package or repack | D: ND; PT: yes |
 | 18.291854528 | cogagent-chat-hf | zai-org/cogagent-chat-hf | — | NO - rule 5 | converter; CogAgentForCausalLM | D: ND; PT: yes |
 | 19.503107328 | cogvlm2-llama3-chat-19B | zai-org/cogvlm2-llama3-chat-19B | 8k | NO - rule 10 | multimodal checkpoint; text-only benchmark | D: ND; PT: yes |
 | 19.503107328 | cogvlm2-llama3-chinese-chat-19B | zai-org/cogvlm2-llama3-chinese-chat-19B | 8k | NO - rule 10 | multimodal checkpoint; text-only benchmark | D: ND; PT: yes |
-| 19.861149696 | internlm2-chat-20b-sft | internlm/internlm2-chat-20b-sft | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
+| 19.861149696 | internlm2-chat-20b-sft | internlm/internlm2-chat-20b-sft | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
 | 19.861149696 | internlm2-math-20b | internlm/internlm2-math-20b | 8k | NO - rule 8 | math specialist | D: ND; PT: yes |
 | 19.861149696 | internlm2-math-plus-20b | internlm/internlm2-math-plus-20b | 8k | NO - rule 8 | math specialist | D: ND; PT: yes |
 | 19.861149696 | internlm2_5-20b | internlm/internlm2_5-20b | 256k | NO - memory/window | memory over 16GiB; full-window Q4 estimate 25.52 GiB | D: ND; PT: yes |
-| 19.861149696 | internlm2_5-20b-chat | internlm/internlm2_5-20b-chat | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
-| 20.0 | internlm-chat-20b | internlm/internlm-chat-20b | 4k | NO - ceiling | InternLM gen-1 | D: ND; PT: yes |
-| 19.861149696 | internlm2-chat-20b | internlm/internlm2-chat-20b | 32k | NO - ceiling | eligible alternate; above 256-row cutoff 15.696279552B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
-| 24.6 | Mistral-Small-3.2-24B-Instruct-2506 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 128k | NO - ceiling | ceiling lowered | D: ND; PT: yes |
-| 27.432 | gemma-3-27b-it | google/gemma-3-27b-it | 128k | NO - ceiling | ceiling lowered | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
+| 19.861149696 | internlm2_5-20b-chat | internlm/internlm2_5-20b-chat | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
+| 20.0 | internlm-chat-20b | internlm/internlm-chat-20b | 4k | NO - rule 5 | InternLMForCausalLM is not registered in b13865 conversion/internlm.py (InternLM2/3 only); nominal historical count retained and the old ceiling label removed | D: ND; PT: yes |
+| 19.861149696 | internlm2-chat-20b | internlm/internlm2-chat-20b | 32k | NO - ceiling | eligible alternate; above current 256-row cutoff 13.01586432B; canonical HF API/config/template/paper/Q4 geometry and memory audited (13.71 GiB); paper https://arxiv.org/abs/2403.17297 | D: ND; PT: yes |
+| 24.01136128 | Mistral-Small-3.2-24B-Instruct-2506 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 128k | NO - rule 10 | Mistral3ForConditionalGeneration with documented vision input (rule 10); previous ceiling-lowered note removed | D: ND; PT: yes |
+| 27.43240664 | gemma-3-27b-it | google/gemma-3-27b-it | 128k | NO - rule 10 | Gemma3ForConditionalGeneration image-text-to-text checkpoint (rule 10); previous ceiling label removed | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
 | 32.762123264 | FrogBoss-32B-2510 | microsoft/FrogBoss-32B-2510 | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
 | 32.762123264 | WebWorld-32B | Qwen/WebWorld-32B | 40k | NO - rule 8 | agent or specialist | D: ND; PT: yes |
-| 40.0 | LFM-40B (LFM gen-1) | LiquidAI/LFM-40B | — | NO - not on HF + ceiling | only gen-1 release; repo no longer listed on HF (API searches return nothing) and 40B > ceiling | D: ND; PT: ND |
-| 40.0 | falcon-40b-instruct | tiiuae/falcon-40b-instruct | 2k | NO - ceiling | Falcon gen-1 | D: ND; PT: yes |
-| 70.0 | Llama-2-70B-Chat | meta-llama/Llama-2-70B-Chat | 4k | NO - ceiling | same; gated = sign license, not a rejection | D: ND; PT: yes |
-| 72.0 | Qwen-72B-Chat | Qwen/Qwen-72B-Chat | 32k | NO - ceiling | Qwen gen-1 | D: ND; PT: yes |
-| 180.0 | falcon-180B-chat | tiiuae/falcon-180B-chat | 4k | NO - ceiling | Falcon gen-1 | D: ND; PT: yes |
-| — | AI21-Jamba-Large-1.5 | ai21labs/AI21-Jamba-Large-1.5 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Large-1.6 | ai21labs/AI21-Jamba-Large-1.6 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Large-1.7 | ai21labs/AI21-Jamba-Large-1.7 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Large-1.7-FP8 | ai21labs/AI21-Jamba-Large-1.7-FP8 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Mini-1.5 | ai21labs/AI21-Jamba-Mini-1.5 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Mini-1.6 | ai21labs/AI21-Jamba-Mini-1.6 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Mini-1.7 | ai21labs/AI21-Jamba-Mini-1.7 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Mini-1.7-FP8 | ai21labs/AI21-Jamba-Mini-1.7-FP8 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba-Reasoning-3B-GGUF | ai21labs/AI21-Jamba-Reasoning-3B-GGUF | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: yes (SFT+DPO+RL) |
-| — | AI21-Jamba2-Mini | ai21labs/AI21-Jamba2-Mini | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | AI21-Jamba2-Mini-FP8 | ai21labs/AI21-Jamba2-Mini-FP8 | — | NO - ceiling/variant | Jamba family variant: >ceiling, FP8-only, or non-conversational | D: ND; PT: ND |
-| — | Jamba-v0.1 | ai21labs/Jamba-v0.1 | — | NO - ceiling/variant | Jamba gen-1 (52B-A12B MoE): >ceiling | D: ND; PT: ND |
+| 40.0 | LFM-40B (LFM gen-1) | LiquidAI/LFM-40B | — | NO - rule 3 | official repo absent from HF, so first-party weights are unavailable under rule 3; ceiling is not the primary reason | D: ND; PT: ND |
+| 40.0 | falcon-40b-instruct | tiiuae/falcon-40b-instruct | 2k | NO - ceiling | Falcon gen-1; above current 256-row cutoff 13.01586432B | D: ND; PT: yes |
+| 70.0 | Llama-2-70B-Chat | meta-llama/Llama-2-70B-Chat | 4k | NO - rule 5 | legacy original .pth release (consolidated*.pth + params.json), with no HF config.json or safetensors.parameters; the pinned HF converter cannot consume this format (nominal historical count retained) | D: ND; PT: yes |
+| 72.0 | Qwen-72B-Chat | Qwen/Qwen-72B-Chat | 32k | NO - ceiling | Qwen gen-1; above current 256-row cutoff 13.01586432B | D: ND; PT: yes |
+| 180.0 | falcon-180B-chat | tiiuae/falcon-180B-chat | 4k | NO - ceiling | Falcon gen-1; above current 256-row cutoff 13.01586432B | D: ND; PT: yes |
+| — | AI21-Jamba-Large-1.5 | ai21labs/AI21-Jamba-Large-1.5 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 398.555145696B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Large-1.6 | ai21labs/AI21-Jamba-Large-1.6 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 398.555145696B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Large-1.7 | ai21labs/AI21-Jamba-Large-1.7 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 398.555145696B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Large-1.7-FP8 | ai21labs/AI21-Jamba-Large-1.7-FP8 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; BF16+F8_E4M3 parameters are counted, and FP8 itself is not the rejection reason; HF API count 398.555145696B (BF16+F8_E4M3) | D: ND; PT: ND |
+| — | AI21-Jamba-Mini-1.5 | ai21labs/AI21-Jamba-Mini-1.5 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 51.570323328B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Mini-1.6 | ai21labs/AI21-Jamba-Mini-1.6 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 51.570323328B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Mini-1.7 | ai21labs/AI21-Jamba-Mini-1.7 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 51.570323328B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba-Mini-1.7-FP8 | ai21labs/AI21-Jamba-Mini-1.7-FP8 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; BF16+F8_E4M3 parameters are counted, and FP8 itself is not the rejection reason; HF API count 51.570323328B (BF16+F8_E4M3) | D: ND; PT: ND |
+| — | AI21-Jamba-Reasoning-3B-GGUF | ai21labs/AI21-Jamba-Reasoning-3B-GGUF | — | NO - rule 2 | reasoning checkpoint with no documented off switch; the GGUF repo also ships only F16/Q4_K_M files, not the required locally converted Q4_0 cell | D: ND; PT: yes (SFT+DPO+RL) |
+| — | AI21-Jamba2-Mini | ai21labs/AI21-Jamba2-Mini | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 51.570323328B (BF16) | D: ND; PT: ND |
+| — | AI21-Jamba2-Mini-FP8 | ai21labs/AI21-Jamba2-Mini-FP8 | — | NO - ceiling | above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; BF16+F8_E4M3 parameters are counted, and FP8 itself is not the rejection reason; HF API count 51.570323328B (BF16+F8_E4M3) | D: ND; PT: ND |
+| — | Jamba-v0.1 | ai21labs/Jamba-v0.1 | — | NO - ceiling | Jamba gen-1; above current 256-row cutoff 13.01586432B; previous ceiling/variant catch-all removed; HF API count 51.570323328B (BF16+F32) | D: ND; PT: ND |
 | — | DeepSeek-R1-Distill-* | deepseek-ai | — | NO - rule 2 | pure reasoning, no off switch | D: yes (post) — DeepSeek-R1 (671B total/37B active); PT: yes (reasoning) |
 | 9.241705984 | gemma-2-9b-it | google/gemma-2-9b-it | 8k | YES | rostered (md/models.md); config/template/paper/Q4 geometry and 16 GiB memory audited (6.92 GiB); pinned Gemma2 converter/runtime supported; exam2 run not dispatched | D: yes (pre+post) — Gemma 2 27B (nominal 27B); PT: yes (SFT+distillation) |
-| — | gemma-3-12b-it | google/gemma-3-12b-it | 128k | NO - ceiling | 4.66B ceiling | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
+| — | gemma-3-12b-it | google/gemma-3-12b-it | 128k | NO - rule 10 | Gemma3ForConditionalGeneration image-text-to-text checkpoint (rule 10); previous ceiling label removed; HF API count 12.18732504B (BF16) | D: yes (pre+post) — large IT teacher (name/size not disclosed); PT: yes (IT+RL) |
 | — | internlm2-math/math-plus, internlm2-*-reward, internlm2-step-prover, internlm-xcomposer* | internlm/ | — | NO - rule 8 | math/reward/prover/multimodal variants, not general conversational | D: ND; PT: mixed |
 | — | LFM3-1.7B-DFlash2/DSpark | LiquidAI | — | NO - rule 11 | draft/speculative models, not standalone | D: ND; PT: ND |
 | — | LFM3-VL-2B / LFM2.5-Audio-1.5B / LFM3-Omni-2B | LiquidAI | — | NO - rule 10 | multimodal/audio, not text conversational | D: ND; PT: mixed |
@@ -962,66 +963,66 @@ Parameter audit note: FrogMini-14B-2510, Hermes-4-14B, FrogBoss-32B-2510, and We
 | — | LFM2.5-700M (checked: does not exist) | LiquidAI/LFM2.5-700M | — | NO - does not exist | repo absent on HF | D: ND; PT: N/A |
 | — | phi-1_5 | microsoft/phi-1_5 | — | NO - rule 1 | base, 2048 window | D: ND; PT: no (base) |
 | 8.91802624 | Ministral-3-8B-Instruct-2512 | mistralai/Ministral-3-8B-Instruct-2512 | — | NO - rule 5 | converter | D: ND; PT: yes |
-| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - ceiling | 4.66B ceiling | D: ND; PT: yes |
-| — | rwkv-4-169m-pile | RWKV/rwkv-4-169m-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-1b5-pile | RWKV/rwkv-4-1b5-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-3b-pile | RWKV/rwkv-4-3b-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-430m-pile | RWKV/rwkv-4-430m-pile | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-world-169m | RWKV/rwkv-4-world-169m | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-world-1b5 | RWKV/rwkv-4-world-1b5 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-world-3b | RWKV/rwkv-4-world-3b | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-4-world-430m | RWKV/rwkv-4-world-430m | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-5-world-1b5 | RWKV/rwkv-5-world-1b5 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-5-world-3b | RWKV/rwkv-5-world-3b | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-6-world-1b6 | RWKV/rwkv-6-world-1b6 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-6-world-3b | RWKV/rwkv-6-world-3b | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-6-world-7b | RWKV/rwkv-6-world-7b | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-raven-1b5 | RWKV/rwkv-raven-1b5 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | rwkv-raven-3b | RWKV/rwkv-raven-3b | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-1.5B-20260805 | RWKV/RWKV7-1.5B-20260805 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-13.3B-20260805 | RWKV/RWKV7-13.3B-20260805 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-2.9B-20260805 | RWKV/RWKV7-2.9B-20260805 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-7.2B-20260805 | RWKV/RWKV7-7.2B-20260805 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1j-1.5B-20260831 | RWKV/RWKV7-G1j-1.5B-20260831 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1j-13.3B-20260831 | RWKV/RWKV7-G1j-13.3B-20260831 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1j-2.9B-20260831 | RWKV/RWKV7-G1j-2.9B-20260831 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1j-7.2B-20260831 | RWKV/RWKV7-G1j-7.2B-20260831 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1k-1.5B-20260930 | RWKV/RWKV7-G1k-1.5B-20260930 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1k-13.3B-20260930 | RWKV/RWKV7-G1k-13.3B-20260930 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1k-2.9B-20260930 | RWKV/RWKV7-G1k-2.9B-20260930 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1k-7.2B-20260930 | RWKV/RWKV7-G1k-7.2B-20260930 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1l-1.5B-20261031 | RWKV/RWKV7-G1l-1.5B-20261031 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1l-13.3B-20261031 | RWKV/RWKV7-G1l-13.3B-20261031 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1l-2.9B-20261031 | RWKV/RWKV7-G1l-2.9B-20261031 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1l-7.2B-20261031 | RWKV/RWKV7-G1l-7.2B-20261031 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1m-1.5B-20261130 | RWKV/RWKV7-G1m-1.5B-20261130 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1m-13.3B-20261130 | RWKV/RWKV7-G1m-13.3B-20261130 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1m-2.9B-20261130 | RWKV/RWKV7-G1m-2.9B-20261130 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1m-7.2B-20261130 | RWKV/RWKV7-G1m-7.2B-20261130 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1n-1.5B-20261212 | RWKV/RWKV7-G1n-1.5B-20261212 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1n-13.3B-20261212 | RWKV/RWKV7-G1n-13.3B-20261212 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1n-2.9B-20261212 | RWKV/RWKV7-G1n-2.9B-20261212 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-G1n-7.2B-20261212 | RWKV/RWKV7-G1n-7.2B-20261212 | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-Goose-Pile-1.47B-HF | RWKV/RWKV7-Goose-Pile-1.47B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-Goose-Pile-168M-HF | RWKV/RWKV7-Goose-Pile-168M-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-Goose-Pile-421M-HF | RWKV/RWKV7-Goose-Pile-421M-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-Goose-World2.8-0.1B-HF | RWKV/RWKV7-Goose-World2.8-0.1B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | RWKV7-Goose-World2.9-0.4B-HF | RWKV/RWKV7-Goose-World2.9-0.4B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | v6-Finch-1B6-HF | RWKV/v6-Finch-1B6-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | v6-Finch-3B-HF | RWKV/v6-Finch-3B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | v6-Finch-7B-HF | RWKV/v6-Finch-7B-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | v6-Finch-7B-World3-HF | RWKV/v6-Finch-7B-World3-HF | — | NO - not supported by pinned llama.cpp | RWKV family: not convertible/supported by pinned llama.cpp b11669 (or pre-RWKV7 arch) | D: ND; PT: ND |
-| — | Apriel-1.5-15b-Thinker | ServiceNow-AI/Apriel-1.5-15b-Thinker | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
-| — | Apriel-1.6-15b-Thinker | ServiceNow-AI/Apriel-1.6-15b-Thinker | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
-| — | Apriel-1.6-15b-Thinker-GGUF | ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
+| — | Qwen3.5-9B | Qwen/Qwen3.5-9B | 256k | NO - rule 10 | Qwen3_5ForConditionalGeneration vision-language checkpoint (rule 10); the old 4.66B ceiling was stale; HF API count 9.653104368B (BF16+F32) | D: ND; PT: yes |
+| — | rwkv-4-169m-pile | RWKV/rwkv-4-169m-pile | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-1b5-pile | RWKV/rwkv-4-1b5-pile | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-3b-pile | RWKV/rwkv-4-3b-pile | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-430m-pile | RWKV/rwkv-4-430m-pile | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-world-169m | RWKV/rwkv-4-world-169m | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-world-1b5 | RWKV/rwkv-4-world-1b5 | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-world-3b | RWKV/rwkv-4-world-3b | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-4-world-430m | RWKV/rwkv-4-world-430m | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-5-world-1b5 | RWKV/rwkv-5-world-1b5 | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-5-world-3b | RWKV/rwkv-5-world-3b | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-6-world-1b6 | RWKV/rwkv-6-world-1b6 | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | rwkv-6-world-3b | RWKV/rwkv-6-world-3b | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | rwkv-6-world-7b | RWKV/rwkv-6-world-7b | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | rwkv-raven-1b5 | RWKV/rwkv-raven-1b5 | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | rwkv-raven-3b | RWKV/rwkv-raven-3b | — | NO - rule 5 | RWKV4/5 architecture is absent from the b13865 converter/runtime (which adds RWKV6/7); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-1.5B-20260805 | RWKV/RWKV7-1.5B-20260805 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-13.3B-20260805 | RWKV/RWKV7-13.3B-20260805 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-2.9B-20260805 | RWKV/RWKV7-2.9B-20260805 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-7.2B-20260805 | RWKV/RWKV7-7.2B-20260805 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1j-1.5B-20260831 | RWKV/RWKV7-G1j-1.5B-20260831 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1j-13.3B-20260831 | RWKV/RWKV7-G1j-13.3B-20260831 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1j-2.9B-20260831 | RWKV/RWKV7-G1j-2.9B-20260831 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1j-7.2B-20260831 | RWKV/RWKV7-G1j-7.2B-20260831 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1k-1.5B-20260930 | RWKV/RWKV7-G1k-1.5B-20260930 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1k-13.3B-20260930 | RWKV/RWKV7-G1k-13.3B-20260930 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1k-2.9B-20260930 | RWKV/RWKV7-G1k-2.9B-20260930 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1k-7.2B-20260930 | RWKV/RWKV7-G1k-7.2B-20260930 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1l-1.5B-20261031 | RWKV/RWKV7-G1l-1.5B-20261031 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1l-13.3B-20261031 | RWKV/RWKV7-G1l-13.3B-20261031 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1l-2.9B-20261031 | RWKV/RWKV7-G1l-2.9B-20261031 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1l-7.2B-20261031 | RWKV/RWKV7-G1l-7.2B-20261031 | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-G1m-1.5B-20261130 | RWKV/RWKV7-G1m-1.5B-20261130 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1m-13.3B-20261130 | RWKV/RWKV7-G1m-13.3B-20261130 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1m-2.9B-20261130 | RWKV/RWKV7-G1m-2.9B-20261130 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1m-7.2B-20261130 | RWKV/RWKV7-G1m-7.2B-20261130 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1n-1.5B-20261212 | RWKV/RWKV7-G1n-1.5B-20261212 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1n-13.3B-20261212 | RWKV/RWKV7-G1n-13.3B-20261212 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1n-2.9B-20261212 | RWKV/RWKV7-G1n-2.9B-20261212 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-G1n-7.2B-20261212 | RWKV/RWKV7-G1n-7.2B-20261212 | — | NO - rule 5 | HF architecture RwkvForCausalLM is not registered in b13865 conversion/rwkv.py (Rwkv6ForCausalLM and Rwkv7ForCausalLM/RWKV7ForCausalLM only); rule 5 still applies | D: ND; PT: ND |
+| — | RWKV7-Goose-Pile-1.47B-HF | RWKV/RWKV7-Goose-Pile-1.47B-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV7 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | RWKV7-Goose-Pile-168M-HF | RWKV/RWKV7-Goose-Pile-168M-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV7 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | RWKV7-Goose-Pile-421M-HF | RWKV/RWKV7-Goose-Pile-421M-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV7 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | RWKV7-Goose-World2.8-0.1B-HF | RWKV/RWKV7-Goose-World2.8-0.1B-HF | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | RWKV7-Goose-World2.9-0.4B-HF | RWKV/RWKV7-Goose-World2.9-0.4B-HF | — | NO - rule 6 | b13865 registers this RWKV7 converter/runtime architecture, but recurrent state is hard-coded F32 in src/llama-model.cpp; architecture support does not provide the required q4_0/q4_0 cache cell | D: ND; PT: ND |
+| — | v6-Finch-1B6-HF | RWKV/v6-Finch-1B6-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | v6-Finch-3B-HF | RWKV/v6-Finch-3B-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | v6-Finch-7B-HF | RWKV/v6-Finch-7B-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | v6-Finch-7B-World3-HF | RWKV/v6-Finch-7B-World3-HF | — | NO - rule 1 | base/pretraining checkpoint with no conversational tag or chat template; b13865 RWKV6 support does not satisfy rule 1 | D: ND; PT: ND |
+| — | Apriel-1.5-15b-Thinker | ServiceNow-AI/Apriel-1.5-15b-Thinker | — | NO - rule 10 | LlavaForConditionalGeneration image-text-to-text checkpoint (rule 10); previous ceiling/variant catch-all removed; HF API count 14.863859712B (BF16) | D: ND; PT: ND |
+| — | Apriel-1.6-15b-Thinker | ServiceNow-AI/Apriel-1.6-15b-Thinker | — | NO - rule 10 | LlavaForConditionalGeneration image-text-to-text checkpoint (rule 10); previous ceiling/variant catch-all removed; HF API count 14.863859712B (BF16) | D: ND; PT: ND |
+| — | Apriel-1.6-15b-Thinker-GGUF | ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF | — | NO - rule 10 | vision/multimodal GGUF derivative of Apriel-1.6 Thinker (rule 10); prequantized GGUF is also not the required locally converted Q4_0 source | D: ND; PT: ND |
 | — | Apriel-5B-Base | ServiceNow-AI/Apriel-5B-Base | — | NO - rule 1 | base/pretraining-only checkpoint; no chat template | D: ND; PT: no (base) |
-| — | Apriel-Agent-26B-A4B-Preview | ServiceNow-AI/Apriel-Agent-26B-A4B-Preview | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
+| — | Apriel-Agent-26B-A4B-Preview | ServiceNow-AI/Apriel-Agent-26B-A4B-Preview | — | NO - rule 8 | external agent-workflow specialist (rule 8); its Gemma4 image-text-to-text architecture also fails rule 10; HF API count 25.805936206B (BF16) | D: ND; PT: ND |
 | 15.69462784 | Apriel-H1-15b-Thinker-SFT | ServiceNow-AI/Apriel-H1-15b-Thinker-SFT | — | NO - rule 5 | converter; AprielHForCausalLM | D: ND; PT: yes |
 | 14.9741824 | Apriel-Nemotron-15b-Thinker | ServiceNow-AI/Apriel-Nemotron-15b-Thinker | 64k | NO - rule 2 | reasoning off switch | D: ND; PT: yes |
-| — | Apriel-Voice-27B-preview | ServiceNow-AI/Apriel-Voice-27B-preview | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
-| — | AprielGuard | ServiceNow-AI/AprielGuard | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: ND |
-| — | SuperApriel-15b-Base | ServiceNow-AI/SuperApriel-15b-Base | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: no (base) |
-| — | SuperApriel-15B-Instruct | ServiceNow-AI/SuperApriel-15B-Instruct | — | NO - ceiling/variant | Apriel family variant: base/agent/guard/voice or >ceiling | D: ND; PT: yes |
+| — | Apriel-Voice-27B-preview | ServiceNow-AI/Apriel-Voice-27B-preview | — | NO - rule 10 | AprielVoiceModel audio-text-to-text checkpoint (rule 10); previous ceiling/variant catch-all removed; HF API count 27.228825166B (BF16) | D: ND; PT: ND |
+| — | AprielGuard | ServiceNow-AI/AprielGuard | — | NO - rule 8 | below the current parameter cutoff, but the card defines an 8B safety/adversarial moderation safeguard, not a general conversational checkpoint (rule 8); HF API count 7.8855424B (F16) | D: ND; PT: yes (SFT) |
+| — | SuperApriel-15b-Base | ServiceNow-AI/SuperApriel-15b-Base | — | NO - rule 1 | base/pretraining-only SuperApriel checkpoint (rule 1); its Apriel2 image-text-to-text architecture also fails rule 10 | D: ND; PT: no (base) |
+| — | SuperApriel-15B-Instruct | ServiceNow-AI/SuperApriel-15B-Instruct | — | NO - rule 10 | Apriel2ForConditionalGeneration image-text-to-text checkpoint (rule 10); previous ceiling/variant catch-all removed | D: ND; PT: yes |
 
 ## Family versions (version x parameter variants x status)
 
@@ -1031,8 +1032,8 @@ main table above with reasons).
 
 | family | version | parameter variants | status |
 |---|---|---|---|
-| Apriel | 5B | Instruct, Base | Instruct NO - rule 5 (pinned converter); Base NO - rule 1 |
-| Apriel | 15B thinkers / 26B agent / guard / voice | 15B, 26B, 27B | ceiling/rule 8 — NO rows |
+| Apriel | 5B | Instruct, Base | Instruct NO - rule 5 (AprielForCausalLM remains unregistered in b13865); Base NO - rule 1 |
+| Apriel | 15B thinkers / 26B agent / guard / voice | 15B, 26B, 27B | thinkers/voice NO - rule 10; agent/guard NO - rule 8; SuperApriel base NO - rule 1 and instruct NO - rule 10 |
 | Falcon | 1 | rw-1B, rw-7B, 7B, 40B, 180B (+instruct/chat) | rw-1b base-only NO row; 7B+ ceiling — NO rows |
 | Falcon | 2 | 11B | raw pretrained base NO - rule 1; third-party mirrors do not count |
 | Falcon | 3 | 1B, 3B, 7B, 10B | 1B/3B/7B/10B instruct variants rostered |
@@ -1040,11 +1041,11 @@ main table above with reasons).
 | Gemma | 1 | 2B (2.5B params), 7B (8.5B params) | 2b-it, 1.1-2b-it, 1.1-7b-it and 7b-it rostered; APS variants NO - rule 8 |
 | CodeGemma | 1 / 1.1 | 7B instruct | both broad code-chat variants rostered |
 | Gemma | 2 | 2B, 9B, 27B | 2B/9B rostered; 27B above cutoff; Japanese/safety/therapeutic variants NO - rules 7/8 |
-| Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B ceiling — NO rows |
-| Gemma | 3n | E2B, E4B | E2B rostered; E4B ceiling — NO row |
-| Gemma | 4 | E2B, E4B | E2B rostered; E4B ceiling — NO row |
-| Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | 2k superseded by 128k (later rule-5 NO); 8B+ ceiling — NO row |
-| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rule-6 NO (head dimension 80 vs block 32 for q4_0); 8B+ ceiling — NO row |
+| Gemma | 3 | 270M, 1B, 4B, 12B, 27B | 270M/1B/4B rostered; 12B/27B NO - rule 10 (multimodal) |
+| Gemma | 3n | E2B, E4B | E2B rostered; E4B NO - rule 10 (multimodal) |
+| Gemma | 4 | E2B, E4B | E2B rostered; E4B NO - rule 10 (multimodal) |
+| Granite | 1 (code) | 3B, 8B, 20B, 34B (base+instruct, 2k/4k/8k) | grouped family row only; see individual checkpoint verdicts (8B instruct variants rostered) |
+| Granite | 2 (code) | 3B, 8B, 20B, 34B (8k/128k, r1.1) | 3b-code-instruct-128k rule-6 NO (head 80); 8B instruct variants rostered; grouped row is not an extra checkpoint |
 | Granite | 3.0 | 1B-A400M, 2B, 3B-A800M, 8B | all listed instruct variants rostered |
 | Granite | 3.1 | 1B-A400M, 2B, 3B-A800M, 8B | all listed instruct variants rostered |
 | Granite | 3.2 | 2B, 8B | 2B rostered; 8B NO - rule 2 |
@@ -1053,7 +1054,7 @@ main table above with reasons).
 | Granite | 4.1 | 3B, 8B (including LLMON previews) | general and LLMON instruct variants rostered |
 | Granite | 4.2 | 3B | rostered |
 | Hunyuan | dense v1 | 0.5B, 1.8B, 4B, 7B | all rostered; thinking off via enable_thinking=False or /no_think |
-| internlm | 1 | 7B, 20B (+chat, xcomposer multimodal) | chat 7B+ ceiling — NO rows |
+| internlm | 1 | 7B, 20B (+chat, xcomposer multimodal) | chat 7B/20B NO - rule 5 (InternLMForCausalLM unregistered in b13865) |
 | internlm | 2 | 1.8B, 7B, 20B (+chat/sft/math/reward) | 1.8B-chat NO - rule 5; 7B chat/sft rostered; 20B eligible alternates above cutoff; math/reward NO |
 | internlm | 2.5 | 1.8B, 7B, 20B (+1m context) | 1.8B-Chat NO - rule 5; 7B chat/1m rostered; 20B alternate above cutoff |
 | internlm | 3 | 8B, 14B JanusCoder | 8B NO - rule 2; JanusCoder-14B above cutoff |
@@ -1062,9 +1063,9 @@ main table above with reasons).
 | LFM | 1 | 40B (LFM-40B) | NO row — repo no longer on HF; 40B > ceiling |
 | LFM | 2 | 350M, 700M, 1.2B, 2.6B, 8B-A1B (+RAG/Tool/Exp) | general and RAG/Tool/Exp variants rostered; Longevity/Transcript NO - rule 8 |
 | LFM | 2.5 | 230M, 350M, 1.2B, 2.6B (+JP/audio/VL) | 230M/350M/1.2B/2.6B rostered; rule 8 NO rows |
-| LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B NO - rule 5 (Lfm3ForCausalLM unsupported by pinned llama.cpp); rule 8 NO rows |
+| LFM | 3 | 1.7B (+draft/VL/omni/audio) | 1.7B NO - rule 8 (local-agent/specialized purpose; b13865 support verified); draft NO - rule 11 and VL/omni/audio NO - rule 10 |
 | Llama | 1 | 7B, 13B | base-only — NO rows |
-| Llama | 2 | 7B, 13B, 70B (Chat) | ceiling — NO rows |
+| Llama | 2 | 7B, 13B, 70B (Chat) | original .pth Chat repos NO - rule 5; separate -hf checkpoints carry the current roster/alternate verdicts |
 | Llama | 3.1 | 8B, 70B | 8B Instruct and general fine-tunes rostered; 70B above cutoff |
 | Llama | 3.2 | 1B, 3B | both rostered |
 | MiniCPM | 1/2 (sft/dpo) | 1B, 2B | rostered, including the 2B DPO variant |
@@ -1072,10 +1073,10 @@ main table above with reasons).
 | MiniCPM | 3 | 4B | rostered; measured -1 (level 0 fails on every quant) |
 | MiniCPM | 4 / 4.1 | 0.5B, 8B | 0.5B/8B/4.1B rostered; MCP/Survey NO - rule 8 |
 | MiniCPM | 5 | 1B, 2B (+SFT variants) | all rostered |
-|ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B ceiling — NO rows |
-| Mistral | mistral-7b / Nemo / Small | 7B v0.1/v0.2/v0.3, 12B, 24B | 7B instruct variants and Nemo-12B rostered; Small-24B above cutoff |
+|ministral| 3 | 3B, 8B, 14B | 3B rostered; 8B/14B NO - rule 5 (converter) |
+| Mistral | mistral-7b / Nemo / Small | 7B v0.1/v0.2/v0.3, 12B, 24B | 7B instruct variants and Nemo-12B rostered; Small-24B NO - rule 10 (vision) |
 | OLMo | 1 | 1B, 7B (+hf/SFT/Instruct on 7B; OLMoE-1B-7B MoE) | 1B base-only NO; audited 7B and OLMoE instruct variants rostered |
-| OLMo | 2 | 1B, 7B, 13B | 1B/7B and 13B DPO rostered; 13B Instruct/preview above cutoff; RLVR2 NO - rule 2 |
+| OLMo | 2 | 1B, 7B, 13B | 1B/7B rostered; 13B DPO/Instruct/preview above current cutoff; RLVR2 NO - rule 2 |
 | OLMo | 3 | 7B (Instruct+SFT+DPO) | all three rostered |
 | Phi | 1 / 1.5 / 2 | 1.3B, 1.3B, 2.7B | base-only — NO rows |
 | Phi | 3-mini / 3-medium | 3.8B (4k + 128k), 14B (4k + 128k) | mini-4k rostered; both medium windows above cutoff; mini-128k NO - memory/window |
@@ -1087,7 +1088,7 @@ main table above with reasons).
 | Qwen | 2 | 0.5B, 1.5B, 7B (+Math) | instruct variants rostered; Math NO - rule 2 |
 | Qwen | 2.5 | 0.5B, 1.5B, 3B, 7B, 14B+ (+Coder/HARC/Math/GKD) | general/Coder/HARC/GKD variants through 7B rostered; 14B above cutoff; Math NO - rule 2; larger NO |
 | Qwen | 3 | 0.6B, 1.7B, 2B, 4B, 8B, 14B+ | 0.6/1.7/4/8B rostered; 14B above cutoff; old 2B alias NO - duplicate redirect; larger variants NO |
-| Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B+ ceiling — NO rows |
+| Qwen | 3.5 | 0.8B, 2B, 4B, 9B, 27B, 397B-A17B | 0.8/2/4B rostered; 9B NO - rule 10 (vision-language); larger variants above cutoff |
 | Ace | Instruct / Math | 1.5B, 7B | AceInstruct rostered; AceMath NO - rule 2 |
 | Granite | 2 (dense) | 7B instruct | rostered |
 | Nemotron | H / 3 / Nano v2 / Llama-Nemotron / Minitron | 4B, 8B, 9B, 12B | general H/3/Nano v2/Llama-Nemotron/Minitron variants rostered; reasoning toggles documented; Hindi variant NO - rule 7 |
@@ -1095,8 +1096,8 @@ main table above with reasons).
 | StableLM | 2 | 1.6B chat / zephyr, 12B chat | all three rostered |
 | xGen | small | 4B instruct-r, 9B instruct-r | 4B rostered; 9B NO - memory/window |
 | WeDLM | 1 | 7B Instruct | NO - converter + paper |
-| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
-| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | all NO (pinned llama.cpp) — rows present |
+| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | RWKV4/5 and G1m/n NO - rule 5; base RWKV6/7 NO - rule 1; conversational RWKV7 NO - rule 6 (recurrent state F32); b13865 support checked |
+| RWKV | 4/5/6, v6-Finch, RWKV7 Pile/World/World3-HF, G1j-G1n | 0.1B-14B | RWKV4/5 and G1m/n NO - rule 5; base RWKV6/7 NO - rule 1; conversational RWKV7 NO - rule 6 (recurrent state F32); b13865 support checked |
 | SmolLM | 1 | 135M, 360M (+add-basics), 1.7B (+Instruct) | all listed instruct variants rostered |
 | SmolLM | 2 | 135M, 360M, 1.7B (+16k) | all rostered |
 | SmolLM | 3 | 3B | rostered |
