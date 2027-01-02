@@ -57,7 +57,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-3-1b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM5-1B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM5-1B-SFT | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| LFM2-1.2B | - | (not measured) | - | - |
+| LFM2-1.2B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LFM2-1.2B-RAG | - | (not measured) | - | - |
 | LFM2-1.2B-Tool | - | (not measured) | - | - |
 | LFM2.5-1.2B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
