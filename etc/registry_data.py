@@ -277,11 +277,11 @@ ROSTER = {
     "Qwen1.5-MoE-A2.7B-Chat": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
     "phi-4": "microsoft/phi-4",
     "JanusCoder-14B": "internlm/JanusCoder-14B",
+    "Hermes-4-14B": "NousResearch/Hermes-4-14B",
     "Qwen3-14B": "Qwen/Qwen3-14B",
     "Qwen2.5-14B-Instruct": "Qwen/Qwen2.5-14B-Instruct",
     "Qwen2.5-Coder-14B-Instruct": "Qwen/Qwen2.5-Coder-14B-Instruct",
     "kanana-1.5-15.7b-a3b-instruct": "kakaocorp/kanana-1.5-15.7b-a3b-instruct",
-    "starcoder2-15b-instruct-v0.1": "bigcode/starcoder2-15b-instruct-v0.1",
 }
 
 
@@ -302,14 +302,21 @@ GATED = {
 
 # parameter counts in billions, RETRIEVED FROM HF (session 40,
 # addendum 29 - the author's WoW: never guessed). Two retrieval
-# paths, both from the hub: (1) safetensors repos - model_info's
-# safetensors.total is the EXACT tensor count summed by HF;
+# paths, both from the hub: (1) safetensors repos - sum the
+# dtype-specific safetensors.parameters map when every dtype stores
+# one logical floating-point value (including FP8 storage); integer
+# or packed maps are rejected rather than guessed from total;
 # (2) bin-only repos (the MiniCPM trio) - HF exposes no tensor
 # count for pickles, so the count is the exact pytorch_model.bin
 # size divided by the storage width the repo ships (bf16 = 2
 # bytes/param), recorded with its source so the derivation is
 # auditable. Both land in the STORE at fetch time; nothing is
 # parsed from names and nothing is hand-declared.
+
+
+_FLOATING_PARAMETER_DTYPES = frozenset({
+    "F64", "F32", "F16", "BF16", "F8_E4M3", "F8_E5M2", "F8_E8M0",
+})
 
 
 def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
@@ -319,9 +326,26 @@ def _params_b_from_hub(repo: str) -> tuple[float | None, str]:
     api = HfApi()
     info = api.model_info(repo, files_metadata=True)
     st = getattr(info, "safetensors", None)
-    total = getattr(st, "total", None) if st else None
-    if total:
-        return total / 1e9, f"hub safetensors.total ({total:,} tensors)"
+    parameters = getattr(st, "parameters", None) if st else None
+    if parameters:
+        unsupported = sorted(set(parameters) - _FLOATING_PARAMETER_DTYPES)
+        if unsupported:
+            return None, (
+                "NO RELIABLE PARAMS ON HUB (packed/quantized safetensors "
+                f"dtypes: {', '.join(unsupported)}; total not used)"
+            )
+        total = sum(parameters.values())
+        if total <= 0:
+            raise ValueError(f"invalid safetensors parameter count for {repo}: {total}")
+        detail = ", ".join(
+            f"{dtype}={count:,}" for dtype, count in sorted(parameters.items())
+        )
+        return total / 1e9, f"hub safetensors.parameters ({total:,} parameters; {detail})"
+    if st is not None:
+        return None, (
+            "NO RELIABLE PARAMS ON HUB (safetensors.parameters unavailable; "
+            "safetensors.total not used)"
+        )
     for s in info.siblings or []:
         if s.rfilename == "pytorch_model.bin" and s.size:
             return s.size / 2 / 1e9, f"hub pytorch_model.bin size {s.size:,} / 2 (bf16)"
@@ -438,9 +462,10 @@ def fetch():
             entry = {"repo": repo, "source": GATED[name], "extract": None}
             try:
                 pb, psrc = _params_b_from_hub(repo)
-                if pb:
-                    entry["params_b"] = pb
+                if psrc:
                     entry["params_source"] = psrc
+                if pb is not None:
+                    entry["params_b"] = pb
             except Exception:
                 pass
             out[name] = entry
@@ -464,9 +489,10 @@ def fetch():
             }
             try:
                 pb, psrc = _params_b_from_hub(repo)
-                if pb:
-                    entry["params_b"] = pb
+                if psrc:
                     entry["params_source"] = psrc
+                if pb is not None:
+                    entry["params_b"] = pb
             except Exception:
                 pass
             out[name] = entry

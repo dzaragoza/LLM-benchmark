@@ -4,9 +4,9 @@ The full registry of every considered model/variant (with rule verdicts) lives i
 
 **Last updated: 2027-01-02**
 
-The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are exact Hugging Face `safetensors.total` counts, except the three bin-only MiniCPM repos whose documented `pytorch_model.bin size / 2` derivation is used. The training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model. Case-insensitive repo name breaks exact-parameter ties.
+The roster for the mechanical-sweet-spot benchmark, param-ascending (smallest first — the full benchmark starts at the top of this table). Params are the Hugging Face-derived values recorded in `etc/registry_data.json`, with each row's original `params_source` retained. The fetch helper sums dtype-specific `safetensors.parameters` only for floating-point storage (including FP8, one value per parameter), refuses packed/integer maps, and never uses `safetensors.total` as a fallback; the three bin-only MiniCPM repos use the documented `pytorch_model.bin size / 2` derivation. The training window is each model's `max_position_embeddings`. Gated = HF repo requires license acceptance. The paper/report link is the model card's own arXiv citation, or the family's canonical report. hf tag / instruct evidence = the Hugging Face tag or model-card evidence used to classify the repo as an instruct/chat model. Case-insensitive repo name breaks exact-parameter ties.
 
-Parameter ceiling: **15.957889024B** (the 256th smallest passing model, starcoder2-15b-instruct-v0.1). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
+Parameter ceiling: **15.696279552B** (the 256th smallest passing model, kanana-1.5-15.7b-a3b-instruct). Each model is scheduled only at `Q4_0/q4_0/q4_0`; historical Q5 cells are not scheduled.
 
 New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata eligibility is not a conversion or benchmark-result claim.
 
@@ -263,8 +263,8 @@ New rows passed the conservative 16 GiB full-window Q4 memory audit. Metadata el
 | Qwen1.5-MoE-A2.7B-Chat | 14.315784192 | 26.7 | 32,768 | Qwen/Qwen1.5-MoE-A2.7B-Chat | no | https://arxiv.org/abs/2309.16609 | conversational + chat template |
 | phi-4 | 14.6595072 | 27.3 | 16,384 | microsoft/phi-4 | no | https://arxiv.org/abs/2412.08905 | conversational + chat template |
 | JanusCoder-14B | 14.7683072 | 27.5 | 32,768 | internlm/JanusCoder-14B | no | https://arxiv.org/abs/2403.14734 | conversational + chat template + reasoning toggle |
+| Hermes-4-14B | 14.7683072 | 27.5 | 40,960 | NousResearch/Hermes-4-14B | no | https://arxiv.org/abs/2508.18255 | conversational + chat template + reasoning toggle |
 | Qwen3-14B | 14.7683072 | 27.5 | 40,960 | Qwen/Qwen3-14B | no | https://arxiv.org/abs/2505.09388 | conversational + chat template + reasoning toggle |
 | Qwen2.5-14B-Instruct | 14.770033664 | 27.5 | 32,768 | Qwen/Qwen2.5-14B-Instruct | no | https://qwenlm.github.io/blog/qwen2.5/ | conversational + chat template |
 | Qwen2.5-Coder-14B-Instruct | 14.770033664 | 27.5 | 32,768 | Qwen/Qwen2.5-Coder-14B-Instruct | no | https://arxiv.org/abs/2409.12186 | conversational + chat template |
 | kanana-1.5-15.7b-a3b-instruct | 15.696279552 | 29.2 | 32,768 | kakaocorp/kanana-1.5-15.7b-a3b-instruct | no | https://arxiv.org/abs/2502.18934 | conversational + chat template |
-| starcoder2-15b-instruct-v0.1 | 15.957889024 | 29.7 | 16,384 | bigcode/starcoder2-15b-instruct-v0.1 | no | https://arxiv.org/abs/2402.19173 | conversational + chat template |
