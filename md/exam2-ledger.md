@@ -186,7 +186,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | falcon-7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | mistral-7b-anthropic | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | mistral-7b-grok | 1 | Q4_0 | k=q4_0 v=q4_0 | 52.1 |
-| zephyr-7b-alpha | - | (not measured) | - | - |
+| zephyr-7b-alpha | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | zephyr-7b-beta | - | (not measured) | - | - |
 | neural-chat-7b-v3-1 | - | (not measured) | - | - |
 | neural-chat-7b-v3-3 | - | (not measured) | - | - |
