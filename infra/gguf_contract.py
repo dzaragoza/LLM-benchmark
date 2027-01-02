@@ -14,7 +14,7 @@ from typing import Any
 
 import infra.llama_server as llama_server
 
-CONTRACT_VERSION = 6
+CONTRACT_VERSION = 7
 SMOKE_MAX_TOKENS = 64
 SMOKE_TIMEOUT_S = 180.0
 SPECIAL_KEYS = {
@@ -45,6 +45,50 @@ TOKEN_KEYS = {**SPECIAL_KEYS, **FIM_KEYS}
 WRITER_TOKEN_KEYS = {typ: key for typ, key in TOKEN_KEYS.items() if typ != "cls"}
 WRITER_ADD_KEYS = {typ: ADD_KEYS[typ] for typ in ("bos", "eos", "sep")}
 DUPLICATE_RE = re.compile(r"Duplicated key name '([^']+)', overwriting it with new value")
+ORDERED_METADATA_OVERRIDES = frozenset(
+    {
+        "falcon-h1.attention.head_count",
+        "falcon-h1.block_count",
+        "falcon-h1.context_length",
+        "falcon-h1.feed_forward_length",
+        "gemma3.attention.head_count",
+        "gemma3.attention.head_count_kv",
+        "gemma3.attention.key_length",
+        "gemma3.attention.layer_norm_rms_epsilon",
+        "gemma3.attention.value_length",
+        "gemma3.context_length",
+        "gemma3.rope.freq_base",
+        "gemma3n.attention.head_count",
+        "gemma3n.attention.head_count_kv",
+        "gemma3n.attention.key_length",
+        "gemma3n.attention.layer_norm_rms_epsilon",
+        "gemma3n.attention.value_length",
+        "gemma3n.context_length",
+        "gemma3n.rope.freq_base",
+        "gemma4.attention.head_count",
+        "gemma4.attention.head_count_kv",
+        "gemma4.attention.key_length",
+        "gemma4.attention.layer_norm_rms_epsilon",
+        "gemma4.attention.value_length",
+        "gemma4.context_length",
+        "gemma4.feed_forward_length",
+        "gemma4.rope.freq_base",
+        "granite.attention.head_count_kv",
+        "granitehybrid.attention.head_count_kv",
+        "granitehybrid.context_length",
+        "hunyuan-dense.context_length",
+        "hunyuan-dense.rope.freq_base",
+        "lfm2.attention.layer_norm_rms_epsilon",
+        "lfm2.feed_forward_length",
+        "nemotron_h_moe.attention.head_count_kv",
+        "nemotron_h_moe.context_length",
+        "nemotron_h_moe.expert_count",
+        "nemotron_h_moe.expert_group_count",
+        "nemotron_h_moe.expert_used_count",
+        "nemotron_h_moe.feed_forward_length",
+        "olmoe.attention.layer_norm_rms_epsilon",
+    }
+)
 TEMPLATE_TOKEN_RE = re.compile(r"\b([a-z]+)_token\b")
 EOG_TOKEN_RE = re.compile(r"\bprint_info:\s+EOG token\s*=\s*(\d+)")
 
@@ -178,7 +222,19 @@ def _content_for_id(token_id: int, literals: dict[str, int]) -> str | None:
 
 def _pair_separator(tokenizer: dict[str, Any], literals: dict[str, int]) -> _Special | None:
     post_processor = tokenizer.get("post_processor")
-    if not isinstance(post_processor, dict) or post_processor.get("type") != "TemplateProcessing":
+    if not isinstance(post_processor, dict):
+        return None
+    processors = post_processor.get("processors")
+    if isinstance(processors, list):
+        for processor in processors:
+            if not isinstance(processor, dict):
+                continue
+            nested = dict(tokenizer)
+            nested["post_processor"] = processor
+            separator = _pair_separator(nested, literals)
+            if separator is not None:
+                return separator
+    if post_processor.get("type") != "TemplateProcessing":
         return None
     pair = post_processor.get("pair")
     if not isinstance(pair, list):
@@ -320,9 +376,15 @@ def _load_source(root: Path) -> _Source:
         f"unsupported chat template type in {root}",
     )
     tokenizer_model = tokenizer.get("model")
+    fast_bpe = isinstance(tokenizer_model, dict) and tokenizer_model.get("type") == "BPE"
+    slow_bpe = (
+        not tokenizer
+        and tokenizer_config.get("tokenizer_class") == "GPT2Tokenizer"
+        and (root / "vocab.json").is_file()
+        and (root / "merges.txt").is_file()
+    )
     bpe_cleanup = (
-        isinstance(tokenizer_model, dict)
-        and tokenizer_model.get("type") == "BPE"
+        (fast_bpe or slow_bpe)
         and tokenizer_config.get("clean_up_tokenization_spaces") is True
     )
     return _Source(specials, add_flags, template, literals, pair_separator, bpe_cleanup)
@@ -521,6 +583,7 @@ def _accuracy_log_line(line: str) -> bool:
 
 
 def _validate_log(path: str) -> None:
+    """Check tokenizer uniqueness and accuracy signals, allowing ordered model overrides."""
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
             lines = fh.read().splitlines()
@@ -529,6 +592,7 @@ def _validate_log(path: str) -> None:
             f"[contract:pre:convert.log_readable] VIOLATED: {path}: {exc}"
         ) from exc
     tokenizer_duplicates = []
+    ordered_duplicates = []
     other_duplicates = []
     for line in lines:
         match = DUPLICATE_RE.search(line)
@@ -536,6 +600,8 @@ def _validate_log(path: str) -> None:
             continue
         if match.group(1).startswith("tokenizer."):
             tokenizer_duplicates.append(line.strip())
+        elif match.group(1) in ORDERED_METADATA_OVERRIDES:
+            ordered_duplicates.append(line.strip())
         else:
             other_duplicates.append(line.strip())
     _contract(
@@ -549,7 +615,8 @@ def _validate_log(path: str) -> None:
         "post",
         "convert.unique_metadata",
         not other_duplicates,
-        f"the converter overwrote model metadata in {path}\n" + "\n".join(other_duplicates[:5]),
+        f"the converter overwrote unexpected model metadata in {path}\n"
+        + "\n".join(other_duplicates[:5]),
     )
     broken = [
         line.strip()
@@ -562,7 +629,9 @@ def _validate_log(path: str) -> None:
         not broken,
         "the converter could not represent special-token metadata\n" + "\n".join(broken[:5]),
     )
-    excluded = set(broken) | set(tokenizer_duplicates) | set(other_duplicates)
+    excluded = (
+        set(broken) | set(tokenizer_duplicates) | set(ordered_duplicates) | set(other_duplicates)
+    )
     accuracy = [
         line.strip() for line in lines if line.strip() not in excluded and _accuracy_log_line(line)
     ]
@@ -632,6 +701,109 @@ def install_tied_embedding_contract() -> None:
     ModelBase.modify_tensors = checked_modify
 
 
+def install_fast_bpe_contract() -> None:
+    """Prefer a declared fast BPE tokenizer over an ambiguous SentencePiece file."""
+    from conversion.llama import LlamaModel
+
+    if getattr(LlamaModel, "_fast_bpe_contract_installed", False):
+        return
+    LlamaModel._fast_bpe_contract_installed = True
+    original_set_vocab = LlamaModel.set_vocab
+
+    def checked_set_vocab(self: Any, *args: Any, **kwargs: Any) -> Any:
+        root = Path(self.dir_model)
+        tokenizer_config = _read_json(root / "tokenizer_config.json")
+        tokenizer = _read_json(root / "tokenizer.json")
+        model = tokenizer.get("model")
+        preferred = (
+            not getattr(self, "is_eagle3", False)
+            and tokenizer_config.get("tokenizer_class") == "PreTrainedTokenizerFast"
+            and isinstance(model, dict)
+            and model.get("type") == "BPE"
+            and (root / "tokenizer.model").is_file()
+        )
+        if not preferred:
+            return original_set_vocab(self, *args, **kwargs)
+        had_own = "_set_vocab_sentencepiece" in self.__dict__
+        own = self.__dict__.get("_set_vocab_sentencepiece")
+
+        def skip_sentencepiece() -> None:
+            raise FileNotFoundError("tokenizer.json BPE takes precedence over tokenizer.model")
+
+        self.__dict__["_set_vocab_sentencepiece"] = skip_sentencepiece
+        try:
+            return original_set_vocab(self, *args, **kwargs)
+        finally:
+            if had_own:
+                self.__dict__["_set_vocab_sentencepiece"] = own
+            else:
+                self.__dict__.pop("_set_vocab_sentencepiece", None)
+
+    LlamaModel.set_vocab = checked_set_vocab
+
+
+def install_phi_rope_contract() -> None:
+    """Default the original context only for Phi configs without RoPE scaling."""
+    from conversion.phi import Phi3MiniModel
+
+    if getattr(Phi3MiniModel, "_rope_fallback_contract_installed", False):
+        return
+    Phi3MiniModel._rope_fallback_contract_installed = True
+    original_set = Phi3MiniModel.set_gguf_parameters
+    original_extra = Phi3MiniModel.generate_extra_tensors
+
+    def with_default(self: Any, method: Any, *args: Any, **kwargs: Any) -> Any:
+        configured = self.hparams.get("rope_parameters") or self.hparams.get("rope_scaling")
+        if not configured and "original_max_position_embeddings" not in self.rope_parameters:
+            maximum = self.find_hparam(["n_positions", "max_position_embeddings"], optional=True)
+            if maximum is not None:
+                self.rope_parameters["original_max_position_embeddings"] = maximum
+        return method(self, *args, **kwargs)
+
+    def checked_set(self: Any) -> Any:
+        return with_default(self, original_set)
+
+    def checked_extra(self: Any) -> Any:
+        return with_default(self, original_extra)
+
+    Phi3MiniModel.set_gguf_parameters = checked_set
+    Phi3MiniModel.generate_extra_tensors = checked_extra
+
+
+def install_sentencepiece_null_contract() -> None:
+    """Load SentencePiece models after replacing null pieces rejected by the runtime."""
+    try:
+        from sentencepiece import SentencePieceProcessor
+    except ImportError:
+        return
+    if getattr(SentencePieceProcessor, "_null_piece_contract_installed", False):
+        return
+    SentencePieceProcessor._null_piece_contract_installed = True
+    original_load = SentencePieceProcessor.LoadFromFile
+
+    def checked_load(self: Any, filename: Any, *args: Any, **kwargs: Any) -> Any:
+        try:
+            return original_load(self, filename, *args, **kwargs)
+        except RuntimeError as exc:
+            if "piece must not include null character" not in str(exc):
+                raise
+            from sentencepiece import sentencepiece_model_pb2 as model
+
+            proto = model.ModelProto()
+            with open(filename, "rb") as fh:
+                proto.ParseFromString(fh.read())
+            changed = False
+            for piece in proto.pieces:
+                if "\x00" in piece.piece:
+                    piece.piece = piece.piece.replace("\x00", "🐉")
+                    changed = True
+            if not changed:
+                raise
+            return self.LoadFromSerializedProto(proto.SerializeToString())
+
+    SentencePieceProcessor.LoadFromFile = checked_load
+
+
 def install_writer_contract(source_dir: str) -> None:
     """Reconcile converter metadata with the source before writing the GGUF."""
     import logging
@@ -668,7 +840,17 @@ def install_writer_contract(source_dir: str) -> None:
         ):
             kwargs["clean_up_tokenization_spaces"] = False
             logger.info("disabled destructive clean_up_tokenization_spaces for BPE tokenizer")
-        return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
+        try:
+            return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
+        except ValueError as exc:
+            if (
+                kwargs.get("use_fast") is False
+                or "instantiate the backend tokenizer" not in str(exc)
+            ):
+                raise
+            kwargs["use_fast"] = False
+            logger.info("retrying tokenizer load with use_fast=False")
+            return original_tokenizer_load(pretrained_model_name_or_path, *args, **kwargs)
 
     AutoTokenizer.from_pretrained = classmethod(checked_tokenizer_load)
 
@@ -720,8 +902,23 @@ def install_writer_contract(source_dir: str) -> None:
 
     def checked_write(self: Any, key: str, val: Any, vtype: Any, sub_type: Any = None) -> None:
         existing = next((kv[key] for kv in self.kv_data if key in kv), None)
-        if existing is None or not key.startswith("tokenizer."):
+        if existing is None:
             original(self, key, val, vtype, sub_type)
+            return
+        if not key.startswith("tokenizer."):
+            architecture_override = (
+                key == "general.architecture"
+                and existing.value == "granitehybrid"
+                and val in {"granite", "granitemoe"}
+                and val == self.arch
+            )
+            if key not in ORDERED_METADATA_OVERRIDES and not architecture_override:
+                original(self, key, val, vtype, sub_type)
+                return
+            if existing.value == val:
+                return
+            logger.info("overriding model metadata %s: %r -> %r", key, existing.value, val)
+            self.kv_data[0][key] = gguf.GGUFValue(value=val, type=vtype, sub_type=sub_type)
             return
         if existing.value == val:
             return

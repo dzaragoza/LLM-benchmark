@@ -84,6 +84,9 @@ def main() -> None:
     _check_converter_arguments(sys.argv[1:])
     gguf_contract.install_writer_contract(source_dir)
     gguf_contract.install_tied_embedding_contract()
+    gguf_contract.install_fast_bpe_contract()
+    gguf_contract.install_phi_rope_contract()
+    gguf_contract.install_sentencepiece_null_contract()
     converter = ROOT / "llama.cpp" / "convert_hf_to_gguf.py"
     if not converter.is_file():
         raise SystemExit(f"pinned converter not found: {converter}")
