@@ -249,7 +249,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Llama-3.1-Tulu-3-8B | 1 | Q4_0 | k=q4_0 v=q4_0 | 15.1 |
 | Llama-3.1-Tulu-3-8B-DPO | 0 | Q4_0 | k=q4_0 v=q4_0 | 9.1 |
 | Llama-3.1-Tulu-3-8B-SFT | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Llama-3.1-Tulu-3-8B-SFT-no-persona-data | - | (not measured) | - | - |
+| Llama-3.1-Tulu-3-8B-SFT-no-persona-data | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.2 |
 | Llama-3.1-Tulu-3-8B-SFT-no-wildchat-data | - | (not measured) | - | - |
 | Llama-3.1-Tulu-3.1-8B | - | (not measured) | - | - |
 | Hermes-2-Pro-Llama-3-8B | - | (not measured) | - | - |
