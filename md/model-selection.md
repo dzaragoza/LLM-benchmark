@@ -46,8 +46,9 @@ is checked. Corrections welcome — this file is the single source of truth.
    support coding, tools, or RAG remain eligible; those capabilities alone
    are not specialisation.
 9. **Genuine trained checkpoint.** Exclude checkpoints created primarily as
-   software test fixtures, including random, tiny, or explicitly named test
-   checkpoints, rather than genuine model releases intended for evaluation.
+   software test fixtures, including random checkpoints, tiny test fixtures,
+   or checkpoints explicitly documented as tests, rather than genuine model
+   releases intended for evaluation.
    Check the repo documentation and weight metadata; do not infer this from a
    small parameter count or name alone.
 10. **Text-only checkpoint.** Exclude multimodal checkpoints whose required
