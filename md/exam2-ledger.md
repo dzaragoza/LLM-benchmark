@@ -143,7 +143,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SimpleSD-4B-instruct | 1 | Q4_0 | k=q4_0 v=q4_0 | 36.2 |
 | Qwen3-4B | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.0 |
 | Qwen3-4B-Instruct-2507 | 2 | Q4_0 | k=q4_0 v=q4_0 | 92.5 |
-| finetuned-reworded-Qwen3-4B-public | - | (not measured) | - | - |
+| finetuned-reworded-Qwen3-4B-public | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM3-4B | 1 | Q4_0 | k=q4_0 v=q4_0 | 11.5 |
 | Hunyuan-4B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3-4b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -156,7 +156,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Yi-1.5-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Yi-6B-Chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| deepseek-coder-6.7b-instruct | - | (not measured) | - | - |
+| deepseek-coder-6.7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-0424-Instruct-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-0424-SFT-hf | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.4 |
 | OLMo-7B-0724-Instruct-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
