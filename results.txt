@@ -5083,3 +5083,178 @@ idempotent and will resume from this phase.
   [2] quantizing tiny-aya-fire-f16.gguf -> Q4_0 (output hidden; shown on error)
   [file] Q4_0: deleted (the run complete)
 .
+===== 2027-01-02T11:07:33 | full_benchmark.py --task exam2 =====
+  [file] tiny-aya-fire-f16.gguf: deleted (the family complete)
+ [exam2] tiny-aya-global Q4_0 (pair 109 of 256)  [acquire] tiny-aya-global Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for CohereLabs/tiny-aya-global ...
+  [hub] 18 files listed
+  [1] downloading safetensors from CohereLabs/tiny-aya-global (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+  tiny-aya-global Q4_0: build_crashed - [contract:post:convert.smoke_stop] VIOLATED: expected finish_reason 'stop', got 'length'; see models/tiny-aya-global/contract-F16.log
+. [exam2] tiny-aya-water Q4_0 (pair 110 of 256)  [acquire] tiny-aya-water Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for CohereLabs/tiny-aya-water ...
+  [hub] 15 files listed
+  [1] downloading safetensors from CohereLabs/tiny-aya-water (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+  tiny-aya-water Q4_0: build_crashed - [contract:post:convert.smoke_stop] VIOLATED: expected finish_reason 'stop', got 'length'; see models/tiny-aya-water/contract-F16.log
+. [exam2] tiny-aya-en-thinker Q4_0 (pair 111 of 256)  [acquire] tiny-aya-en-thinker Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for CohereLabs/tiny-aya-en-thinker ...
+  [hub] 13 files listed
+  [1] downloading safetensors from CohereLabs/tiny-aya-en-thinker (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+
+--- output of the failed safetensors -> f16 conversion (full log: models/tiny-aya-en-thinker/convert-f16.log) ---
+INFO:hf-to-gguf:Loading model: safetensors-source
+INFO:hf-to-gguf:Model architecture: Cohere2ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-000.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-001.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-002.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-003.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:token_embd.weight,         torch.bfloat16 --> F16, shape = {2048, 262144}
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 94, in main
+    runpy.run_path(str(converter), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 356, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 350, in main
+    model_instance.write()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1809, in write
+    self.prepare_tensors()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 672, in checked_prepare
+    result = original_prepare(self, *args, **kwargs)
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1663, in prepare_tensors
+    for new_name, data_torch in (self.modify_tensors(data_torch, name, bid)):
+                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/command_r.py", line 57, in modify_tensors
+    if torch.any(data_torch != 0):
+       ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/lazy.py", line 40, in wrapped_special_op
+    return type(self)._wrap_fn(
+           ~~~~~~~~~~~~~~~~~~~~
+        getattr(type(self)._tensor_type, op_name),
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        meta_noop=meta_noop,
+        ~~~~~~~~~~~~~~~~~~~~
+    )(self, *args, **kwargs)
+    ~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/lazy.py", line 126, in wrapped_fn
+    res = fn(*meta_args, **kwargs)
+  File "/home/daniela/LLM-benchmark/.venv/lib64/python3.13/site-packages/torch/_tensor.py", line 1195, in __len__
+    raise TypeError("len() of a 0-d tensor")
+TypeError: len() of a 0-d tensor
+
+--- end of tool output ---
+
+============================================================
+PHASE 2 FAILED at Q4_0: f16 conversion failed (full log: models/tiny-aya-en-thinker/convert-f16.log)
+Possible causes and fixes:
+  - converter deps: pip install -r requirements.txt (needs transformers, torch, gguf, sentencepiece, protobuf)
+  - pinned converter missing: ./llama.cpp must be the matching checkout
+  - quantizer missing: place the b13865 build at ./llama-b13865/
+  - RAM/disk: f16 conversion needs several GB of each
+  - disk space: free some (the f16 gguf is written next to its source; both live together until the verified delete)
+  - GGUF contract: fix the converter special-token metadata, then delete the invalid GGUF and its .contract-v*.json sidecar before rerunning
+Fix the cause, then RERUN THE SAME COMMAND: the script is
+idempotent and will resume from this phase.
+============================================================
+. [exam2] tiny-aya-l2-thinker Q4_0 (pair 112 of 256)  [acquire] tiny-aya-l2-thinker Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for CohereLabs/tiny-aya-l2-thinker ...
+  [hub] 13 files listed
+  [1] downloading safetensors from CohereLabs/tiny-aya-l2-thinker (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+
+--- output of the failed safetensors -> f16 conversion (full log: models/tiny-aya-l2-thinker/convert-f16.log) ---
+INFO:hf-to-gguf:Loading model: safetensors-source
+INFO:hf-to-gguf:Model architecture: Cohere2ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-000.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-001.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-002.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'worker-000-003.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:token_embd.weight,         torch.bfloat16 --> F16, shape = {2048, 262144}
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 94, in main
+    runpy.run_path(str(converter), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 356, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/convert_hf_to_gguf.py", line 350, in main
+    model_instance.write()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1809, in write
+    self.prepare_tensors()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 672, in checked_prepare
+    result = original_prepare(self, *args, **kwargs)
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/base.py", line 1663, in prepare_tensors
+    for new_name, data_torch in (self.modify_tensors(data_torch, name, bid)):
+                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/conversion/command_r.py", line 57, in modify_tensors
+    if torch.any(data_torch != 0):
+       ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/lazy.py", line 40, in wrapped_special_op
+    return type(self)._wrap_fn(
+           ~~~~~~~~~~~~~~~~~~~~
+        getattr(type(self)._tensor_type, op_name),
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        meta_noop=meta_noop,
+        ~~~~~~~~~~~~~~~~~~~~
+    )(self, *args, **kwargs)
+    ~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/llama.cpp/gguf-py/gguf/lazy.py", line 126, in wrapped_fn
+    res = fn(*meta_args, **kwargs)
+  File "/home/daniela/LLM-benchmark/.venv/lib64/python3.13/site-packages/torch/_tensor.py", line 1195, in __len__
+    raise TypeError("len() of a 0-d tensor")
+TypeError: len() of a 0-d tensor
+
+--- end of tool output ---
+
+============================================================
+PHASE 2 FAILED at Q4_0: f16 conversion failed (full log: models/tiny-aya-l2-thinker/convert-f16.log)
+Possible causes and fixes:
+  - converter deps: pip install -r requirements.txt (needs transformers, torch, gguf, sentencepiece, protobuf)
+  - pinned converter missing: ./llama.cpp must be the matching checkout
+  - quantizer missing: place the b13865 build at ./llama-b13865/
+  - RAM/disk: f16 conversion needs several GB of each
+  - disk space: free some (the f16 gguf is written next to its source; both live together until the verified delete)
+  - GGUF contract: fix the converter special-token metadata, then delete the invalid GGUF and its .contract-v*.json sidecar before rerunning
+Fix the cause, then RERUN THE SAME COMMAND: the script is
+idempotent and will resume from this phase.
+============================================================
+.112 [exam2] granite-3.0-3b-a800m-instruct Q4_0 (pair 113 of 256)[exam2] granite-3.0-3b-a800m-instruct Q4_0: candidate settled from history - skip
+. [exam2] granite-4.0-micro Q4_0 (pair 114 of 256)[exam2] granite-4.0-micro Q4_0: candidate settled from history - skip
+. [exam2] granite-4.1-3b Q4_0 (pair 115 of 256)[exam2] granite-4.1-3b Q4_0: candidate settled from history - skip
+. [exam2] granite-4.1-3b-llmon-preview Q4_0 (pair 116 of 256)[exam2] granite-4.1-3b-llmon-preview Q4_0: candidate settled from history - skip
+. [exam2] granite-4.2-3b Q4_0 (pair 117 of 256)[exam2] granite-4.2-3b Q4_0: candidate settled from history - skip
+. [exam2] Phi-tiny-MoE-instruct Q4_0 (pair 118 of 256)[exam2] Phi-tiny-MoE-instruct Q4_0: candidate settled from history - skip
+. [exam2] phi-3-mini-128k-instruct Q4_0 (pair 119 of 256)  [acquire] phi-3-mini-128k-instruct Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for microsoft/Phi-3-mini-128k-instruct ...
+  [hub] 20 files listed
+  [1] downloading safetensors from microsoft/Phi-3-mini-128k-instruct (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+  [2] safetensors-source deleted (the f16 is the quant source from here)
+  [2] quantizing phi-3-mini-128k-instruct-f16.gguf -> Q4_0 (output hidden; shown on error)
+  [file] Q4_0: deleted (the run complete)
+.119
