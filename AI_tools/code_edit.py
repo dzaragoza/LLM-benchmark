@@ -129,6 +129,7 @@ __all__ = [
     "edit_json",
     "edit_many",
     "delete_file",
+    "delete_many",
     "preview",
     "preview_many",
     "write",
@@ -434,6 +435,58 @@ def delete_file(path: str) -> None:
         "delete_file.absent",
         not os.path.lexists(path),
         f"the delete target {path!r} still exists",
+    )
+
+
+def delete_many(paths: Sequence[str]) -> None:
+    """Delete a preflighted batch, syncing each parent directory once.
+
+    Every target is validated before the first unlink. An unlink or fsync
+    failure can leave a partially deleted batch; the error is never hidden.
+    """
+    _contract(
+        "pre", "delete_many.paths_nonempty", bool(paths), "at least one path is required"
+    )
+    unique_paths: list[str] = []
+    seen: set[str] = set()
+    for path in paths:
+        identity = os.path.realpath(path)
+        _contract(
+            "pre",
+            "delete_many.unique_paths",
+            identity not in seen,
+            f"duplicate delete path: {path}",
+        )
+        seen.add(identity)
+        unique_paths.append(path)
+    for path in unique_paths:
+        _contract(
+            "pre",
+            "delete_many.target_exists",
+            os.path.isfile(path),
+            f"the delete target {path!r} does not exist",
+        )
+        if path.lower().endswith(".json"):
+            with open(path, encoding="utf-8") as f:
+                json.load(f)
+    parents = sorted(
+        {os.path.dirname(os.path.abspath(path)) or "." for path in unique_paths}
+    )
+    try:
+        for path in unique_paths:
+            os.unlink(path)
+    finally:
+        for directory in parents:
+            dir_fd = os.open(directory, os.O_RDONLY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+    _contract(
+        "post",
+        "delete_many.absent",
+        all(not os.path.lexists(path) for path in unique_paths),
+        "at least one delete target still exists",
     )
 
 
