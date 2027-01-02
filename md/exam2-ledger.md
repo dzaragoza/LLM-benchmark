@@ -168,7 +168,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Yi-6B-Chat-8bits | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-2-7b-chat-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| CodeLlama-7b-Instruct-hf | - | (not measured) | - | - |
+| CodeLlama-7b-Instruct-hf | 1 | Q4_0 | k=q4_0 v=q4_0 | 47.8 |
 | deepseek-coder-6.7b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-0424-Instruct-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-0424-SFT-hf | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.4 |
