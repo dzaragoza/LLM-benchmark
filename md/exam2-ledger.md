@@ -115,7 +115,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-2-2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.0-2b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LFM2.5-2.6B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| MiniCPM-2B-dpo-bf16-llama-format | - | (not measured) | - | - |
+| MiniCPM-2B-dpo-bf16-llama-format | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM-2B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | AI21-Jamba2-3B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM3-3B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
