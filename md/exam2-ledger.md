@@ -210,7 +210,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Falcon3-7B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 12.3 |
 | Hunyuan-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Infinity-Instruct-3M-0625-Qwen2-7B | - | (not measured) | - | - |
+| Infinity-Instruct-3M-0625-Qwen2-7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | ELYZA-Shortcut-1.0-Qwen-7B | - | (not measured) | - | - |
 | HARC-Qwen2.5-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | AceInstruct-7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
