@@ -247,7 +247,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Llama3-ChatQA-1.5-8B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | kanana-1.5-8b-instruct-2505 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Llama-3.1-Tulu-3-8B | 1 | Q4_0 | k=q4_0 v=q4_0 | 15.1 |
-| Llama-3.1-Tulu-3-8B-DPO | - | (not measured) | - | - |
+| Llama-3.1-Tulu-3-8B-DPO | 0 | Q4_0 | k=q4_0 v=q4_0 | 9.1 |
 | Llama-3.1-Tulu-3-8B-SFT | - | (not measured) | - | - |
 | Llama-3.1-Tulu-3-8B-SFT-no-persona-data | - | (not measured) | - | - |
 | Llama-3.1-Tulu-3-8B-SFT-no-wildchat-data | - | (not measured) | - | - |
