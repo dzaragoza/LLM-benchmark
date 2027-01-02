@@ -106,7 +106,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | kanana-nano-2.1b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen3.5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 2.9 |
 | kanana-1.5-2.1b-instruct-2505 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| gemma-1.1-2b-it | - | (not measured) | - | - |
+| gemma-1.1-2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-2b-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM5-2B | 0 | Q4_0 | k=q4_0 v=q4_0 | 7.1 |
 | MiniCPM5-2B-SFT | 0 | Q4_0 | k=q4_0 v=q4_0 | 6.1 |
