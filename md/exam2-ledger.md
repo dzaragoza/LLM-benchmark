@@ -65,7 +65,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Llama-3.2-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.0-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-3.1-1b-a400m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| deepseek-coder-1.3b-instruct | - | (not measured) | - | - |
+| deepseek-coder-1.3b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-1b-fc-r | 1 | Q4_0 | k=q4_0 v=q4_0 | 3.7 |
 | MiniCPM-S-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | MiniCPM-1B-sft | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -82,7 +82,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | stablelm-2-1_6b-chat | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | stablelm-2-zephyr-1_6b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon3-1B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM2-1.7B-magpie-ultra-v0.1-attribution | - | (not measured) | - | - |
+| SmolLM2-1.7B-magpie-ultra-v0.1-attribution | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v0.1-attribution-lowest | - | (not measured) | - | - |
 | SmolLM2-1.7B-magpie-ultra-v0.1-classification | - | (not measured) | - | - |
 | SmolLM2-1.7B-magpie-ultra-v0.1-random | - | (not measured) | - | - |
