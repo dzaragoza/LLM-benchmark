@@ -150,6 +150,6 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen2-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2.5-Coder-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| Phi-mini-MoE-instruct | - | (not measured) | - | - |
-| Qwen1.5-7B-Chat | - | (not measured) | - | - |
+| Phi-mini-MoE-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
+| Qwen1.5-7B-Chat | 1 | Q4_0 | k=q4_0 v=q4_0 | 14.6 |
 | internlm2-chat-7b | - | (not measured) | - | - |
