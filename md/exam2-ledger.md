@@ -239,7 +239,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hermes-3-Llama-3.1-8B | 0 | Q4_0 | k=q4_0 v=q4_0 | 21.0 |
 | Llama-3.1-Nemotron-Nano-8B-v1 | 0 | Q4_0 | k=q4_0 v=q4_0 | 11.7 |
 | openchat-3.6-8b-20240522 | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.2 |
-| llama-3-youko-8b-instruct | - | (not measured) | - | - |
+| llama-3-youko-8b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LLaMA-3-8B-SFR-Iterative-DPO-Concise-R | - | (not measured) | - | - |
 | LLaMA-3-8B-SFR-Iterative-DPO-R | - | (not measured) | - | - |
 | LLaMA-3-8B-SFR-SFT-R | - | (not measured) | - | - |
