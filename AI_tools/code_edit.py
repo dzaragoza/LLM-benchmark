@@ -1,4 +1,4 @@
-"""code_edit.py - deterministic single-file code edits for the agent
+"""code_edit.py - deterministic transactional code edits for the agent
 (session 34, addendum 20).
 
 THE PROBLEM IT SOLVES: conversational editing (heredocs, hand-typed
@@ -20,7 +20,8 @@ USAGE
       ("replace_all", old, new),         # every occurrence
       ("replace_n", old, new, 1),        # occurrence k of old (1-based), for dupes
       ("replace_regex", pattern, new),   # re.sub, count=1; pattern must match once
-      ("replace_regex_all", pattern, new),  # re.sub, all matches (>=1 required)
+      ("replace_regex_all", pattern, new[, expected_count]),  # all matches;
+                                           # optional exact match count
       ("replace_region", start, end, new),  # replace text BETWEEN two unique anchors (exclusive)
       ("sort_table", key_col[, numeric[, reverse]]),  # stable-sort THE markdown
                                            # table's data rows by a 1-based column;
@@ -29,6 +30,14 @@ USAGE
                                            # a numbers column is refused, never silent;
                                            # header/separator/prose preserved; exactly
                                            # one table per call
+      ("sort_table_by", [(2, "number"), (5, "casefold"), (1, "text")]),
+                                           # typed multi-key stable sort; optional reverse
+                                           # and 0-based table_index for multi-table files
+      ("upsert_table_row", 1, "model", new_row,
+       [(2, "number"), (5, "casefold"), (1, "text")]),
+                                           # replace one keyed row or insert at its sorted
+                                           # position without mass-sorting existing rows;
+                                           # optional final 0-based table_index
       ("insert_before", anchor, new),
       ("insert_after", anchor, new),
       ("delete", old),
@@ -50,6 +59,15 @@ USAGE
                                               # refused, never silently absorbed
   # -> None on success; raises CodeEditError with file state on failure.
 
+MULTI-FILE TRANSACTIONS AND INVARIANTS
+  code_edit.preview_many([(path_a, text_blocks), (path_b, json_ops)])
+  code_edit.edit_many([...], invariants=[check_outputs])
+  # Every file is preflighted before the first write. JSON paths take
+  # edit_json ops; other paths take text blocks. preview_many writes nothing.
+  # Invariants receive a read-only {path: staged_content} mapping and must
+  # raise on violation. Write/read-back failure restores original contents;
+  # each file is crash-atomic, but the whole set is not globally crash-atomic.
+
 DESIGN RULES
   - edits apply in order; each block is verified against the CURRENT
     buffer (so a later block can rely on an earlier one)
@@ -57,9 +75,14 @@ DESIGN RULES
     AND its directory, so the change survives a hard crash
   - after writing, the file is RE-READ and every block re-verified -
     what the disk says is what the caller gets
+  - edit_many preflights every file and invariant before writing; a
+    write/read-back failure restores attempted files to their originals
+  - invariant hooks run against staged content before writing; check,
+    preview, and preview_many run the same hooks without writing
   - no fuzzy matching: the caller states exactly what to change;
-    ambiguity is a hard error. replace_regex is the one escape hatch
-    (re.sub with count=1; the pattern must match exactly once)
+    ambiguity is a hard error. Regex blocks are the escape hatches:
+    replace_regex must match once; replace_regex_all also accepts an
+    optional exact expected_count
   - DELIMITER BALANCE: after applying all blocks, the tool checks that
     the edit did not unbalance the file's quotes, brackets, braces or
     parens (per line for most files; the whole buffer for minified or
@@ -79,7 +102,8 @@ import os
 import re
 import sys
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
+from types import MappingProxyType
 from typing import Any
 
 __all__ = [
@@ -89,6 +113,7 @@ __all__ = [
     "edit_many",
     "delete_file",
     "preview",
+    "preview_many",
     "write",
     "apply_patch_blocks",
     "safe_append",
@@ -411,86 +436,128 @@ def safe_append(path: str, addition: str) -> str:
     return f"appended {n} line(s) to {path}"
 
 
-def edit_many(edits: Sequence[tuple[str, Sequence[tuple]]]) -> None:
-    """Apply one edit() per file as ONE cross-file transaction: every
-    file's blocks are verified FIRST; a failure anywhere touches
-    NOTHING (the whole set rolls back to git - no half-edited sets).
-    edits: [(path, blocks), ...] - paths must be unique."""
+def _run_invariants(
+    invariants: Sequence[Callable[[Mapping[str, str]], None]],
+    outputs: Mapping[str, str],
+) -> None:
+    """Run caller-supplied postconditions against staged file contents."""
+    for hook in invariants:
+        try:
+            hook(MappingProxyType(dict(outputs)))
+        except Exception as e:
+            name = getattr(hook, "__name__", repr(hook))
+            raise CodeEditError(f"invariant {name} failed: {e}") from e
+
+
+def _diff(path: str, src: str, out: str) -> str:
+    import difflib
+
+    return "".join(
+        difflib.unified_diff(
+            src.splitlines(keepends=True),
+            out.splitlines(keepends=True),
+            fromfile=path,
+            tofile=path + " (edited)",
+        )
+    )
+
+
+def _prepare_many(
+    edits: Sequence[tuple[str, Sequence[tuple]]],
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> list[tuple[str, str, str]]:
+    """Preflight every text/JSON edit and run cross-file invariants."""
+    if not edits:
+        raise CodeEditError("edit_many: at least one file is required")
     seen: set[str] = set()
     specs = []
     for path, blocks in edits:
-        if path in seen:
+        identity = os.path.realpath(path)
+        if identity in seen:
             raise CodeEditError(f"edit_many: duplicate path {path}")
-        seen.add(path)
-        with open(path, encoding="utf-8") as f:
-            src = f.read()
-        _verify_blocks(src, blocks)
-        out, regions = _apply(src, blocks)
-        _check_delimiters(src, out, path, regions)
-        _check_python_syntax(src, out, path)
-        _verify_result(out, blocks, path)
-        out = _fix_markdown(out, path)
-        _check_markdown(src, out, path)
+        seen.add(identity)
+        if path.lower().endswith(".json"):
+            src, out = _prepare_json(path, blocks)
+        else:
+            src, out = _prepare_text(path, blocks)
         specs.append((path, src, out))
-    for path, _src, out in specs:
-        _atomic_write_sync(path, out)
-        with open(path, encoding="utf-8") as f:
-            if f.read() != out:
-                raise CodeEditError(
-                    f"{path}: disk content diverged after write - the file may be corrupt; re-check"
-                )
+    _run_invariants(invariants, {path: out for path, _src, out in specs})
+    return specs
 
 
-def check(path: str, blocks: Sequence[tuple]) -> str:
-    """Pre-flight a block set WITHOUT writing (session 35, addendum 6):
-    runs every check edit() would run (verify, delimiters, result) and
-    returns the preview diff. A failing check raises CodeEditError with
-    the exact block and reason. Use this to validate blocks before
-    committing to the write."""
-    with open(path, encoding="utf-8") as f:
-        src = f.read()
-    blocks = [_normalize_block(tuple(b)) for b in blocks]
-    _verify_blocks(src, blocks)
-    out, regions = _apply(src, blocks)
-    _check_delimiters(src, out, path, regions)
-    _check_python_syntax(src, out, path)
-    _verify_result(out, blocks, path)
-    out = _fix_markdown(out, path)
-    _check_markdown(src, out, path)
-    import difflib
-
-    return "".join(
-        difflib.unified_diff(
-            src.splitlines(keepends=True),
-            out.splitlines(keepends=True),
-            fromfile=path,
-            tofile=path + " (edited)",
-        )
-    )
+def preview_many(
+    edits: Sequence[tuple[str, Sequence[tuple]]],
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> str:
+    """Return the combined unified diff without writing any file."""
+    return "".join(_diff(path, src, out) for path, src, out in _prepare_many(edits, invariants))
 
 
-def preview(path: str, blocks: Sequence[tuple]) -> str:
-    """The unified diff edit() would produce - verifies every block,
-    writes NOTHING. For eyeballing a change before committing to it."""
-    import difflib
+def edit_many(
+    edits: Sequence[tuple[str, Sequence[tuple]]],
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> None:
+    """Apply mixed text/JSON edits as one cross-file transaction.
 
-    with open(path, encoding="utf-8") as f:
-        src = f.read()
-    _verify_blocks(src, blocks)
-    out, regions = _apply(src, blocks)
-    _check_delimiters(src, out, path, regions)
-    _check_python_syntax(src, out, path)
-    _verify_result(out, blocks, path)
-    out = _fix_markdown(out, path)
-    _check_markdown(src, out, path)
-    return "".join(
-        difflib.unified_diff(
-            src.splitlines(keepends=True),
-            out.splitlines(keepends=True),
-            fromfile=path,
-            tofile=path + " (edited)",
-        )
-    )
+    Every file is preflighted and every invariant passes before the first
+    write. JSON paths take edit_json ops; other paths take text blocks. If
+    a write or read-back fails, already-attempted files are restored to
+    their original contents in reverse order. Each file remains crash-
+    atomic; the set is not claimed to be globally crash-atomic. Invariants
+    receive a read-only mapping of every staged output before the first write.
+    """
+    specs = _prepare_many(edits, invariants)
+    originals = {path: src for path, src, _out in specs}
+    attempted: list[str] = []
+    try:
+        for path, _src, out in specs:
+            attempted.append(path)
+            _atomic_write_sync(path, out)
+            with open(path, encoding="utf-8") as f:
+                if f.read() != out:
+                    raise CodeEditError(
+                        f"{path}: disk content diverged after write - rolling back the set"
+                    )
+    except BaseException as error:
+        rollback_failures = []
+        for path in reversed(attempted):
+            try:
+                _atomic_write_sync(path, originals[path])
+                with open(path, encoding="utf-8") as f:
+                    if f.read() != originals[path]:
+                        raise CodeEditError("rollback read-back diverged")
+            except BaseException as rollback_error:
+                rollback_failures.append(f"{path}: {rollback_error}")
+        if rollback_failures:
+            raise CodeEditError(
+                f"edit_many failed: {error}; rollback failures: "
+                + "; ".join(rollback_failures)
+            ) from error
+        raise
+
+
+def check(
+    path: str,
+    blocks: Sequence[tuple],
+    repair: bool = False,
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> str:
+    """Run the complete edit preflight and invariants without writing."""
+    src, out = _prepare_text(path, blocks, repair)
+    _run_invariants(invariants, {path: out})
+    return _diff(path, src, out)
+
+
+def preview(
+    path: str,
+    blocks: Sequence[tuple],
+    repair: bool = False,
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> str:
+    """Return the unified diff from the complete preflight, without writing."""
+    src, out = _prepare_text(path, blocks, repair)
+    _run_invariants(invariants, {path: out})
+    return _diff(path, src, out)
 
 
 def apply_patch_blocks(path: str, blocks: Sequence[tuple]) -> None:
@@ -978,6 +1045,161 @@ def _sort_table(buf: str, key_col: int, numeric: bool, reverse: bool, i: int) ->
     return "\n".join(out)
 
 
+def _table_cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def _table_info(
+    buf: str, i: int, operation: str, table_index: int | None = None
+) -> tuple[list[str], int, int, int]:
+    lines = buf.split("\n")
+    tables = []
+    t = 0
+    while t < len(lines) - 1:
+        if (
+            lines[t].startswith("|")
+            and lines[t + 1].startswith("|")
+            and set(lines[t + 1].replace("|", "").replace(" ", "")) <= {"-"}
+            and lines[t + 1].count("-") >= 2
+        ):
+            start = t
+            t += 2
+            while t < len(lines) and lines[t].startswith("|"):
+                t += 1
+            tables.append((start, t))
+        else:
+            t += 1
+    if table_index is not None:
+        if (
+            not isinstance(table_index, int)
+            or isinstance(table_index, bool)
+            or not 0 <= table_index < len(tables)
+        ):
+            raise CodeEditError(
+                f"block {i}: {operation} table_index {table_index!r} is out of range "
+                f"for {len(tables)} tables"
+            )
+        start, end = tables[table_index]
+    else:
+        if len(tables) != 1:
+            raise CodeEditError(
+                f"block {i}: {operation} found {len(tables)} tables - exactly one must be "
+                "present unless table_index is supplied"
+            )
+        start, end = tables[0]
+    return lines, start, end, len(_table_cells(lines[start]))
+
+
+def _table_row_cells(line: str, nhead: int, i: int, operation: str) -> list[str]:
+    parts = _table_cells(line)
+    if len(parts) != nhead:
+        raise CodeEditError(
+            f"block {i}: {operation} row has {len(parts)} cells, the header has {nhead}"
+        )
+    return parts
+
+
+def _parse_sort_specs(specs: Sequence[tuple], nhead: int, i: int, operation: str) -> list[tuple]:
+    if isinstance(specs, (str, bytes)) or not isinstance(specs, Sequence) or not specs:
+        raise CodeEditError(f"block {i}: {operation} needs a non-empty sequence of (column, kind) keys")
+    parsed = []
+    for spec in specs:
+        if isinstance(spec, (str, bytes)) or not isinstance(spec, Sequence) or len(spec) != 2:
+            raise CodeEditError(f"block {i}: {operation} key {spec!r} must be (column, kind)")
+        col, kind = spec
+        if not isinstance(col, int) or isinstance(col, bool) or not 1 <= col <= nhead:
+            raise CodeEditError(f"block {i}: {operation} key column {col!r} is out of range")
+        if kind not in ("number", "text", "casefold"):
+            raise CodeEditError(f"block {i}: {operation} unknown key kind {kind!r}")
+        parsed.append((col, kind))
+    return parsed
+
+
+def _table_key(parts: list[str], spec: tuple, i: int, operation: str) -> Any:
+    col, kind = spec
+    value = parts[col - 1]
+    if kind == "casefold":
+        return value.casefold()
+    if kind == "text":
+        return value
+    try:
+        return float(value.replace(",", ""))
+    except ValueError as e:
+        raise CodeEditError(
+            f"block {i}: {operation} numeric key {value!r} does not parse as a number"
+        ) from e
+
+
+def _sort_table_by(
+    buf: str,
+    specs: Sequence[tuple],
+    reverse: bool,
+    i: int,
+    table_index: int | None = None,
+) -> str:
+    """Stable-sort one table by typed multi-column keys."""
+    operation = "sort_table_by"
+    lines, start, end, nhead = _table_info(buf, i, operation, table_index)
+    parsed = _parse_sort_specs(specs, nhead, i, operation)
+
+    def key(line: str) -> tuple:
+        parts = _table_row_cells(line, nhead, i, operation)
+        return tuple(_table_key(parts, spec, i, operation) for spec in parsed)
+
+    data = sorted(lines[start + 2 : end], key=key, reverse=reverse)
+    return "\n".join(lines[: start + 2] + data + lines[end:])
+
+
+def _upsert_table_row(
+    buf: str,
+    key_col: int,
+    key: Any,
+    new_row: str,
+    specs: Sequence[tuple] | None,
+    i: int,
+    table_index: int | None = None,
+) -> str:
+    """Replace one keyed row or insert without re-sorting existing rows."""
+    operation = "upsert_table_row"
+    lines, start, end, nhead = _table_info(buf, i, operation, table_index)
+    if not isinstance(key_col, int) or isinstance(key_col, bool) or not 1 <= key_col <= nhead:
+        raise CodeEditError(f"block {i}: upsert_table_row key column {key_col!r} is out of range")
+    if not isinstance(new_row, str) or not new_row.startswith("|") or "\n" in new_row or "\r" in new_row:
+        raise CodeEditError(
+            f"block {i}: upsert_table_row needs one complete table row without a trailing newline"
+        )
+    new_parts = _table_row_cells(new_row, nhead, i, operation)
+    key_text = str(key)
+    if new_parts[key_col - 1] != key_text:
+        raise CodeEditError(
+            f"block {i}: upsert_table_row key {key_text!r} does not match the new row's key cell"
+        )
+    data = lines[start + 2 : end]
+    matches = [
+        n for n, line in enumerate(data)
+        if _table_row_cells(line, nhead, i, operation)[key_col - 1] == key_text
+    ]
+    if len(matches) > 1:
+        raise CodeEditError(f"block {i}: upsert_table_row key {key_text!r} is not unique")
+    if matches:
+        lines[start + 2 + matches[0]] = new_row
+        return "\n".join(lines)
+    if specs is None:
+        lines.insert(end, new_row)
+        return "\n".join(lines)
+    parsed = _parse_sort_specs(specs, nhead, i, operation)
+    new_key = tuple(_table_key(new_parts, spec, i, operation) for spec in parsed)
+    position = end
+    for n, line in enumerate(data):
+        parts = _table_row_cells(line, nhead, i, operation)
+        existing_key = tuple(_table_key(parts, spec, i, operation) for spec in parsed)
+        if existing_key > new_key:
+            position = start + 2 + n
+            break
+    lines.insert(position, new_row)
+    return "\n".join(lines)
+
+
 # ======================================================================
 # SECTION 4: GENERAL TEXT
 # the line utilities, the block language (replace/insert/delete/
@@ -1139,6 +1361,8 @@ _KINDS = (
     "replace_regex_all",
     "replace_region",
     "sort_table",
+    "sort_table_by",
+    "upsert_table_row",
     "delete",
     "delete_lines",
     "insert_before",
@@ -1230,16 +1454,26 @@ def _verify_blocks(src: str, blocks: Sequence[tuple]) -> None:
                 raise CodeEditError(f"block {i}: bad regex {block[1]!r}: {e}") from e
             buf = re.sub(block[1], block[2], buf, count=1)
         elif kind == "replace_regex_all":
-            if len(block) != 3:
+            if len(block) not in (3, 4):
                 raise CodeEditError(
-                    f"block {i}: replace_regex_all needs (replace_regex_all, pattern, new)"
+                    f"block {i}: replace_regex_all needs "
+                    "(replace_regex_all, pattern, new[, expected_count])"
                 )
+            expected = block[3] if len(block) == 4 else None
+            if expected is not None and (
+                not isinstance(expected, int) or isinstance(expected, bool) or expected < 1
+            ):
+                raise CodeEditError(f"block {i}: replace_regex_all expected_count must be an int >= 1")
             try:
                 matches = len(re.findall(block[1], buf))
             except re.error as e:
                 raise CodeEditError(f"block {i}: bad regex {block[1]!r}: {e}") from e
             if matches == 0:
                 raise CodeEditError(f"block {i}: replace_regex_all pattern matched nothing")
+            if expected is not None and matches != expected:
+                raise CodeEditError(
+                    f"block {i}: replace_regex_all expected {expected} matches, found {matches}"
+                )
             buf = re.sub(block[1], block[2], buf)
         elif kind == "replace_region":
             if len(block) != 4:
@@ -1259,6 +1493,34 @@ def _verify_blocks(src: str, blocks: Sequence[tuple]) -> None:
             if not isinstance(key_col, int) or key_col < 1:
                 raise CodeEditError(f"block {i}: sort_table key_col must be a 1-based int >= 1")
             buf = _sort_table(buf, key_col, bool(numeric), bool(reverse), i)
+        elif kind == "sort_table_by":
+            if len(block) not in (2, 3, 4):
+                raise CodeEditError(
+                    f"block {i}: sort_table_by needs "
+                    "(sort_table_by, specs[, reverse[, table_index]])"
+                )
+            buf = _sort_table_by(
+                buf,
+                block[1],
+                bool(block[2]) if len(block) >= 3 else False,
+                i,
+                block[3] if len(block) == 4 else None,
+            )
+        elif kind == "upsert_table_row":
+            if len(block) not in (4, 5, 6):
+                raise CodeEditError(
+                    f"block {i}: upsert_table_row needs "
+                    "(upsert_table_row, key_col, key, new_row[, sort_specs[, table_index]])"
+                )
+            buf = _upsert_table_row(
+                buf,
+                block[1],
+                block[2],
+                block[3],
+                block[4] if len(block) >= 5 else None,
+                i,
+                block[5] if len(block) == 6 else None,
+            )
         elif kind == "set_lines":
             if len(block) != 4:
                 raise CodeEditError(f"block {i}: set_lines needs (set_lines, first, last, new)")
@@ -1348,6 +1610,24 @@ def _apply(src: str, blocks: Sequence[tuple]) -> tuple[str, list[tuple[str, str]
             numeric = block[2] if len(block) >= 3 else True
             reverse = block[3] if len(block) >= 4 else False
             buf = _sort_table(buf, key_col, bool(numeric), bool(reverse), 0)
+        elif kind == "sort_table_by":
+            buf = _sort_table_by(
+                buf,
+                block[1],
+                bool(block[2]) if len(block) >= 3 else False,
+                0,
+                block[3] if len(block) == 4 else None,
+            )
+        elif kind == "upsert_table_row":
+            buf = _upsert_table_row(
+                buf,
+                block[1],
+                block[2],
+                block[3],
+                block[4] if len(block) >= 5 else None,
+                0,
+                block[5] if len(block) == 6 else None,
+            )
         elif kind == "set_lines":
             lines, trailing = _lines_of(buf)
             buf = _join(lines[: block[1] - 1] + _as_lines(block[3]) + lines[block[2] :], trailing)
@@ -1408,20 +1688,27 @@ def edit(
     path: str,
     blocks: Sequence[tuple],
     repair: bool = False,
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
 ) -> None:
-    """Apply edit blocks to a file as one verified transaction.
+    """Apply text blocks and staged invariants as one transaction.
 
-    Raises CodeEditError (file untouched) when any block cannot be
-    verified against the current content.
-
-    THE STRUCTURED-FILE RULE: .json and .csv files are ALWAYS
-    modified via their modules (edit_json for json; the csv module
-    by hand), never raw text - a raw edit risks corruption the
-    module round-trips make impossible. THE ONLY EXCEPTION: the
-    file is DAMAGED and the edit REPAIRS it - pass repair=True to
-    acknowledge (the corrupt-state repair precedent).
+    JSON and CSV still require their structured editors. Invariants receive
+    a read-only `{path: staged_content}` mapping before the first write.
+    Raw JSON/CSV text edits remain forbidden unless repair=True.
     """
-    # PRE: the target exists and the blocks are non-empty
+    _src, out = _prepare_text(path, blocks, repair)
+    _run_invariants(invariants, {path: out})
+    _atomic_write_sync(path, out)
+    with open(path, encoding="utf-8") as f:
+        now = f.read()
+    if now != out:
+        raise CodeEditError(
+            f"{path}: disk content diverged after write - the file may be corrupt; re-check"
+        )
+
+
+def _prepare_text(path: str, blocks: Sequence[tuple], repair: bool = False) -> tuple[str, str]:
+    """Run every text gate and return the original and staged contents."""
     _contract(
         "pre",
         "edit.target_exists",
@@ -1438,26 +1725,10 @@ def edit(
     _check_delimiters(src, out, path, regions)
     _check_python_syntax(src, out, path)
     _check_replacement_seam(out, path)
-    # verify every post-condition against the IN-MEMORY result BEFORE
-    # touching disk (session 35, addendum 4: these checks used to run
-    # after the write, so a failed verify left the file MODIFIED and
-    # broke the file-untouched contract). They are all deterministic
-    # against out, so they belong here.
     _verify_result(out, blocks, path)
-    # the md auto-fixer runs AFTER the verify (addendum 17): the
-    # post-conditions check the RAW inserted text, then the fixer
-    # normalizes the mechanical whitespace (blank lines around
-    # tables, the trailing newline) - a fixer pass may legitimately
-    # reflow what a block inserted.
     out = _fix_markdown(out, path)
     _check_markdown(src, out, path)
-    _atomic_write_sync(path, out)
-    with open(path, encoding="utf-8") as f:
-        now = f.read()
-    if now != out:
-        raise CodeEditError(
-            f"{path}: disk content diverged after write - the file may be corrupt; re-check"
-        )
+    return src, out
 
 
 def _verify_result(out: str, blocks: Sequence[tuple], path: str) -> None:
@@ -1496,6 +1767,8 @@ def _verify_result(out: str, blocks: Sequence[tuple], path: str) -> None:
             raise CodeEditError(
                 f"{path}: block {i} verify failed (deleted text still in the result)"
             )
+        if kind == "upsert_table_row" and block[3] not in out:
+            raise CodeEditError(f"{path}: block {i} verify failed (upserted row not in the result)")
         if kind == "replace_regex" and "\\" not in block[2]:
             if block[2] not in out:
                 raise CodeEditError(
@@ -1564,8 +1837,8 @@ def src_count(path: str, text: str) -> int:
 # ======================================================================
 
 
-def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
-    """Structured JSON edits as one verified transaction (the registry
+def _prepare_json(path: str, ops: Sequence[tuple]) -> tuple[str, str]:  # noqa: C901
+    """Prepare structured JSON edits as one verified transaction (the registry
     incident: json.load + dict surgery + json.dump as an ad-hoc script
     had NO verification - a typo'd key silently created a new entry,
     a wrong path corrupted the tree). ops apply in order against the
@@ -1584,10 +1857,10 @@ def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
 
     The result must re-parse as JSON and every op's effect is verified
     post-apply (a "set" reads back the value; a "delete" reads back
-    absent) - only then the atomic synced write, then the on-disk
-    re-read comparison. Formatting: indent=1, keep the file's existing
-    style otherwise (sorted keys are NOT imposed - insertion order is
-    the document's own business)."""
+    absent). The caller writes the returned staged text through the
+    atomic synced write and on-disk re-read comparison. Formatting:
+    indent=1, keep the file's existing style otherwise (sorted keys are
+    NOT imposed - insertion order is the document's own business)."""
     src = open(path, encoding="utf-8").read()
     try:
         doc = json.loads(src)
@@ -1702,6 +1975,17 @@ def edit_json(path: str, ops: Sequence[tuple]) -> None:  # noqa: C901
             raise CodeEditError(f"{path}: op {i} verify failed (path not in result)") from e
         if op[0] == "set" and node != op[2]:
             raise CodeEditError(f"{path}: op {i} verify failed (value mismatch after write)")
+    return src, out
+
+
+def edit_json(
+    path: str,
+    ops: Sequence[tuple],
+    invariants: Sequence[Callable[[Mapping[str, str]], None]] = (),
+) -> None:
+    """Apply JSON ops and staged invariants as one atomic transaction."""
+    _src, out = _prepare_json(path, ops)
+    _run_invariants(invariants, {path: out})
     _atomic_write_sync(path, out)
     with open(path, encoding="utf-8") as f:
         if f.read() != out:
