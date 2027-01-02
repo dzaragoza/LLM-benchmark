@@ -131,7 +131,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | granite-3.0-3b-a800m-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-micro | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.1-3b | 0 | Q4_0 | k=q4_0 v=q4_0 | 9.4 |
-| granite-4.1-3b-llmon-preview | - | (not measured) | - | - |
+| granite-4.1-3b-llmon-preview | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.2-3b | 0 | Q4_0 | k=q4_0 v=q4_0 | 4.3 |
 | Phi-tiny-MoE-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Phi-3-mini-4k-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -140,7 +140,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Ministral-3-3B-Instruct-2512 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen1.5-4B-Chat | 0 | Q4_0 | k=q4_0 v=q4_0 | 4.2 |
 | NVIDIA-Nemotron-3-Nano-4B-BF16 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SimpleSD-4B-instruct | - | (not measured) | - | - |
+| SimpleSD-4B-instruct | 1 | Q4_0 | k=q4_0 v=q4_0 | 36.2 |
 | Qwen3-4B | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.0 |
 | Qwen3-4B-Instruct-2507 | 2 | Q4_0 | k=q4_0 v=q4_0 | 92.5 |
 | finetuned-reworded-Qwen3-4B-public | - | (not measured) | - | - |
