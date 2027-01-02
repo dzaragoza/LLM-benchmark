@@ -88,7 +88,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM2-1.7B-magpie-ultra-v0.1-random | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v1.0-attribution | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM2-1.7B-magpie-ultra-v1.0-classification | - | (not measured) | - | - |
+| SmolLM2-1.7B-magpie-ultra-v1.0-classification | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v1.0-random | - | (not measured) | - | - |
 | SmolLM-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
@@ -276,8 +276,8 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Qwen1.5-MoE-A2.7B-Chat | - | (not measured) | - | - |
 | phi-4 | - | (not measured) | - | - |
 | JanusCoder-14B | - | (not measured) | - | - |
+| Hermes-4-14B | - | (not measured) | - | - |
 | Qwen3-14B | - | (not measured) | - | - |
 | Qwen2.5-14B-Instruct | - | (not measured) | - | - |
 | Qwen2.5-Coder-14B-Instruct | - | (not measured) | - | - |
 | kanana-1.5-15.7b-a3b-instruct | - | (not measured) | - | - |
-| starcoder2-15b-instruct-v0.1 | - | (not measured) | - | - |
