@@ -146,7 +146,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Hunyuan-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | HARC-Qwen2.5-7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| AceInstruct-7B | - | (not measured) | - | - |
+| AceInstruct-7B | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Qwen2-7B-Instruct | - | (not measured) | - | - |
 | Qwen2.5-7B-Instruct | - | (not measured) | - | - |
 | Qwen2.5-Coder-7B-Instruct | - | (not measured) | - | - |
