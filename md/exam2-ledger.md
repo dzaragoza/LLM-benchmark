@@ -176,9 +176,9 @@ LEVEL, so a multi-level pass can total well over 128s)
 | OLMo-7B-0724-SFT-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-Instruct-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMo-7B-SFT-hf | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| deepseek-coder-7b-instruct-v1.5 | - | (not measured) | - | - |
+| deepseek-coder-7b-instruct-v1.5 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-7b-fc-r | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.3 |
-| OLMoE-1B-7B-0125-DPO | - | (not measured) | - | - |
+| OLMoE-1B-7B-0125-DPO | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMoE-1B-7B-0125-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMoE-1B-7B-0924-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | OLMoE-1B-7B-0924-SFT | - | (not measured) | - | - |
