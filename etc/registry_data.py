@@ -273,18 +273,18 @@ ROSTER = {
     "Yi-Coder-9B-Chat": "01-ai/Yi-Coder-9B-Chat",
     "Infinity-Instruct-3M-0625-Yi-1.5-9B": "BAAI/Infinity-Instruct-3M-0625-Yi-1.5-9B",
     "NVIDIA-Nemotron-Nano-9B-v2": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
-    "gemma-2-9b-it": "google/gemma-2-9b-it",
-    "glm-4-9b-chat-hf": "zai-org/glm-4-9b-chat-hf",
-    "Falcon3-10B-Instruct": "tiiuae/Falcon3-10B-Instruct",
-    "SOLAR-10.7B-Instruct-v1.0": "upstage/SOLAR-10.7B-Instruct-v1.0",
+    "tiny-aya-en-thinker": "CohereLabs/tiny-aya-en-thinker",
+    "tiny-aya-l2-thinker": "CohereLabs/tiny-aya-l2-thinker",
+    "phi-3-mini-128k-instruct": "microsoft/Phi-3-mini-128k-instruct",
+    "Qwen2.5-7B-Instruct-1M": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct",
+    "Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct",
+    "Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct": "nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct",
     "BitCPM4-0.5B": "openbmb/BitCPM4-0.5B",
     "BitCPM4-1B": "openbmb/BitCPM4-1B",
     "falcon-7b-instruct": "tiiuae/falcon-7b-instruct",
     "Infinity-Instruct-3M-0625-Llama3-8B": "BAAI/Infinity-Instruct-3M-0625-Llama3-8B",
     "Infinity-Instruct-7M-Gen-Llama3_1-8B": "BAAI/Infinity-Instruct-7M-Gen-Llama3_1-8B",
-    "Gemma2-9B-IT-Simpo-Infinity-Preference": "BAAI/Gemma2-9B-IT-Simpo-Infinity-Preference",
-    "glm-4-9b-chat": "zai-org/glm-4-9b-chat",
-    "Nous-Hermes-2-SOLAR-10.7B": "NousResearch/Nous-Hermes-2-SOLAR-10.7B",
 }
 
 
@@ -300,6 +300,8 @@ GATED = {
     "gemma-3-4b-it": "HF gated; cached config or Q4 server log supplies geometry",
     "gemma-3n-E2B-it": "HF gated; cached config or Q4 server log supplies geometry",
     "Llama-3.1-8B-Instruct": "HF gated; historical convert-f16.log and quantize-Q4_0.log supply geometry",
+    "tiny-aya-en-thinker": "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry",
+    "tiny-aya-l2-thinker": "HF gated; prior audited config window and cached Cohere2 family geometry supply geometry",
 }
 
 

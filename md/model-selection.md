@@ -68,9 +68,9 @@ is checked. Corrections welcome — this file is the single source of truth.
     separate base model or serving workflow. The roster entry must be a
     complete standalone causal chat checkpoint, and its parameter count and
     benchmark result must describe that complete checkpoint.
-12. **Within the parameter ceiling.** Currently ≤ 10.73154048B params,
+12. **Within the parameter ceiling.** Currently ≤ 8.888227328B params,
     with exact-parameter ties ordered by rule 15 (the ceiling is the 256th
-    smallest passing model, Nous-Hermes-2-SOLAR-10.7B; it moves only
+    smallest passing model, NVIDIA-Nemotron-Nano-9B-v2; it moves only
     when the qualifying pool changes; every move is recorded).
 13. **Gated is NOT a rejection.** A gated license just means signing in /
     accepting the license on HF from your own account. Gated models are
@@ -79,21 +79,21 @@ is checked. Corrections welcome — this file is the single source of truth.
     reversed. A model stays eligible when it passes criteria 1–13; its
     historical scores remain in the ledgers and `md/all_models.md`.
 
-## Device-budget screen
+## Informational memory estimates
 
-Roster candidates must also fit the conservative 16 GiB device budget using
-full-window Q4 K/V and the registry's attention-interval geometry:
+Memory/window estimates may be recorded for hardware planning using full-window
+Q4 K/V and the registry's attention-interval geometry:
 
 `memory GiB = 0.55 × params(B) + full-window Q4 KV GiB + 1.10`
 
 `Q4 KV GiB = kv_bytes_per_token_f16 × window × 0.28125 / 2**30`
 
 The window is `max_position_embeddings`, or `seq_length`/fixed context when
-the pinned converter defines it. Legacy `NO - memory/window` records a failure
-of this screen, not a measured OOM or the parameter ceiling; a missing window
-is an evidence gap, not proof of excessive memory. `NO - package/repack` and
-`NO - paper` were shorthand, not independent rules: each row must name its
-primary numbered rule instead.
+the pinned converter defines it. A 16 GiB comparison is informational only:
+exceeding it is not an eligibility rejection, and a missing window is an
+evidence gap rather than proof of excessive memory. `NO - memory/window` is
+retired. `NO - package/repack` and `NO - paper` were shorthand, not independent
+rules: each row must name its primary numbered rule instead.
 
 ## Roster shape
 
