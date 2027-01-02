@@ -89,7 +89,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | SmolLM2-1.7B-magpie-ultra-v1.0-attribution | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v1.0-attribution-lowest | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-magpie-ultra-v1.0-classification | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| SmolLM2-1.7B-magpie-ultra-v1.0-random | - | (not measured) | - | - |
+| SmolLM2-1.7B-magpie-ultra-v1.0-random | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-1.7B-Instruct-16k | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
