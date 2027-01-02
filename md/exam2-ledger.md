@@ -39,7 +39,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | gemma-3-270m-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-h-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| LFM2-350M | - | (not measured) | - | - |
+| LFM2-350M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LFM2.5-350M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-360M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | smollm-360M-instruct-add-basics | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
