@@ -233,7 +233,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Infinity-Instruct-7M-Gen-Llama3_1-8B | 0 | Q4_0 | k=q4_0 v=q4_0 | 8.2 |
 | Llama-3.1-8B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Meta-Llama-3-8B-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| HARC-Llama-3.1-8B-Instruct | - | (not measured) | - | - |
+| HARC-Llama-3.1-8B-Instruct | 0 | Q4_0 | k=q4_0 v=q4_0 | 55.8 |
 | DeepHermes-3-Llama-3-8B-Preview | - | (not measured) | - | - |
 | Hermes-2-Theta-Llama-3-8B | - | (not measured) | - | - |
 | Hermes-3-Llama-3.1-8B | - | (not measured) | - | - |
