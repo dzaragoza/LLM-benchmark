@@ -242,7 +242,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | llama-3-youko-8b-instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LLaMA-3-8B-SFR-Iterative-DPO-Concise-R | 1 | Q4_0 | k=q4_0 v=q4_0 | 14.9 |
 | LLaMA-3-8B-SFR-Iterative-DPO-R | 0 | Q4_0 | k=q4_0 v=q4_0 | 59.4 |
-| LLaMA-3-8B-SFR-SFT-R | - | (not measured) | - | - |
+| LLaMA-3-8B-SFR-SFT-R | 0 | Q4_0 | k=q4_0 v=q4_0 | 51.3 |
 | Llama-xLAM-2-8b-fc-r | - | (not measured) | - | - |
 | Llama3-ChatQA-1.5-8B | - | (not measured) | - | - |
 | kanana-1.5-8b-instruct-2505 | - | (not measured) | - | - |
