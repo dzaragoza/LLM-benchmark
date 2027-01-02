@@ -228,7 +228,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | aya-expanse-8b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | c4ai-command-r7b-12-2024 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | llama-3.1-tulu-2-8b | 0 | Q4_0 | k=q4_0 v=q4_0 | 18.3 |
-| llama-3.1-tulu-2-dpo-8b | - | (not measured) | - | - |
+| llama-3.1-tulu-2-dpo-8b | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Infinity-Instruct-3M-0625-Llama3-8B | - | (not measured) | - | - |
 | Infinity-Instruct-7M-Gen-Llama3_1-8B | - | (not measured) | - | - |
 | Llama-3.1-8B-Instruct | - | (not measured) | - | - |
