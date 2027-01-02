@@ -45,29 +45,45 @@ is checked. Corrections welcome — this file is the single source of truth.
    coding/tool tag alone. General English-capable instruct models that
    support coding, tools, or RAG remain eligible; those capabilities alone
    are not specialisation.
-9. **Within the parameter ceiling.** Currently ≤ 15.696279552B params (the
-   ceiling is the 256th smallest passing model,
-   kanana-1.5-15.7b-a3b-instruct; it moves only when the qualifying pool
-   changes; every move is recorded).
-10. **Gated is NOT a rejection.** A gated license just means signing in /
+9. **Genuine trained checkpoint.** Exclude checkpoints created primarily as
+   software test fixtures, including random, tiny, or explicitly named test
+   checkpoints, rather than genuine model releases intended for evaluation.
+   Check the repo documentation and weight metadata; do not infer this from a
+   small parameter count or name alone.
+10. **Text-only checkpoint.** Exclude multimodal checkpoints whose required
+    inputs or outputs include images, audio, video, or other non-text
+    modalities, including vision-language, audio, and omni checkpoints. The
+    benchmark is text-only; text-based tool calling is still allowed.
+11. **Standalone full-model checkpoint.** Exclude draft/speculative-decoding
+    checkpoints, adapters/LoRA/task heads, and other modules that require a
+    separate base model or serving workflow. The roster entry must be a
+    complete standalone causal chat checkpoint, and its parameter count and
+    benchmark result must describe that complete checkpoint.
+12. **Within the parameter ceiling.** Currently ≤ 15.696279552B params (the
+    ceiling is the 256th smallest passing model,
+    kanana-1.5-15.7b-a3b-instruct; it moves only when the qualifying pool
+    changes; every move is recorded).
+13. **Gated is NOT a rejection.** A gated license just means signing in /
     accepting the license on HF from your own account. Gated models are
     eligible (several rostered models are gated).
-11. **Measured -1 is NOT a rejection.** Earlier measured-fail exclusions are
-    reversed. A model stays eligible when it passes criteria 1–10; its
+14. **Measured -1 is NOT a rejection.** Earlier measured-fail exclusions are
+    reversed. A model stays eligible when it passes criteria 1–13; its
     historical scores remain in the ledgers and `md/all_models.md`.
 
 ## Roster shape
 
-12. **Fixed size: 256 models**, the smallest-parameter models that pass criteria
-    1–11, sorted by params ascending with case-insensitive repo name as the
+15. **Fixed size: 256 models**, the smallest-parameter models that pass criteria
+    1–14, sorted by params ascending with case-insensitive repo name as the
     tie-break. `md/models.md` is exactly this set;
     `md/all_models.md` registers every considered model/variant/repo with its
     pass/fail verdict against these criteria.
 
 ## Process rules
 
-13. **git pull first** at the start of every session (stale checkouts silently
+16. **git pull first** at the start of every session (stale checkouts silently
     run old specs — this is how a run once skipped a freshly added model).
-14. **Commands verbatim** — full arguments, copy-paste runnable.
-15. **Rejections are recorded, not deleted** — with the reason, in
-    `md/all_models.md`.
+17. **Commands verbatim** — full arguments, copy-paste runnable.
+18. **Rejections are recorded, not deleted** — with the reason, in
+    `md/all_models.md`. When several rules apply, record the primary reason;
+    `NO - geometry unverified` is an evidence status to recheck when metadata
+    becomes available, not a permanent rejection.
