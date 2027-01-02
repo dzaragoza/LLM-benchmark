@@ -7009,3 +7009,63 @@ idempotent and will resume from this phase.
   [2] quantizing Llama-3.1-Tulu-3.1-8B-f16.gguf -> Q4_0 (output hidden; shown on error)
   [file] Q4_0: deleted (the run complete)
 .
+===== 2027-01-02T17:03:27 | full_benchmark.py --task exam2 =====
+  [file] Llama-3.1-Tulu-3.1-8B-f16.gguf: deleted (the family complete)
+ [exam2] Hermes-2-Pro-Llama-3-8B Q4_0 (pair 228 of 256)  [acquire] Hermes-2-Pro-Llama-3-8B Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for NousResearch/Hermes-2-Pro-Llama-3-8B ...
+  [hub] 14 files listed
+  [1] downloading safetensors from NousResearch/Hermes-2-Pro-Llama-3-8B (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+
+--- output of the failed safetensors -> f16 conversion (full log: models/Hermes-2-Pro-Llama-3-8B/convert-f16.log) ---
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 85, in main
+    gguf_contract.install_writer_contract(source_dir)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 820, in install_writer_contract
+    source = _load_source(Path(source_dir))
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 284, in _load_source
+    literals = _literal_tokens(tokenizer_config, tokenizer)
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 179, in _literal_tokens
+    add(entry.get("content"), entry.get("id"), origin)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 157, in add
+    _contract(
+    ~~~~~~~~~^
+        "pre",
+        ^^^^^^
+    ...<2 lines>...
+        f"ID {token_id} has contents {reverse[token_id]!r} and {content!r} at {origin}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 102, in _contract
+    raise ContractViolationError(f"[contract:{kind}:{name}] VIOLATED: {detail}")
+infra.gguf_contract.ContractViolationError: [contract:pre:convert.literal_token_conflict] VIOLATED: ID 128005 has contents '<tool_response>' and '<|tool_response|>' at tokenizer.json:added_tokens
+
+--- end of tool output ---
+
+============================================================
+PHASE 2 FAILED at Q4_0: f16 conversion failed (full log: models/Hermes-2-Pro-Llama-3-8B/convert-f16.log)
+Possible causes and fixes:
+  - converter deps: pip install -r requirements.txt (needs transformers, torch, gguf, sentencepiece, protobuf)
+  - pinned converter missing: ./llama.cpp must be the matching checkout
+  - quantizer missing: place the b13865 build at ./llama-b13865/
+  - RAM/disk: f16 conversion needs several GB of each
+  - disk space: free some (the f16 gguf is written next to its source; both live together until the verified delete)
+  - GGUF contract: fix the converter special-token metadata, then delete the invalid GGUF and its .contract-v*.json sidecar before rerunning
+Fix the cause, then RERUN THE SAME COMMAND: the script is
+idempotent and will resume from this phase.
+============================================================
+. [exam2] Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct Q4_0 (pair 229 of 256)  [acquire] Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct Q4_0 - (download/convert/quantize may take minutes)
+  [hub] listing files for nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct ...
+  [hub] 18 files listed
+  [1] downloading safetensors from nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct (safetensors + configs only; once per family; output hidden; shown on error)
+  [2] converting safetensors -> f16 (pinned converter; output hidden; shown on error)
+  [2] safetensors-source deleted (the f16 is the quant source from here)
+  [2] quantizing Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct-f16.gguf -> Q4_0 (output hidden; shown on error)
+  [file] Q4_0: deleted (the run complete)
+.

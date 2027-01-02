@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/daniela/LLM-benchmark/./infra/run_converter.py", line 85, in main
+    gguf_contract.install_writer_contract(source_dir)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 820, in install_writer_contract
+    source = _load_source(Path(source_dir))
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 284, in _load_source
+    literals = _literal_tokens(tokenizer_config, tokenizer)
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 179, in _literal_tokens
+    add(entry.get("content"), entry.get("id"), origin)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 157, in add
+    _contract(
+    ~~~~~~~~~^
+        "pre",
+        ^^^^^^
+    ...<2 lines>...
+        f"ID {token_id} has contents {reverse[token_id]!r} and {content!r} at {origin}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daniela/LLM-benchmark/infra/gguf_contract.py", line 102, in _contract
+    raise ContractViolationError(f"[contract:{kind}:{name}] VIOLATED: {detail}")
+infra.gguf_contract.ContractViolationError: [contract:pre:convert.literal_token_conflict] VIOLATED: ID 128005 has contents '<tool_response>' and '<|tool_response|>' at tokenizer.json:added_tokens
