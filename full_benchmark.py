@@ -599,6 +599,7 @@ def _run(args: argparse.Namespace) -> None:
         try:
             R.main(on_progress=push_progress, walker_seed=args.seed)
         finally:
+            active_exception = sys.exc_info()[1]
             # the git tail ALWAYS runs (the envelope's ruling): the
             # ledger, the state, and the answers are committed and
             # pushed whether the run finished, crashed, or was
@@ -610,7 +611,10 @@ def _run(args: argparse.Namespace) -> None:
             except Exception as e:
                 stamp(f"git tail failed (ignored): {e}")
             finally:
-                tee_output.install(args.results_file)
+                if active_exception is not None and not isinstance(
+                    active_exception, SystemExit
+                ):
+                    tee_output.install(args.results_file)
         return
 
     tee_output.uninstall()
