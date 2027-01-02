@@ -31,10 +31,10 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Falcon-H1-Tiny-90M-Instruct-pre-DPO | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-Tiny-Tool-Calling-90M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Falcon-H1-Tiny-Multilingual-100M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| nanowhale-100m | - | (not measured) | - | - |
+| nanowhale-100m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | SmolLM2-135M-Instruct | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| smollm2-135M-SFT-Only | - | (not measured) | - | - |
+| smollm2-135M-SFT-Only | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | LFM2.5-230M | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | gemma-3-270m-it | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | granite-4.0-h-350m | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
