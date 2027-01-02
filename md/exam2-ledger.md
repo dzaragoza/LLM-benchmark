@@ -137,7 +137,7 @@ LEVEL, so a multi-level pass can total well over 128s)
 | Mistral-7B-Instruct-v0.1 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | Mistral-7B-Instruct-v0.2 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | xLAM-7b-r | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
-| mistral-7b-instruct-v0.3 | - | (not measured) | - | - |
+| mistral-7b-instruct-v0.3 | -1 | Q4_0 | k=q4_0 v=q4_0 | 0.0 |
 | CodeQwen1.5-7B-Chat | - | (not measured) | - | - |
 | Olmo-3-7B-Instruct | - | (not measured) | - | - |
 | Olmo-3-7B-Instruct-SFT | - | (not measured) | - | - |
